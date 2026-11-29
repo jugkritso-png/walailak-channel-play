@@ -1,5 +1,5 @@
 // Walailak Channel Play – service worker: ติดตั้งเป็นแอป และเปิดได้แม้เน็ตช้า/หลุด
-const SHELL = 'wuplay-shell-v1';
+const SHELL = 'wuplay-shell-v2';
 const DATA = 'wuplay-data-v1';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 

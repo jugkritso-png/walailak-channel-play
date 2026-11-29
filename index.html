@@ -511,6 +511,10 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 /* มือถือ: แตะแล้วยุบเล็กน้อยเป็นการตอบสนอง */
 @media (hover:none){.lc:active,.pc:active,.plc:active{transform:scale(.96);transition-duration:.12s}}
 @media (prefers-reduced-motion:reduce){.lc,.pc,.plc{transition:none!important}.lc:hover,.pc:hover,.plc:hover,.lc:focus-visible,.pc:focus-visible,.plc:focus-visible{transform:none!important}}
+.chatw{margin-top:16px}
+.chath{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chath b{font:600 16px Prompt,sans-serif}.chath small{color:var(--dim);font-size:13px;flex:1;min-width:140px}.chath a{color:var(--acc2);font-size:13.5px}
+.chatf{display:block;width:100%;height:min(64vh,620px);min-height:380px;border:0;border-radius:16px;background:#0f0f0f;box-shadow:inset 0 0 0 1px var(--line)}
+.dtabs [data-dt=chat]{display:inline-flex;align-items:center;gap:7px}.dtabs [data-dt=chat] .ldot{width:8px;height:8px}
 </style>
 </head>
 <body>
@@ -884,7 +888,11 @@ function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);const 
   return `<div class="dbox">${full?`<div class="dtext">${richText(full)}</div>`:`<p class="ds full">${esc(item.d)}</p><p class="cred">ยังไม่มีคำอธิบายจากช่องสำหรับคลิปนี้ ระบบกำลังทยอยดึงรายละเอียดของทุกคลิป</p>`}</div>${kw}${ch}
   <dl class="dl"><dt>ชื่อเต็ม</dt><dd>${esc(item.t)}</dd>${item.pub?`<dt>เผยแพร่</dt><dd>${new Date(item.pub).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}</dd>`:''}${item.dur?`<dt>ความยาว</dt><dd>${durS(item.dur)}</dd>`:''}${item.views?`<dt>ยอดชม</dt><dd>${item.views.toLocaleString('th-TH')} ครั้ง</dd>`:''}${item.likes?`<dt>ถูกใจ</dt><dd>${item.likes.toLocaleString('th-TH')} ครั้ง</dd>`:''}
   <dt>Playlist</dt><dd>${pls.map(i=>`<button class="chipl" data-cat="${i}">${esc(CATS[i])}</button>`).join('')||'-'}</dd><dt>ช่อง</dt><dd>${esc(item.ch||'Walailak Channel · มหาวิทยาลัยวลัยลักษณ์')}</dd>${item.url?`<dt>ลิงก์</dt><dd><a href="${item.url}" target="_blank" rel="noopener" style="color:var(--acc)">${item.url}</a></dd>`:''}</dl>`}
-function tabBody(item){return dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
+/* แชทสดของ YouTube: ฝังหน้าแชทของไลฟ์นั้น อ่านได้ทุกคน พิมพ์ได้เมื่อเข้าสู่ระบบ YouTube ในเบราว์เซอร์ */
+const hasChat=it=>!!(it&&(it.liveNow||it.upcoming)&&!it.hls&&!it.ext&&/^[\w-]{11}$/.test(it.id||'')&&EMBED);
+function chatBox(item){const u='https://www.youtube.com/live_chat?v='+item.id;
+  return `<div class="chatw"><div class="chath"><span class="ldot"></span><b>แชทสด</b><small>ความคิดเห็นจากผู้ชมบน YouTube</small><a href="${u}" target="_blank" rel="noopener">เปิดหน้าต่างใหม่ ↗</a></div><iframe class="chatf" src="${u}&embed_domain=${encodeURIComponent(location.hostname)}&dark_theme=1" title="แชทสดของ ${esc(item.t)}" allow="clipboard-write"></iframe><p class="cred">อ่านแชทได้ทุกคน · พิมพ์ข้อความได้เมื่อเข้าสู่ระบบ YouTube ในเบราว์เซอร์นี้ · ถ้าไม่มีแชทขึ้น แสดงว่าไลฟ์นี้ปิดแชทไว้</p></div>`}
+function tabBody(item){return dtab==='chat'&&hasChat(item)?chatBox(item):dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
 /* ===== share sheet: link carries thumbnail + title (v/<id> pages have Open Graph tags) ===== */
 const shareUrl=it=>{const base=location.origin+location.pathname.replace(/[^/]*$/,'');return /^[\w-]{11}$/.test(it.id||'')&&!it.hls?base+'v/'+it.id:base+'?v='+encodeURIComponent(it.id||'')};
 function openShare(it){const url=shareUrl(it),t=it.t||it.name||'Walailak Channel',enc=encodeURIComponent,txt=t+' | Walailak Channel Play';
@@ -916,7 +924,7 @@ function gcInit(){const code=String((CFG.analytics&&CFG.analytics.goatcounter)||
 /* เปิดลิงก์ในแท็บใหม่ (ฟังก์ชัน open ของแอปทับ window.open จึงใช้ลิงก์ชั่วคราวแทน) */
 function extOpen(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function open(item,live,auto){
-  cur=item;dtab='ep';gc(live?'/live/'+(item.id||''):'/v/'+item.id,item.t||item.name||'');
+  cur=item;dtab=hasChat(item)?'chat':'ep';gc(live?'/live/'+(item.id||''):'/v/'+item.id,item.t||item.name||'');
   try{const u=location.pathname+(!live&&item&&!item.hls?'?v='+item.id:'')+location.hash,st={v:item.id||'live'};(history.state&&history.state.v)?history.replaceState(st,'',u):history.pushState(st,'',u)}catch(_){}
   if(live){
     const n=nowProg(item);
@@ -930,7 +938,7 @@ function open(item,live,auto){
     <div class="bgs">${item.liveNow?'<span class="lv">● สด</span>':item.upcoming?'<span class="lv">เร็วๆ นี้</span>':''}${item.likes?`<span>♥ ${views(item.likes).replace(' ครั้ง','')}</span>`:''}<span>HD</span>${item.dur?`<span>${durS(item.dur)}</span>`:''}${isLive(item)?'<span class="lv">LIVE ย้อนหลัง</span>':''}<span>TH</span></div>
     <p class="ds" id="dsc">${esc((item.full||item.d).replace(/https?:\/\/\S+/g,"").trim()||item.d)}</p>${(item.full||"").length>140?'<button class="more2" data-dt2="det">อ่านรายละเอียดทั้งหมด ›</button>':''}<p class="cred"><b>ช่อง</b>${esc(item.ch||"Walailak Channel · มหาวิทยาลัยวลัยลักษณ์")}</p>
     <div class="acts"><button data-my="${item.id}" class="${mine.includes(item.id)?'on':''}">${mine.includes(item.id)?IC2.check:IC2.plus}รายการของฉัน</button><button data-like="${item.id}" class="${likes.includes(item.id)?'on':''}">${IC2.like}ถูกใจ</button><button data-share="1">${IC2.share}แชร์</button>${item.url?`<a href="${item.url}" target="_blank" rel="noopener">${IC2.yt}YouTube</a>`:''}</div>
-    <div class="dtabs"><button data-dt="ep" class="on">ตอนทั้งหมด</button><button data-dt="sim">ที่คล้ายกัน</button><button data-dt="det">รายละเอียด</button></div><div id="tbody">${tabBody(item)}</div>`;
+    <div class="dtabs">${hasChat(item)?'<button data-dt="chat" class="on"><span class="ldot"></span> แชทสด</button>':''}<button data-dt="ep" class="${dtab==='ep'?'on':''}">ตอนทั้งหมด</button><button data-dt="sim">ที่คล้ายกัน</button><button data-dt="det">รายละเอียด</button></div><div id="tbody">${tabBody(item)}</div>`;
     if(auto)startPlay(item);
   }
   M.classList.add('open');M.scrollTop=0;document.body.style.overflow='hidden';$('close').focus();

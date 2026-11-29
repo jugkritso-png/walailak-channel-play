@@ -348,6 +348,10 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
     <section class="pg" id="pg-conn">
       <div class="ph"><div><h1>การเชื่อมต่อ</h1><p>หลังบ้านบันทึกการตั้งค่าลงใน GitHub ของแอปโดยตรง ต้องใช้โทเค็นของคุณหนึ่งครั้ง ระบบจะจำไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งไปที่อื่น</p></div></div>
       <div class="card" id="connCard"></div>
+      <div class="card"><h3>ที่อยู่เว็บไซต์ในลิงก์แชร์</h3><p class="sub">ลิงก์แชร์คลิปจะใช้ชื่อเว็บนี้ ปกติระบบตรวจให้เองจากโดเมนที่ผูกกับเว็บ ถ้าย้ายไปชื่อใหม่ เช่น play.wu.ac.th แล้วลิงก์ยังเป็นชื่อเดิม ให้ใส่ชื่อใหม่ที่นี่แล้วกดเผยแพร่</p>
+        <div class="srow main" style="margin-bottom:6px"><span class="av pl">🔗</span><div><b id="siteNow"></b><small id="siteSrc"></small></div></div>
+        <label class="f" for="siteIn">กำหนดชื่อเว็บเอง <span class="cnt">ไม่บังคับ · เว้นว่าง = ตรวจอัตโนมัติ</span></label>
+        <input class="inp" id="siteIn" placeholder="เช่น https://play.wu.ac.th" inputmode="url"><p class="err" id="siteErr"></p></div>
       <div class="card"><h3>วิธีสร้างโทเค็น (ทำครั้งเดียว)</h3>
         <ol class="steps">
           <li><span>เข้า <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Developer settings → Fine-grained tokens</a> แล้วกด <b>Generate new token</b></span></li>
@@ -411,7 +415,7 @@ async function load(){
   if(!cfg)cfg=await fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   norm();orig=JSON.stringify(cfg);drawAll();
 }
-function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources);cfg.schedule=Array.isArray(cfg.schedule)?cfg.schedule:[]}
+function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources);cfg.schedule=Array.isArray(cfg.schedule)?cfg.schedule:[];cfg.site=typeof cfg.site==='string'?cfg.site:''}
 const pc=id=>cfg.playlists[id]||{};
 const setPc=(id,patch)=>{const c=Object.assign({},pc(id),patch);for(const k of Object.keys(c))if(c[k]===''||c[k]==null||(k==='hidden'&&!c[k])||(k==='home'&&c[k]===true))delete c[k];if(Object.keys(c).length)cfg.playlists[id]=c;else delete cfg.playlists[id]};
 const fresh=p=>Math.min(...p.videos.map(id=>pos[id]??1e9));
@@ -426,7 +430,8 @@ function changes(){const o=JSON.parse(orig),n=[];
   if(JSON.stringify(o.featured)!==JSON.stringify(cfg.featured))n.push('แถวแนะนำ');
   if(JSON.stringify(o.playlists)!==JSON.stringify(cfg.playlists))n.push('หมวดรายการ');
   if(JSON.stringify(o.sources||{channels:[],playlists:[]})!==JSON.stringify(cfg.sources))n.push('แหล่งวิดีโอ');
-  if(JSON.stringify(o.schedule||[])!==JSON.stringify(cfg.schedule))n.push('ตารางถ่ายทอดสด');return n}
+  if(JSON.stringify(o.schedule||[])!==JSON.stringify(cfg.schedule))n.push('ตารางถ่ายทอดสด');
+  if((o.site||'')!==cfg.site)n.push('ชื่อเว็บไซต์');return n}
 function changed(scrollKey){const c=changes();$('bar').classList.toggle('on',c.length>0);$('chg').innerHTML=c.length?(innerWidth<820?`แก้ไข <b>${c.length} ส่วน</b> ยังไม่เผยแพร่`:`แก้ไข <b>${c.join(' · ')}</b> ยังไม่เผยแพร่`):'';$('saveBtn').disabled=!c.length;drawNav();preview(scrollKey)}
 
 /* ---------- navigation ---------- */
@@ -437,7 +442,7 @@ function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แ
 function go(k){page=k;if(k==='hist')drawHist();document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl',sched:'sched'}[k])}
 
 /* ---------- pages ---------- */
-function drawAll(){drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
+function drawAll(){drawSite();drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
 function drawConn(){const on=!!token;$('cpill').textContent=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('cpill').className='pill '+(on?'ok':'warn');
   $('connBox').innerHTML=on?'':`<div class="conn">${ico('conn',22)}<div><b>ยังไม่ได้เชื่อมต่อ · แก้ไขและดูตัวอย่างได้ แต่ยังเผยแพร่ไม่ได้</b>ใช้เวลา 2 นาที ทำครั้งเดียว</div><button class="btn acc" data-go="conn">เชื่อมต่อ</button></div>`;
   $('connCard').innerHTML=on?`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill ok">เชื่อมต่อแล้ว</span><span style="color:var(--mute);flex:1">พร้อมเผยแพร่การแก้ไขไปยังแอป</span><button class="btn gr" id="outBtn">ออกจากระบบ</button></div>`
@@ -523,7 +528,7 @@ $('plList').addEventListener('change',e=>{const row=e.target.closest('.prow');if
   if(k==='show'){setPc(id,{hidden:!e.target.checked});drawPl();toast(e.target.checked?'แสดงหมวดในแอปแล้ว':'ซ่อนหมวดแล้ว')}
   if(k==='home')setPc(id,{home:e.target.checked});changed('pl')});
 $('plList').addEventListener('input',e=>{if(e.target.dataset.k!=='name')return;const id=e.target.closest('.prow').dataset.i,p=PL.find(x=>x.id===id);setPc(id,{name:e.target.value.trim()===p.title?'':e.target.value.trim()});changed('pl')});
-$('resetBtn').addEventListener('click',()=>{cfg=JSON.parse(orig);norm();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();drawStats();changed();toast('ยกเลิกการแก้ไขแล้ว')});
+$('resetBtn').addEventListener('click',()=>{cfg=JSON.parse(orig);norm();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();drawSite();drawStats();changed();toast('ยกเลิกการแก้ไขแล้ว')});
 $('saveBtn').addEventListener('click',save);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pk)closePicker();if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}});
 addEventListener('beforeunload',e=>{if(changes().length){e.preventDefault();e.returnValue=''}});
@@ -615,6 +620,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-hist
     drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();drawStats();changed();drawHist();
     toast(changes().length?'โหลดเวอร์ชันเก่าแล้ว · ตรวจในตัวอย่าง แล้วกด "เผยแพร่" เพื่อกู้คืน':'เวอร์ชันนี้เหมือนกับที่ใช้อยู่')}
   catch(_){toast('โหลดเวอร์ชันนี้ไม่ได้','bad');b.disabled=false;b.textContent='ดูเวอร์ชันนี้'}});
+
+/* ---------- site address for share links ---------- */
+const autoSite=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+function drawSite(){$('siteIn').value=cfg.site||'';const eff=cfg.site||autoSite();$('siteNow').textContent=eff.replace(/^https?:\/\//,'')+'v/…';$('siteSrc').textContent=cfg.site?'กำหนดเองในหลังบ้าน':'ตรวจอัตโนมัติจากที่อยู่ของเว็บนี้'}
+$('siteIn').addEventListener('input',e=>{const v=e.target.value.trim(),err=$('siteErr');err.textContent='';
+  if(v&&!/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/[\w.\-\/]*)?$/i.test(v)){err.textContent='รูปแบบไม่ถูกต้อง ตัวอย่าง: https://play.wu.ac.th';return}
+  cfg.site=v?((/^https?:\/\//i.test(v)?v:'https://'+v).replace(/\/?$/,'/')):'';drawSite();$('siteIn').value=v;changed()});
 function syncPv(){$('pvBtn').hidden=innerWidth>1250}addEventListener('resize',syncPv);syncPv();
 load();
 }

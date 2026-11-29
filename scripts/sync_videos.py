@@ -151,7 +151,12 @@ def playlist_id(u):
 
 def sources_hash():
     chs, pls = load_sources()
-    key = json.dumps([[c["url"] for c in chs], [p["url"] for p in pls], [c.get("name") for c in chs], [p.get("name") for p in pls]])
+    try:
+        from share_pages import site_url
+        site = site_url()
+    except Exception:  # noqa: BLE001
+        site = ""
+    key = json.dumps([[c["url"] for c in chs], [p["url"] for p in pls], [c.get("name") for c in chs], [p.get("name") for p in pls], site])
     return hashlib.sha1(key.encode() + pathlib.Path(__file__).read_bytes()).hexdigest()[:12]
 
 

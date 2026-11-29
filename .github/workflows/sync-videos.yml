@@ -10,6 +10,8 @@ on:
       - "scripts/sync_videos.py"
       - ".github/workflows/sync-videos.yml"
       - "config.json"
+      - "CNAME"
+      - "scripts/share_pages.py"
 
 permissions:
   contents: write

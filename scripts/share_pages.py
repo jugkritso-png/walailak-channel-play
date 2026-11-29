@@ -38,11 +38,21 @@ TPL = """<!DOCTYPE html>
 
 
 def site_url():
+    """ที่อยู่เว็บที่ใช้ในลิงก์แชร์ ตามลำดับ: ตั้งในหลังบ้าน → โดเมนที่ผูกกับ GitHub Pages (ไฟล์ CNAME)
+    → ที่อยู่ github.io ของ repo นี้ (ดูจาก GitHub Actions) → ค่าเริ่มต้น"""
     try:
         s = (json.loads((ROOT / "config.json").read_text("utf-8")).get("site") or "").strip()
     except Exception:  # noqa: BLE001
         s = ""
+    if not s and (ROOT / "CNAME").exists():
+        d = (ROOT / "CNAME").read_text("utf-8").strip().splitlines()[0].strip() if (ROOT / "CNAME").read_text("utf-8").strip() else ""
+        s = f"https://{d}/" if d else ""
+    if not s and os.environ.get("GITHUB_REPOSITORY"):
+        owner, repo = os.environ["GITHUB_REPOSITORY"].split("/", 1)
+        s = f"https://{owner.lower()}.github.io/" if repo.lower() == f"{owner.lower()}.github.io" else f"https://{owner.lower()}.github.io/{repo}/"
     s = s or os.environ.get("SITE_URL", "") or DEFAULT_SITE
+    if not re.match(r"^https?://", s):
+        s = "https://" + s
     return s if s.endswith("/") else s + "/"
 
 

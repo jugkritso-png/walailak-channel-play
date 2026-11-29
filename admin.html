@@ -197,6 +197,7 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
 
 .srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--s2)}
 .lvk{margin-top:8px;font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lvk:empty{display:none}
+.lvend,.lvok{width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;background:#f373211a;color:#ffd6bd;font-size:13.5px;line-height:1.55}.lvend .btn{margin-left:6px}.lvok{background:#ffffff0d;color:var(--mute)}
 .lvs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.lvs small{color:var(--dim);font-size:13px;width:100%}.btn.sm{padding:8px 12px;font-size:13px;min-height:0}
 .m-live{display:flex;align-items:center;gap:6px;margin:6px 10px 0;padding:7px 9px;border-radius:9px;background:#ff3b3b26;box-shadow:inset 0 0 0 1px #ff3b3b66;font-size:9.5px;white-space:nowrap;overflow:hidden}.m-live i{width:6px;height:6px;border-radius:50%;background:#ff3b3b;flex:none;animation:lvp 1.4s infinite}.m-live b{color:#ff8080;flex:none}.m-live span{overflow:hidden;text-overflow:ellipsis}
 @keyframes lvp{50%{opacity:.3}}
@@ -437,7 +438,7 @@ const SV={grip:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentCol
  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'};
 const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['live','ถ่ายทอดสดตอนนี้'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['sched','ตารางถ่ายทอดสด'],['stat','สถิติผู้ชม'],['hist','ประวัติ'],['conn','การเชื่อมต่อ']];
 
-let SST={},token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],byId={},pos={},cfg=null,orig='',page='home',updated='',pk=null,plFilter='all';
+let LIVEJ={},SST={},token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],byId={},pos={},cfg=null,orig='',page='home',updated='',pk=null,plFilter='all';
 const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{},sources:{channels:[],playlists:[]},schedule:[]});
 const api=(p,o={})=>fetch(`https://api.github.com/repos/${OWNER}/${REPO}${p?'/'+p:''}`,{...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(o.headers||{})}});
 const b64=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
@@ -450,6 +451,7 @@ function toast(t,k='ok'){const e=$('toast');e.textContent=t;e.className='toast o
 /* ---------- data ---------- */
 async function load(){
   const j=await fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
+  LIVEJ=await fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
   if(j){V=j.videos||[];PL=j.playlists||[];updated=j.updated||'';SST=j.sources_status||{};byId=Object.fromEntries(V.map(v=>[v.id,v]));V.forEach((v,i)=>pos[v.id]=i)}
   cfg=null;
   if(token){try{const r=await api('contents/'+PATH);if(r.ok){const d=await r.json();sha=d.sha;cfg=JSON.parse(unb64(d.content))}else if(r.status===401){token='';ls.set('wuadmin-token',null);toast('โทเค็นหมดอายุ กรุณาเชื่อมต่อใหม่','bad')}}catch(e){}}
@@ -669,12 +671,17 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-hist
 const autoSite=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
 /* ---------- live now ---------- */
 const lvKind=u=>{u=(u||'').trim();if(!u)return '';const yt=u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);if(yt)return 'yt';if(!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u))return 'bad';if(/\.m3u8(\?|#|$)/i.test(u))return 'hls';return /facebook\.com|fb\.watch/i.test(u)?'fb':'ext'};
-function liveActive(){const L=cfg.live;return !!(L.on&&L.url&&lvKind(L.url)!=='bad'&&(!L.until||new Date(L.until).getTime()>Date.now()))}
+const lvYt=u=>{const m=String(u||'').trim().match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);return m?m[1]:''};
+const lvEnded=()=>{const id=lvYt(cfg.live.url);return !!(id&&(LIVEJ.ended||[]).includes(id))};
+function liveActive(){const L=cfg.live;return !!(L.on&&L.url&&lvKind(L.url)!=='bad'&&!lvEnded()&&(!L.until||new Date(L.until).getTime()>Date.now()))}
 function drawLive(){const L=cfg.live,k=lvKind(L.url);$('lvOn').checked=L.on;if(document.activeElement!==$('lvUrl'))$('lvUrl').value=L.url;if(document.activeElement!==$('lvTitle'))$('lvTitle').value=L.title;if(document.activeElement!==$('lvDesc'))$('lvDesc').value=L.desc;$('lvTCnt').textContent=L.title.length+'/100';
   const K={yt:['ok','YouTube Live · เล่นในแอปด้วยเครื่องเล่นของเรา'],hls:['ok','สตรีม .m3u8 · เล่นในแอปโดยไม่ผ่าน YouTube'],fb:['warn','Facebook Live · กดดูแล้วจะเปิดใน Facebook (ฝังในแอปไม่ได้)'],ext:['warn','ลิงก์ภายนอก · กดดูแล้วจะเปิดในแท็บใหม่'],bad:['bad','ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย https://']}[k];
   $('lvKind').innerHTML=K?`<span class="pill ${K[0]}">${K[0]==='bad'?'ใช้ไม่ได้':'ตรวจแล้ว'}</span> ${K[1]}`:'';
   const exp=L.until&&new Date(L.until).getTime()<=Date.now(),act=liveActive();
-  $('lvPill').textContent=act?'กำลังแสดงบนแอป':exp&&L.on?'หมดเวลาแล้ว':L.on&&!L.url?'ยังไม่มีลิงก์':'ปิดอยู่';$('lvPill').className='pill '+(act?'ok':L.on?'warn':'');
+  const ended=L.on&&lvEnded();
+  if(ended)$('lvKind').innerHTML+=`<div class="lvend"><b>ระบบตรวจพบว่าไลฟ์นี้จบแล้ว</b> แอปซ่อนแบนเนอร์สดให้อัตโนมัติแล้ว${LIVEJ.checked?` (ตรวจเมื่อ ${esc(LIVEJ.checked)} น.)`:''} กดปิดสวิตช์แล้วเผยแพร่เพื่อเก็บให้เรียบร้อย <button class="btn gr sm" data-lvoff>ปิดสวิตช์</button></div>`;
+  else if(L.on&&lvYt(L.url)&&LIVEJ.manual&&LIVEJ.manual.id===lvYt(L.url)&&LIVEJ.checked)$('lvKind').innerHTML+=`<div class="lvok">${{is_live:'● ระบบตรวจพบว่ากำลังไลฟ์อยู่',is_upcoming:'ระบบตรวจพบว่าไลฟ์ยังไม่เริ่ม'}[LIVEJ.manual.status]||'ระบบจะตรวจสถานะไลฟ์ทุก 15 นาที'} · ตรวจเมื่อ ${esc(LIVEJ.checked)} น.</div>`;
+  $('lvPill').textContent=ended?'ไลฟ์จบแล้ว':act?'กำลังแสดงบนแอป':exp&&L.on?'หมดเวลาแล้ว':L.on&&!L.url?'ยังไม่มีลิงก์':'ปิดอยู่';$('lvPill').className='pill '+(act?'ok':L.on?'warn':'');
   $('lvErr').textContent=L.on&&!L.url?'ใส่ลิงก์ถ่ายทอดสดก่อน แอปจึงจะแสดง':'';
   const sel=$('lvUntil');if(!L.until)sel.value='0';else{sel.value='keep';sel.options[sel.options.length-1].textContent='จนถึง '+new Date(L.until).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';sel.options[sel.options.length-1].hidden=false}
   $('lvUntilTxt').textContent=L.until?(exp?'หมดเวลาแล้ว แอปไม่แสดงถ่ายทอดสดนี้':'แอปจะซ่อนถ่ายทอดสดนี้เองเมื่อถึงเวลา '+new Date(L.until).toLocaleString('th-TH',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.'):'';
@@ -686,7 +693,7 @@ $('lvUrl').addEventListener('input',e=>{const v=e.target.value.trim();lvSet(v&&!
 $('lvTitle').addEventListener('input',e=>lvSet({title:e.target.value}));
 $('lvDesc').addEventListener('input',e=>lvSet({desc:e.target.value}));
 $('lvUntil').addEventListener('change',e=>{const h=e.target.value;if(h==='keep')return;lvSet({until:h==='0'?'':new Date(Date.now()+h*36e5).toISOString()})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lvev]');if(!b)return;const ev=cfg.schedule[+b.dataset.lvev];if(!ev)return;
+document.addEventListener('click',e=>{if(e.target.closest('[data-lvoff]')){lvSet({on:false});toast('ปิดแล้ว กด "เผยแพร่" เพื่อบันทึก');return}const b=e.target.closest('[data-lvev]');if(!b)return;const ev=cfg.schedule[+b.dataset.lvev];if(!ev)return;
   lvSet({on:true,url:ev.url,title:ev.title,desc:ev.desc||'',until:new Date(new Date(ev.start).getTime()+(ev.dur||120)*6e4).toISOString()});toast('ใส่ข้อมูลจากตารางแล้ว กด "เผยแพร่" เพื่อขึ้นแอป')});
 
 /* ---------- analytics ---------- */

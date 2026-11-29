@@ -515,6 +515,27 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 .chath{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chath b{font:600 16px Prompt,sans-serif}.chath small{color:var(--dim);font-size:13px;flex:1;min-width:140px}.chath a{color:var(--acc2);font-size:13.5px}
 .chatf{display:block;width:100%;height:min(64vh,620px);min-height:380px;border:0;border-radius:16px;background:#0f0f0f;box-shadow:inset 0 0 0 1px var(--line)}
 .dtabs [data-dt=chat]{display:inline-flex;align-items:center;gap:7px}.dtabs [data-dt=chat] .ldot{width:8px;height:8px}
+/* ===== ดูไลฟ์พร้อมแชท ===== */
+.chats{display:none}
+/* มือถือ/แท็บเล็ต: วิดีโอค้างอยู่บนสุดขณะเลื่อนอ่านแชท แท็บค้างใต้วิดีโอ แชทสูงพอดีจอที่เหลือ */
+@media(max-width:1099px){
+  .sheet.lchat .stage{position:sticky;top:0;z-index:8}
+  .sheet.lchat .x{position:sticky;top:16px;left:auto;margin:16px 0 -58px 16px;z-index:9}
+  .sheet.lchat .dtabs{top:var(--sth,56.25vw)}
+  .sheet.lchat .chatf{height:calc(100dvh - var(--sth,56.25vw) - 130px);min-height:260px}
+  .sheet.lchat .chath small{display:none}
+}
+/* จอใหญ่: แชทอยู่ข้างวิดีโอ */
+@media(min-width:1100px){
+  .sheet.lside{width:min(1440px,100%);display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;column-gap:0}
+  .sheet.lside .stage{grid-column:1;grid-row:1}
+  .sheet.lside .info{grid-column:1;grid-row:2}
+  .sheet.lside .chats{display:flex;flex-direction:column;grid-column:2;grid-row:1/3;border-left:1px solid var(--line);background:var(--s1);padding:14px 14px 10px;min-height:0}
+  .sheet.lside .chats .chatw{margin:0;display:flex;flex-direction:column;height:100%;position:sticky;top:0;max-height:100vh}
+  .sheet.lside .chats .chatf{flex:1;height:auto;min-height:420px}
+  .sheet.lside .chats .cred{font-size:12px}
+  .sheet.lside .x{z-index:9}
+}
 </style>
 </head>
 <body>
@@ -536,6 +557,7 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
   <div class="sheet">
     <button class="x" id="close" aria-label="ย้อนกลับ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
     <div class="stage" id="stage"></div>
+    <aside class="chats" id="chats" aria-label="แชทสด"></aside>
     <div class="info" id="info"></div>
   </div>
 </div>
@@ -586,12 +608,12 @@ const shortT=t=>t.replace(/^\s*walailak\s+moving\s+forward\s*(\((live)\))?\s*[-�
 function ago(dt){if(!dt)return '';const d=(Date.now()-new Date(dt+'T00:00:00+07:00'))/864e5;if(d<1)return 'วันนี้';if(d<7)return `${d|0} วันก่อน`;if(d<30)return `${d/7|0} สัปดาห์ก่อน`;if(d<365)return `${d/30|0} เดือนก่อน`;return `${d/365|0} ปีก่อน`}
 const views=n=>n>=1e6?(n/1e6).toFixed(1)+' ล้านครั้ง':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+' พันครั้ง':n?n+' ครั้ง':'';
 const durS=x=>{if(!x)return '';const h=x/3600|0,m=(x%3600)/60|0,s=String(x%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
-let PLV=null,LIVE=[];
+let PLV=null,LIVE=[],ENDED=new Set();
 function liveItem(x){const v=byId(x.id);const o=v?{...v}:{id:x.id,t:x.title,c:-1,cats:[],cat:'ถ่ายทอดสด',age:'',d:x.title,sh:shortT(x.title),url:'https://www.youtube.com/watch?v='+x.id,dur:0,views:0,pub:'',live:true};o.liveNow=x.status==='is_live';o.upcoming=x.status==='is_upcoming';o.t=x.title||o.t;o.sh=shortT(o.t);return o}
 /* ลิงก์ถ่ายทอดสดที่ผู้ดูแลวางเองในหลังบ้าน: YouTube = เล่นในแอป, .m3u8 = เล่นด้วยเครื่องเล่นของแอป, ลิงก์อื่น (Facebook ฯลฯ) = เปิดแท็บใหม่ */
 function manualLive(){const L=CFG.live;if(!L||!L.on||!L.url)return null;if(L.until&&Date.now()>new Date(L.until).getTime())return null;
   const url=String(L.url).trim(),id=ytId(url),title=String(L.title||'').trim()||'ถ่ายทอดสด Walailak Channel',desc=String(L.desc||'').trim();
-  if(id){const o=liveItem({id,title,status:'is_live'});o.manual=true;if(desc){o.d=desc;o.full=desc}return o}
+  if(id){if(ENDED.has(id))return null;const o=liveItem({id,title,status:'is_live'});o.manual=true;if(desc){o.d=desc;o.full=desc}return o}
   if(!/^https?:\/\//i.test(url))return null;
   const base={id:'live-now',t:title,sh:title,c:-1,cats:[],cat:'ถ่ายทอดสด',age:'',d:desc||title,full:desc,dur:0,views:0,pub:'',live:true,liveNow:true,manual:true,tags:[],chapters:[]};
   return /\.m3u8(\?|#|$)/i.test(url)?{...base,hls:url,url:''}:{...base,ext:url,url}}
@@ -809,7 +831,7 @@ function onPErr(e,item){const w=$('plw');if(!w)return;const c=e&&e.data;const ms
   w.classList.remove('loading');w.classList.add('err');const b=w.querySelector('.end');b.innerHTML=`<small>${msg}</small><b>${esc(item.t)}</b><div class="cta">${c===100?'':`<a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} ดูบน YouTube</a>`}</div>`}
 function onState(e){const w=$('plw');if(!w)return;const st=e.data;
   w.classList.toggle('loading',st===3||st===-1);w.classList.toggle('paused',st!==1);w.classList.toggle('ended',st===0);
-  const ic=st===1?IP.pause:IP.play;$('pbig').innerHTML=ic;$('ppp').innerHTML=ic;if(st===1)wake();if(st===0)saveRes(true)}
+  const ic=st===1?IP.pause:IP.play;$('pbig').innerHTML=ic;$('ppp').innerHTML=ic;if(st===1)wake();if(st===0){saveRes(true);if(cur&&cur.liveNow&&!cur.hls){ENDED.add(cur.id);toast('การถ่ายทอดสดจบแล้ว ขอบคุณที่รับชม')}}}
 function upd(){if(!P||!P.getDuration||!$('plw'))return;const d=P.getDuration()||0,t=P.getCurrentTime()||0,b=P.getVideoLoadedFraction?P.getVideoLoadedFraction():0;
   if(!$('psk').classList.contains('drag')){const p=d?t/d*100:0;$('pfl').style.width=p+'%';$('pkn').style.left=p+'%';$('pseek').value=d?t/d*1000:0}
   $('pbf').style.width=(b*100)+'%';$('ptm').textContent=cur&&cur.liveNow?'● สด':`${fmt(t)} / ${fmt(d)}`;
@@ -889,10 +911,13 @@ function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);const 
   <dl class="dl"><dt>ชื่อเต็ม</dt><dd>${esc(item.t)}</dd>${item.pub?`<dt>เผยแพร่</dt><dd>${new Date(item.pub).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}</dd>`:''}${item.dur?`<dt>ความยาว</dt><dd>${durS(item.dur)}</dd>`:''}${item.views?`<dt>ยอดชม</dt><dd>${item.views.toLocaleString('th-TH')} ครั้ง</dd>`:''}${item.likes?`<dt>ถูกใจ</dt><dd>${item.likes.toLocaleString('th-TH')} ครั้ง</dd>`:''}
   <dt>Playlist</dt><dd>${pls.map(i=>`<button class="chipl" data-cat="${i}">${esc(CATS[i])}</button>`).join('')||'-'}</dd><dt>ช่อง</dt><dd>${esc(item.ch||'Walailak Channel · มหาวิทยาลัยวลัยลักษณ์')}</dd>${item.url?`<dt>ลิงก์</dt><dd><a href="${item.url}" target="_blank" rel="noopener" style="color:var(--acc)">${item.url}</a></dd>`:''}</dl>`}
 /* แชทสดของ YouTube: ฝังหน้าแชทของไลฟ์นั้น อ่านได้ทุกคน พิมพ์ได้เมื่อเข้าสู่ระบบ YouTube ในเบราว์เซอร์ */
+/* ความสูงจริงของพื้นที่วิดีโอ (รวมแถบควบคุม) ใช้วางแท็บและแชทใต้วิดีโอที่ค้างอยู่ */
+try{new ResizeObserver(()=>{const st=$('stage');if(st)M.querySelector('.sheet').style.setProperty('--sth',st.offsetHeight+'px')}).observe($('stage'))}catch(_){}
+const CHATSIDE=()=>matchMedia('(min-width:1100px)').matches;
 const hasChat=it=>!!(it&&(it.liveNow||it.upcoming)&&!it.hls&&!it.ext&&/^[\w-]{11}$/.test(it.id||'')&&EMBED);
 function chatBox(item){const u='https://www.youtube.com/live_chat?v='+item.id;
   return `<div class="chatw"><div class="chath"><span class="ldot"></span><b>แชทสด</b><small>ความคิดเห็นจากผู้ชมบน YouTube</small><a href="${u}" target="_blank" rel="noopener">เปิดหน้าต่างใหม่ ↗</a></div><iframe class="chatf" src="${u}&embed_domain=${encodeURIComponent(location.hostname)}&dark_theme=1" title="แชทสดของ ${esc(item.t)}" allow="clipboard-write"></iframe><p class="cred">อ่านแชทได้ทุกคน · พิมพ์ข้อความได้เมื่อเข้าสู่ระบบ YouTube ในเบราว์เซอร์นี้ · ถ้าไม่มีแชทขึ้น แสดงว่าไลฟ์นี้ปิดแชทไว้</p></div>`}
-function tabBody(item){return dtab==='chat'&&hasChat(item)?chatBox(item):dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
+function tabBody(item){return dtab==='chat'&&hasChat(item)&&!CHATSIDE()?chatBox(item):dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
 /* ===== share sheet: link carries thumbnail + title (v/<id> pages have Open Graph tags) ===== */
 const shareUrl=it=>{const base=location.origin+location.pathname.replace(/[^/]*$/,'');return /^[\w-]{11}$/.test(it.id||'')&&!it.hls?base+'v/'+it.id:base+'?v='+encodeURIComponent(it.id||'')};
 function openShare(it){const url=shareUrl(it),t=it.t||it.name||'Walailak Channel',enc=encodeURIComponent,txt=t+' | Walailak Channel Play';
@@ -924,7 +949,8 @@ function gcInit(){const code=String((CFG.analytics&&CFG.analytics.goatcounter)||
 /* เปิดลิงก์ในแท็บใหม่ (ฟังก์ชัน open ของแอปทับ window.open จึงใช้ลิงก์ชั่วคราวแทน) */
 function extOpen(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function open(item,live,auto){
-  cur=item;dtab=hasChat(item)?'chat':'ep';gc(live?'/live/'+(item.id||''):'/v/'+item.id,item.t||item.name||'');
+  cur=item;const lc0=hasChat(item),side=lc0&&CHATSIDE();dtab=lc0&&!side?'chat':'ep';
+  const sh=M.querySelector('.sheet');sh.classList.toggle('lchat',lc0);sh.classList.toggle('lside',side);$('chats').innerHTML=side?chatBox(item):'';gc(live?'/live/'+(item.id||''):'/v/'+item.id,item.t||item.name||'');
   try{const u=location.pathname+(!live&&item&&!item.hls?'?v='+item.id:'')+location.hash,st={v:item.id||'live'};(history.state&&history.state.v)?history.replaceState(st,'',u):history.pushState(st,'',u)}catch(_){}
   if(live){
     const n=nowProg(item);
@@ -938,7 +964,7 @@ function open(item,live,auto){
     <div class="bgs">${item.liveNow?'<span class="lv">● สด</span>':item.upcoming?'<span class="lv">เร็วๆ นี้</span>':''}${item.likes?`<span>♥ ${views(item.likes).replace(' ครั้ง','')}</span>`:''}<span>HD</span>${item.dur?`<span>${durS(item.dur)}</span>`:''}${isLive(item)?'<span class="lv">LIVE ย้อนหลัง</span>':''}<span>TH</span></div>
     <p class="ds" id="dsc">${esc((item.full||item.d).replace(/https?:\/\/\S+/g,"").trim()||item.d)}</p>${(item.full||"").length>140?'<button class="more2" data-dt2="det">อ่านรายละเอียดทั้งหมด ›</button>':''}<p class="cred"><b>ช่อง</b>${esc(item.ch||"Walailak Channel · มหาวิทยาลัยวลัยลักษณ์")}</p>
     <div class="acts"><button data-my="${item.id}" class="${mine.includes(item.id)?'on':''}">${mine.includes(item.id)?IC2.check:IC2.plus}รายการของฉัน</button><button data-like="${item.id}" class="${likes.includes(item.id)?'on':''}">${IC2.like}ถูกใจ</button><button data-share="1">${IC2.share}แชร์</button>${item.url?`<a href="${item.url}" target="_blank" rel="noopener">${IC2.yt}YouTube</a>`:''}</div>
-    <div class="dtabs">${hasChat(item)?'<button data-dt="chat" class="on"><span class="ldot"></span> แชทสด</button>':''}<button data-dt="ep" class="${dtab==='ep'?'on':''}">ตอนทั้งหมด</button><button data-dt="sim">ที่คล้ายกัน</button><button data-dt="det">รายละเอียด</button></div><div id="tbody">${tabBody(item)}</div>`;
+    <div class="dtabs">${hasChat(item)&&!CHATSIDE()?'<button data-dt="chat" class="on"><span class="ldot"></span> แชทสด</button>':''}<button data-dt="ep" class="${dtab==='ep'?'on':''}">ตอนทั้งหมด</button><button data-dt="sim">ที่คล้ายกัน</button><button data-dt="det">รายละเอียด</button></div><div id="tbody">${tabBody(item)}</div>`;
     if(auto)startPlay(item);
   }
   M.classList.add('open');M.scrollTop=0;document.body.style.overflow='hidden';$('close').focus();
@@ -957,7 +983,7 @@ document.addEventListener('click',e=>{
   if(d.my2){mine=mine.includes(d.my2)?mine.filter(x=>x!==d.my2):[...mine,d.my2];store.set('mine',mine);g.classList.toggle('on');toast(mine.includes(d.my2)?'เพิ่มในรายการของฉันแล้ว':'นำออกจากรายการของฉัน');return}
   if(d.share){openShare(cur)}
 });
-function shut(fromPop){if(!fromPop&&history.state&&history.state.v){history.back();return}try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}killPlayer();$('stage').innerHTML='';M.classList.remove('open');document.body.style.overflow='';render()}
+function shut(fromPop){if(!fromPop&&history.state&&history.state.v){history.back();return}try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}killPlayer();$('stage').innerHTML='';$('chats').innerHTML='';M.querySelector('.sheet').classList.remove('lchat','lside');M.classList.remove('open');document.body.style.overflow='';render()}
 function onScroll(){$('top').classList.toggle('solid',scrollY>30||route()!=='home')}
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 document.addEventListener('load',e=>{const i=e.target;if(i.tagName==='IMG'&&i.naturalWidth<200&&/maxres/.test(i.src))i.src=i.src.replace('maxresdefault','hqdefault')},true);
@@ -990,11 +1016,11 @@ Promise.all([
 ]).then(([j,l,c])=>{
   CFG=c||{};gcInit();if(!want)gc('/'+(route()==='home'?'':route()),document.title);
   if(j&&j.videos&&j.videos.length)applyData(j);
-  if(l&&l.items)LIVE=l.items;if(liveNow().length){const ln=liveNow().map(v=>v.id);HERO=[...ln,...HERO.filter(id=>!ln.includes(id))].slice(0,6)}
+  if(l&&l.items)LIVE=l.items;if(l&&l.ended)l.ended.forEach(i=>ENDED.add(i));if(liveNow().length){const ln=liveNow().map(v=>v.id);HERO=[...ln,...HERO.filter(id=>!ln.includes(id))].slice(0,6)}
   hi=0;if(!M.classList.contains('open'))render();
   if(want){const v=findAny(want);if(v&&!v.ext)open(v,false)}
 });
-setInterval(()=>{fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(l=>{if(!l||!l.items)return;const ch=JSON.stringify(l.items)!==JSON.stringify(LIVE);LIVE=l.items;if(ch&&!M.classList.contains('open')&&['home','live'].includes(route()))render()}).catch(()=>{})},120000);
+setInterval(()=>{fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(l=>{if(!l||!l.items)return;const before=JSON.stringify(liveNow().map(v=>v.id));LIVE=l.items;(l.ended||[]).forEach(i=>ENDED.add(i));const ch=JSON.stringify(liveNow().map(v=>v.id))!==before;if(ch){const ln=liveNow().map(v=>v.id);HERO=[...ln,...HERO.filter(id=>!ln.includes(id)&&byId(id))].slice(0,6);hi=0}if(ch&&!M.classList.contains('open')&&['home','live'].includes(route()))render()}).catch(()=>{})},120000);
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

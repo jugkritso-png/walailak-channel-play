@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/live-check.yml"
+      - "config.json"
 
 permissions:
   contents: write
@@ -27,6 +28,8 @@ jobs:
           python-version: "3.12"
       - run: pip install --upgrade yt-dlp
       - run: python scripts/sync_videos.py --live
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - name: Commit live.json
         id: commit
         run: |

@@ -73,8 +73,49 @@ def apply_details(v, d):
     return True
 
 
+YT_ID = re.compile(r"(?:v=|youtu\.be/|/live/|/embed/|^)([\w-]{11})(?:[?&#]|$)")
+
+
+def manual_live_id():
+    """คลิป YouTube ที่ผู้ดูแลวางไว้ในหลังบ้าน (config.json → live) ถ้าเปิดอยู่"""
+    try:
+        live = json.loads(CFG.read_text("utf-8")).get("live") or {}
+    except Exception:  # noqa: BLE001
+        return ""
+    if not live.get("on"):
+        return ""
+    m = YT_ID.search(str(live.get("url") or "").strip())
+    return m.group(1) if m else ""
+
+
+def live_status_of(vid):
+    """สถานะไลฟ์ของคลิปเดียว: ใช้ YouTube Data API ถ้ามี key ไม่งั้นลอง yt-dlp (อาจถูกบล็อกบน Actions) คืน None ถ้าไม่รู้"""
+    if API_KEY:
+        q = urllib.parse.urlencode({"part": "snippet,liveStreamingDetails", "id": vid, "key": API_KEY})
+        try:
+            items = json.loads(urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/videos?{q}", timeout=30).read()).get("items") or []
+            if not items:
+                return "gone"
+            it = items[0]
+            lsd, lbc = it.get("liveStreamingDetails") or {}, (it.get("snippet") or {}).get("liveBroadcastContent")
+            if lsd.get("actualEndTime"):
+                return "was_live"
+            return {"live": "is_live", "upcoming": "is_upcoming"}.get(lbc, "was_live" if lsd else "not_live")
+        except Exception as e:  # noqa: BLE001
+            print(f"api live status error: {e}", file=sys.stderr)
+    try:
+        r = subprocess.run(["yt-dlp", "-J", "--no-warnings", "--skip-download", "--no-playlist", f"https://www.youtube.com/watch?v={vid}"],
+                           capture_output=True, text=True, timeout=120)
+        if r.returncode == 0:
+            return json.loads(r.stdout).get("live_status")
+        print(f"yt-dlp live status failed for {vid}: {r.stderr[-200:]}", file=sys.stderr)
+    except Exception as e:  # noqa: BLE001
+        print(f"live status error: {e}", file=sys.stderr)
+    return None
+
+
 def live_main():
-    """งานเบา: ตรวจว่ามีถ่ายทอดสด/นัดถ่ายทอดสดอยู่ไหม แล้วเขียน live.json"""
+    """งานเบา: ตรวจว่ามีถ่ายทอดสด/นัดถ่ายทอดสดอยู่ไหม และไลฟ์ไหนจบแล้ว แล้วเขียน live.json"""
     try:
         r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--no-warnings", "--playlist-end", "15",
                             f"{CHANNEL}/streams"], capture_output=True, text=True, timeout=180)
@@ -82,23 +123,42 @@ def live_main():
     except Exception as e:  # noqa: BLE001
         print(f"live error: {e}", file=sys.stderr)
         entries = None
-    if entries is None:
-        print("could not read streams tab; keeping live.json", file=sys.stderr)
-        return
-    items = [{"id": e["id"], "title": e.get("title") or "", "status": e.get("live_status")}
-             for e in entries if e.get("live_status") in ("is_live", "is_upcoming")]
-    old = None
+    old = {}
     if LIVE_OUT.exists():
         try:
-            old = json.loads(LIVE_OUT.read_text("utf-8")).get("items")
+            old = json.loads(LIVE_OUT.read_text("utf-8"))
         except Exception:  # noqa: BLE001
-            old = None
-    if old == items:
+            old = {}
+    if entries is None:
+        print("could not read streams tab; keeping channel live items", file=sys.stderr)
+        items = old.get("items") or []
+        status = {}
+    else:
+        items = [{"id": e["id"], "title": e.get("title") or "", "status": e.get("live_status")}
+                 for e in entries if e.get("live_status") in ("is_live", "is_upcoming")]
+        status = {e["id"]: e.get("live_status") for e in entries if e.get("id")}
+    # ไลฟ์ที่จบแล้ว: จากแท็บไลฟ์ของช่อง + ลิงก์ที่วางไว้ในหลังบ้าน (อาจเป็นไลฟ์ของช่องอื่น)
+    ended = [i for i in (old.get("ended") or []) if isinstance(i, str)]
+    ended += [i for i, st in status.items() if st in ("was_live", "post_live")]
+    mid = manual_live_id()
+    manual = None
+    if mid:
+        st = status.get(mid) or live_status_of(mid)
+        manual = {"id": mid, "status": st}
+        print(f"manual live {mid}: {st}")
+        if st in ("was_live", "post_live", "not_live", "gone"):
+            ended.append(mid)
+        elif st in ("is_live", "is_upcoming") and mid in ended:
+            ended = [i for i in ended if i != mid]
+    seen = set()
+    ended = [i for i in ended if not (i in seen or seen.add(i))][-30:]
+    new = {"items": items, "ended": ended, "manual": manual}
+    if all(old.get(k) == v for k, v in new.items()):
         print("live status unchanged")
         return
-    LIVE_OUT.write_text(json.dumps({"checked": datetime.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
-                                    "items": items}, ensure_ascii=False, indent=1), "utf-8")
-    print(f"live.json: {len(items)} item(s)")
+    LIVE_OUT.write_text(json.dumps({"checked": datetime.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), **new},
+                                   ensure_ascii=False, indent=1), "utf-8")
+    print(f"live.json: {len(items)} live item(s), {len(ended)} ended")
 
 
 def flat_full(url, limit=None):

@@ -584,7 +584,14 @@ const views=n=>n>=1e6?(n/1e6).toFixed(1)+' ล้านครั้ง':n>=1e3?(
 const durS=x=>{if(!x)return '';const h=x/3600|0,m=(x%3600)/60|0,s=String(x%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
 let PLV=null,LIVE=[];
 function liveItem(x){const v=byId(x.id);const o=v?{...v}:{id:x.id,t:x.title,c:-1,cats:[],cat:'ถ่ายทอดสด',age:'',d:x.title,sh:shortT(x.title),url:'https://www.youtube.com/watch?v='+x.id,dur:0,views:0,pub:'',live:true};o.liveNow=x.status==='is_live';o.upcoming=x.status==='is_upcoming';o.t=x.title||o.t;o.sh=shortT(o.t);return o}
-const liveNow=()=>LIVE.filter(x=>x.status==='is_live').map(liveItem),liveSoon=()=>LIVE.filter(x=>x.status==='is_upcoming').map(liveItem);
+/* ลิงก์ถ่ายทอดสดที่ผู้ดูแลวางเองในหลังบ้าน: YouTube = เล่นในแอป, .m3u8 = เล่นด้วยเครื่องเล่นของแอป, ลิงก์อื่น (Facebook ฯลฯ) = เปิดแท็บใหม่ */
+function manualLive(){const L=CFG.live;if(!L||!L.on||!L.url)return null;if(L.until&&Date.now()>new Date(L.until).getTime())return null;
+  const url=String(L.url).trim(),id=ytId(url),title=String(L.title||'').trim()||'ถ่ายทอดสด Walailak Channel',desc=String(L.desc||'').trim();
+  if(id){const o=liveItem({id,title,status:'is_live'});o.manual=true;if(desc){o.d=desc;o.full=desc}return o}
+  if(!/^https?:\/\//i.test(url))return null;
+  const base={id:'live-now',t:title,sh:title,c:-1,cats:[],cat:'ถ่ายทอดสด',age:'',d:desc||title,full:desc,dur:0,views:0,pub:'',live:true,liveNow:true,manual:true,tags:[],chapters:[]};
+  return /\.m3u8(\?|#|$)/i.test(url)?{...base,hls:url,url:''}:{...base,ext:url,url}}
+const liveNow=()=>{const m=manualLive();return [...(m?[m]:[]),...LIVE.filter(x=>x.status==='is_live'&&(!m||x.id!==m.id)).map(liveItem)]},liveSoon=()=>LIVE.filter(x=>x.status==='is_upcoming').map(liveItem);
 const ytId=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);return m?m[1]:''};
 const SCHED=()=>(CFG.schedule||[]).map(e=>{const t0=new Date(e.start);return{...e,t0,t1:new Date(t0.getTime()+(+e.dur||120)*60000),vid:ytId(e.url)}}).filter(e=>!isNaN(e.t0)&&e.t1>Date.now()).sort((a,b)=>a.t0-b.t0);
 function untilTxt(e){const now=Date.now();if(now>=e.t0)return '● กำลังถ่ายทอดสด';const m=Math.round((e.t0-now)/60000);if(m<60)return `เริ่มในอีก ${m} นาที`;const h=Math.floor(m/60);if(h<24)return `เริ่มในอีก ${h} ชม. ${m%60} นาที`;const d=Math.floor(h/24);return d===1?'พรุ่งนี้':`อีก ${d} วัน`}
@@ -621,7 +628,7 @@ let HERO=['tt9So42FS9o','LmAcm588aQo','0v0Q0vsn7FU','jEFU1YKTKYM'];
 let TOP=['tt9So42FS9o','0v0Q0vsn7FU','LmAcm588aQo','mCqCJkkgmTo','8LFe81auTok','t9l48jc15yc','jEFU1YKTKYM','u_IwyKIsJ-0','RbU2WhgNesE','Lnljei-Uh8M'];
 let PICK=['LmAcm588aQo','jEFU1YKTKYM','0v0Q0vsn7FU','u_IwyKIsJ-0','t9l48jc15yc','qICpnJCWK4s','8icSvxIEu-k','mCqCJkkgmTo'];
 const $=id=>document.getElementById(id),byId=id=>V.find(v=>v.id===id);
-const findAny=id=>{const x=LIVE.find(l=>l.id===id);return x?liveItem(x):byId(id)};
+const findAny=id=>{const m=manualLive();if(m&&m.id===id)return m;const x=LIVE.find(l=>l.id===id);return x?liveItem(x):byId(id)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('wuplay-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('wuplay-'+k,JSON.stringify(v))}catch(e){}}};
 let mine=store.get('mine',[]),recent=store.get('recent',[]),resume=store.get('resume',{}),cat=-1,hi=0,heroT,cur=null;
@@ -851,7 +858,7 @@ let likes=store.get('likes',[]),dtab='ep';
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function poster(item){return `<div class="poster">${art(seedOf(item.id)+4)}${item.hls?'':`<img src="https://i.ytimg.com/vi/${item.id}/maxresdefault.jpg" alt="">`}</div>`}
 function startPlay(item){const rel=catList(item.c).filter(v=>v.id!==item.id&&!v.hls);
-  if(EMBED){$('stage').innerHTML=playerHTML(item);mountPlayer(item,rel[0])}else window.open(item.url,'_blank','noopener')}
+  if(EMBED){$('stage').innerHTML=playerHTML(item);mountPlayer(item,rel[0])}else extOpen(item.url,'_blank','noopener')}
 function epList(item){const l=catList(item.c).filter(v=>!v.hls).slice(0,60);
   return `<div class="sel">Playlist: ${esc(CATS[item.c]||'Walailak Channel')} <span style="color:var(--dim);font-weight:400">· ${catList(item.c).length} ตอน</span></div>`+l.map((v,i)=>`<div class="ep${v.id===item.id?' now':''}"><button class="th" data-v="${v.id}" data-auto="1" style="aspect-ratio:16/9;display:block" aria-label="เล่น ${esc(v.t)}">${pic(v)}</button><button data-v="${v.id}" style="text-align:left"><b>${i+1}. ${esc(v.sh||v.t)}</b><small>${[v.dur?durS(v.dur):'',v.age].filter(Boolean).join(' · ')}</small><em>${esc(v.d!==v.t?v.d:'')}</em></button><button class="mo${mine.includes(v.id)?' on':''}" data-my2="${v.id}" aria-label="บันทึกไว้ดูภายหลัง">${IC2.bm}</button></div>`).join('');}
 function simList(item){const other=(item.cats||[]).slice(1).flatMap(i=>catList(i));const pool=[...other,...TOP.map(byId),...LATEST].filter(v=>v&&v.id!==item.id&&!v.hls&&v.c!==item.c);
@@ -906,6 +913,8 @@ function gcInit(){const code=String((CFG.analytics&&CFG.analytics.goatcounter)||
   if(!/^[a-z0-9][a-z0-9-]{1,49}$/.test(code)||location.protocol!=='https:'||/claude/.test(location.hostname))return;
   GCON=true;window.goatcounter={no_onload:true,allow_local:false};const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+code+'.goatcounter.com/count';
   s.onload=()=>{const q=GCQ;GCQ=[];q.forEach(d=>{try{goatcounter.count(d)}catch(_){}})};document.head.appendChild(s)}
+/* เปิดลิงก์ในแท็บใหม่ (ฟังก์ชัน open ของแอปทับ window.open จึงใช้ลิงก์ชั่วคราวแทน) */
+function extOpen(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function open(item,live,auto){
   cur=item;dtab='ep';gc(live?'/live/'+(item.id||''):'/v/'+item.id,item.t||item.name||'');
   try{const u=location.pathname+(!live&&item&&!item.hls?'?v='+item.id:'')+location.hash,st={v:item.id||'live'};(history.state&&history.state.v)?history.replaceState(st,'',u):history.pushState(st,'',u)}catch(_){}
@@ -952,7 +961,7 @@ document.addEventListener('click',e=>{
   if(d.r){if(d.r==='browse')cat=-1;if(location.hash==='#'+d.r)render();else location.hash=d.r;scrollTo(0,0);return}
   if(d.cat!==undefined){e.preventDefault();if(M.classList.contains('open'))shut(true);cat=+d.cat;shown=48;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
   if(d.h){hi=+d.h;clearInterval(heroT);heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);return}
-  if(d.v){if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(findAny(d.v),false,!!d.auto||M.classList.contains('open'));return}
+  if(d.v){const it=findAny(d.v);if(it&&it.ext){gc('/live/ext',it.t);extOpen(it.ext,'_blank','noopener');return}if(!it)return;if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(it,false,!!d.auto||M.classList.contains('open'));return}
   if(d.c!==undefined){open(CH[+d.c],true);return}
   if(t.id==='close')shut();
 });
@@ -973,9 +982,9 @@ Promise.all([
 ]).then(([j,l,c])=>{
   CFG=c||{};gcInit();if(!want)gc('/'+(route()==='home'?'':route()),document.title);
   if(j&&j.videos&&j.videos.length)applyData(j);
-  if(l&&l.items){LIVE=l.items;if(liveNow().length)HERO=[...liveNow().map(v=>v.id),...HERO].slice(0,6)}
+  if(l&&l.items)LIVE=l.items;if(liveNow().length){const ln=liveNow().map(v=>v.id);HERO=[...ln,...HERO.filter(id=>!ln.includes(id))].slice(0,6)}
   hi=0;if(!M.classList.contains('open'))render();
-  if(want){const v=findAny(want);if(v)open(v,false)}
+  if(want){const v=findAny(want);if(v&&!v.ext)open(v,false)}
 });
 setInterval(()=>{fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(l=>{if(!l||!l.items)return;const ch=JSON.stringify(l.items)!==JSON.stringify(LIVE);LIVE=l.items;if(ch&&!M.classList.contains('open')&&['home','live'].includes(route()))render()}).catch(()=>{})},120000);
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});

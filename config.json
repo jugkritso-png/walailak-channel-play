@@ -2,7 +2,12 @@
  "hero": [],
  "featured": {
   "title": "แนะนำโดยทีมงาน",
-  "ids": []
+  "ids": [
+   "ifxcc-IaTfg",
+   "uniVd8deaio",
+   "M1qFP3VmjoM",
+   "PbcOV7SFwQM"
+  ]
  },
  "notice": {
   "on": false,
@@ -157,5 +162,10 @@
     "name": "Good health good doctor"
    }
   ]
+ },
+ "schedule": [],
+ "site": "",
+ "analytics": {
+  "goatcounter": ""
  }
 }

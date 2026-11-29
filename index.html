@@ -89,6 +89,8 @@ main{padding-bottom:30px}
 .tg::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
 .tg.p{display:none}
 .pb{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff40;z-index:1}.pb i{display:block;height:100%;background:var(--acc)}
+.du{position:absolute;right:6px;bottom:8px;z-index:1;font-size:11.5px;font-weight:600;padding:1px 6px;border-radius:4px;background:#000c;font-variant-numeric:tabular-nums}
+.more{display:block;margin:28px auto 0;height:46px;padding:0 28px;border-radius:8px;background:var(--s2);font-weight:600}.more:hover{background:var(--s3)}
 .pc{width:clamp(132px,13vw,180px);text-align:left}
 .pc .th{aspect-ratio:2/3}
 .pc .th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,#0000 55%)}
@@ -281,9 +283,9 @@ const CH=[
  {id:'edu',name:'WU Edu',bg:'radial-gradient(120% 90% at 85% 0%,#3a2a55 0%,#1c1c21 60%)',url:CHURL+'/streams',
   prog:[[0,'ทบทวนบทเรียน'],[8,'ห้องเรียนออนไลน์'],[12,'แนะแนวการศึกษา'],[14,'ห้องเรียนออนไลน์'],[18,'แนะแนวการศึกษา'],[20,'ทบทวนบทเรียน']]}
 ];
-const CATS=['แนะแนวการศึกษา TCAS','Walailak Moving Forward','งานวิจัย กิจกรรม และพาเที่ยว ม.'];
-const SHORT=['แนะแนว','Moving Forward','งานวิจัย & กิจกรรม'];
-const V=[
+let CATS=['แนะแนวการศึกษา TCAS','Walailak Moving Forward','งานวิจัย กิจกรรม และพาเที่ยว ม.'];
+let SHORT=['แนะแนว','Moving Forward','งานวิจัย & กิจกรรม'];
+let V=[
  ['tt9So42FS9o','WALAILAK MOVING FORWARD (LIVE) ตอน TCAS70 เรียนที่ ม.วลัยลักษณ์',0,'ราว 4 เดือนก่อน','อธิการบดีและผู้บริหารมาแนะนำการสมัครเรียน TCAS70','TCAS70 เรียนที่ ม.วลัยลักษณ์'],
  ['8LFe81auTok','WALAILAK MOVING FORWARD (LIVE) “ทำไมต้องเรียนที่ ม.วลัยลักษณ์”',0,'ราว 2 ปีก่อน','ผู้บริหารคุยถึงจุดเด่นของการเรียนที่วลัยลักษณ์','ทำไมต้องเรียนที่ ม.วลัยลักษณ์'],
  ['Lnljei-Uh8M','Walailak Moving Forward (Live) รับสมัครนักศึกษา TCAS65 รอบ Admission',0,'ราว 4 ปีก่อน','ข้อมูลการรับสมัครรอบ Admission ปีการศึกษา 2565','TCAS65 รอบ Admission'],
@@ -300,9 +302,32 @@ const V=[
 /* ตัวอย่างวิดีโอที่สตรีมจากเซิร์ฟเวอร์ของเราเอง (HLS) — ใช้คลิปทดสอบสาธารณะ Big Buck Bunny แทนไฟล์จริงของ ม. */
 const DEMO={id:'demo-hls',t:'ตัวอย่าง: สตรีมจากเซิร์ฟเวอร์ของเราเอง (ไม่มี YouTube)',c:2,cat:'ตัวอย่างระบบสตรีมของ ม.',age:'',d:'คลิปทดสอบสาธารณะ Big Buck Bunny สตรีมแบบ HLS ผ่านเครื่องเล่นของแอปทั้งหมด ไม่มีส่วนใดของ YouTube',sh:'สตรีมจากเซิร์ฟเวอร์ของเราเอง',hls:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',url:''};
 V.unshift(DEMO);
-const HERO=['tt9So42FS9o','LmAcm588aQo','0v0Q0vsn7FU','jEFU1YKTKYM'];
-const TOP=['tt9So42FS9o','0v0Q0vsn7FU','LmAcm588aQo','mCqCJkkgmTo','8LFe81auTok','t9l48jc15yc','jEFU1YKTKYM','u_IwyKIsJ-0','RbU2WhgNesE','Lnljei-Uh8M'];
-const PICK=['LmAcm588aQo','jEFU1YKTKYM','0v0Q0vsn7FU','u_IwyKIsJ-0','t9l48jc15yc','qICpnJCWK4s','8icSvxIEu-k','mCqCJkkgmTo'];
+
+/* ===== รายการจริงจากช่อง: videos.json (อัปเดตอัตโนมัติด้วย GitHub Actions) ===== */
+let LATEST=[],UPDATED='',shown=48;
+const CAT2=['ข่าวและกิจกรรม','Walailak Moving Forward','แนะแนวการศึกษา','งานวิจัยและวิชาการ','งานพิธีและโอกาสสำคัญ','รายการอื่นๆ'];
+const SHORT2=['ข่าว & กิจกรรม','Moving Forward','แนะแนว','งานวิจัย','งานพิธี','อื่นๆ'];
+const RULES=[[1,/moving\s*forward/i],[2,/tcas|รับสมัคร|แนะแนว|admission|open\s*house|เปิดบ้าน|ทุนการศึกษา|ทำไมต้องเรียน/i],[3,/วิจัย|sdg|เสวนา|สัมมนา|วิชาการ|research|นวัตกรรม|ประชุมวิชาการ/i],[4,/พิธี|ปริญญา|สถาปนา|ไหว้ครู|ถวาย|เฉลิมพระ|พระราช|รำลึก|น้อมรำลึก/i],[0,/ข่าว|news|กิจกรรม|ค่าย|camp|festival|tour|ทัวร์|เยี่ยมชม|นักศึกษา|กีฬา|ลงพื้นที่|มอบ|รับมอบ|ต้อนรับ|ประชุม|อบรม|โครงการ/i]];
+const catOf=t=>{for(const[c,re]of RULES)if(re.test(t))return c;return 5};
+const shortT=t=>t.replace(/^\s*walailak\s+moving\s+forward\s*(\((live)\))?\s*[-–:]?\s*(ตอน)?\s*/i,'').replace(/^[“"]|[”"]$/g,'').trim()||t;
+function ago(dt){if(!dt)return '';const d=(Date.now()-new Date(dt+'T00:00:00+07:00'))/864e5;if(d<1)return 'วันนี้';if(d<7)return `${d|0} วันก่อน`;if(d<30)return `${d/7|0} สัปดาห์ก่อน`;if(d<365)return `${d/30|0} เดือนก่อน`;return `${d/365|0} ปีก่อน`}
+const views=n=>n>=1e6?(n/1e6).toFixed(1)+' ล้านครั้ง':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+' พันครั้ง':n?n+' ครั้ง':'';
+const durS=x=>{if(!x)return '';const h=x/3600|0,m=(x%3600)/60|0,s=String(x%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
+function applyData(j){
+  const list=j.videos.filter(v=>v.id&&v.title&&!/\[(private|deleted)/i.test(v.title)).map(v=>{const c=catOf(v.title);return{id:v.id,t:v.title,c,cat:CAT2[c],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim())||v.title,sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
+  if(!list.length)return;
+  const used=[...new Set(list.map(v=>v.c))].sort((a,b)=>a-b);
+  CATS=CAT2;SHORT=SHORT2;window.__USED=used;
+  V=[DEMO,...list];LATEST=list.slice(0,24);
+  HERO=list.slice(0,5).map(v=>v.id);
+  const byViews=[...list].sort((a,b)=>b.views-a.views);
+  TOP=(byViews[0]&&byViews[0].views?byViews:list).slice(0,10).map(v=>v.id);
+  PICK=byViews.slice(10,22).map(v=>v.id);if(PICK.length<6)PICK=list.slice(5,17).map(v=>v.id);
+  UPDATED=j.updated||'';
+}
+let HERO=['tt9So42FS9o','LmAcm588aQo','0v0Q0vsn7FU','jEFU1YKTKYM'];
+let TOP=['tt9So42FS9o','0v0Q0vsn7FU','LmAcm588aQo','mCqCJkkgmTo','8LFe81auTok','t9l48jc15yc','jEFU1YKTKYM','u_IwyKIsJ-0','RbU2WhgNesE','Lnljei-Uh8M'];
+let PICK=['LmAcm588aQo','jEFU1YKTKYM','0v0Q0vsn7FU','u_IwyKIsJ-0','t9l48jc15yc','qICpnJCWK4s','8icSvxIEu-k','mCqCJkkgmTo'];
 const $=id=>document.getElementById(id),byId=id=>V.find(v=>v.id===id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('wuplay-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('wuplay-'+k,JSON.stringify(v))}catch(e){}}};
@@ -318,8 +343,8 @@ function art(seed){
   return `<svg viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}r" cx="${(.55+r(1)*.4).toFixed(2)}" cy="${(r(2)*.4).toFixed(2)}" r=".7"><stop offset="0" stop-color="${g}" stop-opacity=".42"/><stop offset="1" stop-color="${g}" stop-opacity="0"/></radialGradient></defs><rect width="400" height="225" fill="url(#${id}l)"/><rect width="400" height="225" fill="url(#${id}r)"/><g opacity=".16" fill="none" stroke="#fff" stroke-width="1"><circle cx="${330-r(3)*40|0}" cy="${70+r(4)*60|0}" r="70"/><circle cx="${330-r(3)*40|0}" cy="${70+r(4)*60|0}" r="110"/></g><use href="#pdk" x="${300-r(3)*40|0}" y="${40+r(4)*60|0}" width="60" height="60" opacity=".14"/></svg>`;
 }
 const pic=(v,q)=>`${art(seedOf(v.id))}<img src="https://i.ytimg.com/vi/${v.id}/${q||'mqdefault'}.jpg" alt="" loading="lazy">`;
-const isLive=v=>/LIVE/i.test(v.t);
-const lc=(v,p)=>`<button class="lc" data-v="${v.id}"><div class="th">${pic(v)}${isLive(v)?'<span class="tg">LIVE ย้อนหลัง</span>':''}${p?`<span class="pb"><i style="width:${p}%"></i></span>`:''}</div><b>${esc(v.t)}</b><small>${esc(SHORT[v.c])}${v.age?' · '+v.age:''}</small></button>`;
+const isLive=v=>v.live||/LIVE/i.test(v.t);
+const lc=(v,p)=>`<button class="lc" data-v="${v.id}"><div class="th">${pic(v)}${isLive(v)?'<span class="tg">LIVE ย้อนหลัง</span>':''}${p?`<span class="pb"><i style="width:${p}%"></i></span>`:''}${v.dur?`<span class="du">${durS(v.dur)}</span>`:''}</div><b>${esc(v.t)}</b><small>${v.hls?'ทดลองระบบสตรีม':esc(SHORT[v.c])}${v.age?' · '+v.age:''}</small></button>`;
 const pc=v=>`<button class="pc" data-v="${v.id}"><div class="th">${pic(v,'hqdefault')}<span class="tg p">WU</span><b>${esc(v.sh)}</b></div></button>`;
 function nowProg(c){const d=new Date(),h=d.getHours()+d.getMinutes()/60;let i=c.prog.length-1;while(c.prog[i][0]>h)i--;const e=(c.prog[i+1]||[24])[0];return{i,h,pct:(h-c.prog[i][0])/(e-c.prog[i][0])*100,end:e}}
 const chTile=(c,i)=>{const n=nowProg(c);return `<button class="ch" data-c="${i}"><div class="lg" style="background:${c.bg}"><span class="tg">LIVE</span><span>${esc(c.name)}<small>WALAILAK</small></span></div><b>${esc(c.prog[n.i][1])}</b><small>${hhmm(c.prog[n.i][0])} – ${hhmm(n.end)}</small><div class="bar"><i style="width:${n.pct.toFixed(0)}%"></i></div></button>`};
@@ -332,17 +357,18 @@ const src=`<p class="src">วิดีโอจากช่อง YouTube <a hre
 function render(){
   const r=route(),el=$('view');clearInterval(heroT);
   $('nav').innerHTML=['home','live','browse','mine'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}">${ROUTES[k]}</button>`).join('');
-  $('chips').innerHTML=['home','live','browse',...CATS.map((_,i)=>'c'+i)].map(k=>k[0]==='c'&&k.length===2?`<button data-cat="${k[1]}" class="${r==='browse'&&cat==+k[1]?'on':''}">${SHORT[k[1]]}</button>`:`<button data-r="${k}" class="${k===r&&!(r==='browse'&&cat>-1)?'on':''}">${ROUTES[k]}</button>`).join('');
+  $('chips').innerHTML=['home','live','browse',...(window.__USED||CATS.map((_,i)=>i)).map(i=>'c'+i)].map(k=>k[0]==='c'&&k.length===2?`<button data-cat="${k[1]}" class="${r==='browse'&&cat==+k[1]?'on':''}">${SHORT[k[1]]}</button>`:`<button data-r="${k}" class="${k===r&&!(r==='browse'&&cat>-1)?'on':''}">${ROUTES[k]}</button>`).join('');
   $('tabbar').innerHTML=['home','live','browse','search','mine'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${TABI[k]}</svg>${k==='browse'?'รายการ':k==='mine'?'ของฉัน':ROUTES[k]}</button>`).join('');
   if(r==='home'){
     const rec=recent.map(byId).filter(Boolean);
     el.innerHTML=`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
      +shelf('ช่องทีวีสด',CH.map(chTile).join(''),'<a href="#live">ผังรายการทีวี ›</a>')
      +(rec.length?shelf('ดูต่อ',rec.map(v=>lc(v,resume[v.id]?Math.round(resume[v.id].t/resume[v.id].d*100):0)).join('')):'')
+     +(LATEST.length?shelf('ล่าสุดจาก Walailak Channel',LATEST.map(v=>lc(v)).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):'')
      +shelf('ทดลอง: เครื่องเล่นแบบไม่มี YouTube',lc(DEMO),'')
      +shelf('Top 10 ใน Walailak Channel',TOP.map((id,i)=>`<div class="top10"><span class="n">${i+1}</span>${pc(byId(id))}</div>`).join(''))
      +shelf('รายการแนะนำ',PICK.map(id=>pc(byId(id))).join(''))
-     +CATS.map((c,i)=>shelf(c,V.filter(v=>v.c===i&&!v.hls).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join('')+src;
+     +(window.__USED||CATS.map((_,i)=>i)).map(i=>[CATS[i],i]).map(([c,i])=>shelf(c,V.filter(v=>v.c===i&&!v.hls).slice(0,20).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join('')+src;
     heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);
   }else if(r==='live'){
     const hw=matchMedia('(max-width:860px)').matches?130:180,h=new Date().getHours()+new Date().getMinutes()/60;
@@ -354,8 +380,8 @@ function render(){
     </div></div></div></section>`+src;
     const sc=$('epg'),pin=()=>{const L=sc.scrollLeft;sc.querySelectorAll('.pg').forEach(b=>{const p=b.firstElementChild,x=b.offsetLeft,w=b.clientWidth-20;p.style.transform=`translateX(${Math.max(0,Math.min(L-x+8,w-Math.min(p.offsetWidth,w)))}px)`})};sc.addEventListener('scroll',pin,{passive:true});sc.scrollLeft=Math.max(0,h*hw-hw*.6);pin();
   }else if(r==='browse'){
-    const list=cat<0?V:V.filter(v=>v.c===cat);
-    el.innerHTML=`<section class="page"><h1>${cat<0?'รายการทั้งหมด':esc(CATS[cat])}</h1><div class="ftabs">${['ทั้งหมด',...SHORT].map((c,i)=>`<button data-cat="${i-1}" class="${i-1===cat?'on':''}">${c}</button>`).join('')}</div><div class="grid">${list.map(v=>lc(v)).join('')}</div></section>`+src;
+    const list=(cat<0?V:V.filter(v=>v.c===cat)).filter(v=>!v.hls),idx=window.__USED||CATS.map((_,i)=>i);
+    el.innerHTML=`<section class="page"><h1>${cat<0?'รายการทั้งหมด':esc(CATS[cat])}</h1><p style="color:var(--dim);margin:-8px 0 18px">${list.length} รายการ${UPDATED?` · อัปเดตจากช่องล่าสุด ${esc(UPDATED)}`:''}</p><div class="ftabs"><button data-cat="-1" class="${cat<0?'on':''}">ทั้งหมด</button>${idx.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${SHORT[i]}</button>`).join('')}</div><div class="grid">${list.slice(0,shown).map(v=>lc(v)).join('')}</div>${list.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,list.length-shown)} รายการ</button>`:''}</section>`+src;
   }else if(r==='search'){
     el.innerHTML=`<section class="page"><h1>ค้นหา</h1><label style="display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:10px;background:var(--s2);margin-bottom:24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหารายการ คณะ หรือหัวข้อ" aria-label="ค้นหา" style="flex:1;background:none;border:0;outline:0;color:#fff;font:16px 'Noto Sans Thai',sans-serif"></label><div id="res"></div></section>`;
     const inp=$('q'),run=()=>{const s=inp.value.trim().toLowerCase(),res=s?V.filter(v=>(v.t+v.cat+v.d).toLowerCase().includes(s)):V;$('res').innerHTML=res.length?`<div class="grid">${res.map(v=>lc(v)).join('')}</div>`:'<p class="empty">ไม่พบรายการ ลองคำว่า “TCAS” หรือ “วิศวกรรม”</p>'};
@@ -493,17 +519,19 @@ document.addEventListener('click',e=>{
   if(d.my){mine=mine.includes(d.my)?mine.filter(x=>x!==d.my):[...mine,d.my];store.set('mine',mine);t.innerHTML=(mine.includes(d.my)?CHECK:PLUS)+' รายการของฉัน';return}
   if(d.s){const row=t.parentElement.querySelector('.row');row.scrollBy({left:row.clientWidth*.85*d.s,behavior:'smooth'});return}
   if(d.r){if(d.r==='browse')cat=-1;if(location.hash==='#'+d.r)render();else location.hash=d.r;scrollTo(0,0);return}
-  if(d.cat!==undefined){e.preventDefault();cat=+d.cat;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
+  if(d.cat!==undefined){e.preventDefault();cat=+d.cat;shown=48;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
   if(d.h){hi=+d.h;clearInterval(heroT);heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);return}
   if(d.v){if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(byId(d.v),false);return}
   if(d.c!==undefined){open(CH[+d.c],true);return}
   if(t.id==='close')shut();
 });
+document.addEventListener('click',e=>{if(e.target.id==='more'){const y=scrollY;shown+=48;render();scrollTo(0,y)}});
 M.addEventListener('click',e=>{if(e.target===M)shut()});
 document.addEventListener('keydown',e=>{if(M.classList.contains('open')&&e.key==='Escape'){const w=$('plw');if(w&&w.classList.contains('pfs')){w.classList.remove('pfs');return}if(!document.fullscreenElement)shut()}});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 addEventListener('scroll',onScroll,{passive:true});
 render();
+fetch('videos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.videos&&j.videos.length){applyData(j);hi=0;if(!M.classList.contains('open'))render()}}).catch(()=>{});
 }
 </script>
 </body>

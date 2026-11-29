@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Walailak Channel Play</title>
 <meta name="description" content="ดูวิดีโอและถ่ายทอดสดจาก Walailak Channel มหาวิทยาลัยวลัยลักษณ์ ครบทุกรายการ แยกตาม Playlist">
 <meta name="theme-color" content="#130d1e">
+<meta name="google" content="notranslate">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -339,9 +340,11 @@ body{background:radial-gradient(900px 520px at 50% -120px,#3d2766 0%,#130d1e00 7
 .page h1{font-weight:600}
 
 /* detail page */
-.modal{background:#0a0610e6;padding:0;align-items:stretch!important;backdrop-filter:blur(6px)}
+.modal{background:#0a0610e6;padding:0;backdrop-filter:blur(6px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.modal.open{align-items:flex-start!important}
+.sheet{flex:none;height:auto!important;max-height:none!important;overflow:visible!important}
 .sheet{width:min(980px,100%);min-height:100%;border-radius:0;background:var(--bg);box-shadow:0 0 80px #000}
-@media(min-width:1000px){.modal{padding:28px 16px}.sheet{min-height:0;border-radius:30px;overflow:hidden}}
+@media(min-width:1000px){.modal{padding:28px 16px}.sheet{min-height:0;border-radius:30px;overflow:clip!important}}
 .stage{background:#000}
 .stage .poster{position:absolute;inset:0}
 .stage .poster>svg,.stage .poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -366,7 +369,7 @@ body{background:radial-gradient(900px 520px at 50% -120px,#3d2766 0%,#130d1e00 7
 .acts button:hover,.acts a:hover{background:#ffffff0a;color:#fff}
 .acts svg{width:24px;height:24px;color:#fff}
 .acts .on svg{color:var(--acc2)}
-.dtabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:14px 0 4px;overflow-x:auto;scrollbar-width:none}
+.dtabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:26px;border-bottom:1px solid var(--line);margin:14px -24px 4px;padding:0 24px;overflow-x:auto;scrollbar-width:none}
 .dtabs button{flex:none;height:46px;font-weight:500;color:var(--dim);position:relative}
 .dtabs button.on{color:#fff}
 .dtabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:3px;background:var(--grad)}
@@ -393,6 +396,7 @@ body{background:radial-gradient(900px 520px at 50% -120px,#3d2766 0%,#130d1e00 7
  .hero::after{background:linear-gradient(0deg,#2a1a45 6%,#2a1a45c0 40%,#2a1a4500 72%),linear-gradient(135deg,#7b5aa640,#f3732118)}
  .htxt{left:18px;right:18px;width:auto;bottom:22px}.hdots{right:18px;bottom:auto;top:16px}
  .info{padding:0 18px 30px}
+ .dtabs{margin:14px -18px 4px;padding:0 18px}
  .ep{grid-template-columns:128px minmax(0,1fr) auto}.ep em{display:none}
  .tabbar{background:#130d1ef0}.tabbar button.on svg{color:var(--acc2)}
  .srch-pill{display:none}
@@ -693,7 +697,7 @@ function startPlay(item){const rel=catList(item.c).filter(v=>v.id!==item.id&&!v.
 function epList(item){const l=catList(item.c).filter(v=>!v.hls).slice(0,60);
   return `<div class="sel">Playlist: ${esc(CATS[item.c]||'Walailak Channel')} <span style="color:var(--dim);font-weight:400">· ${catList(item.c).length} ตอน</span></div>`+l.map((v,i)=>`<div class="ep${v.id===item.id?' now':''}"><button class="th" data-v="${v.id}" data-auto="1" style="aspect-ratio:16/9;display:block" aria-label="เล่น ${esc(v.t)}">${pic(v)}<span class="po">${PLAY}</span></button><button data-v="${v.id}" style="text-align:left"><b>${i+1}. ${esc(v.sh||v.t)}</b><small>${[v.dur?durS(v.dur):'',v.age].filter(Boolean).join(' · ')}</small><em>${esc(v.d!==v.t?v.d:'')}</em></button><button class="mo${mine.includes(v.id)?' on':''}" data-my2="${v.id}" aria-label="บันทึกไว้ดูภายหลัง">${IC2.bm}</button></div>`).join('');}
 function simList(item){const other=(item.cats||[]).slice(1).flatMap(i=>catList(i));const pool=[...other,...TOP.map(byId),...LATEST].filter(v=>v&&v.id!==item.id&&!v.hls&&v.c!==item.c);
-  const seen=new Set(),out=[];for(const v of pool){if(!seen.has(v.id)){seen.add(v.id);out.push(v)}if(out.length>=12)break}
+  const seen=new Set(),out=[];for(const v of pool){if(!seen.has(v.id)){seen.add(v.id);out.push(v)}if(out.length>=24)break}
   return `<div class="grid" style="margin-top:18px">${out.map(v=>lc(v)).join('')}</div>`}
 function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);
   return `<p class="ds full" style="margin-top:16px">${esc(item.d)}</p><dl class="dl"><dt>ชื่อเต็ม</dt><dd>${esc(item.t)}</dd>${item.dur?`<dt>ความยาว</dt><dd>${durS(item.dur)}</dd>`:''}${item.views?`<dt>ยอดชม</dt><dd>${item.views.toLocaleString('th-TH')} ครั้ง</dd>`:''}${item.pub?`<dt>เผยแพร่</dt><dd>${new Date(item.pub).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}</dd>`:''}
@@ -723,7 +727,7 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go],[data-dt],[data-like],[data-share],[data-my2],#dsc');if(!g||!cur)return;const d=g.dataset;
   if(d.go){startPlay(cur);return}
   if(g.id==='dsc'){g.classList.toggle('full');return}
-  if(d.dt){dtab=d.dt;document.querySelectorAll('.dtabs button').forEach(b=>b.classList.toggle('on',b===g));$('tbody').innerHTML=tabBody(cur);return}
+  if(d.dt){dtab=d.dt;document.querySelectorAll('.dtabs button').forEach(b=>b.classList.toggle('on',b===g));$('tbody').innerHTML=tabBody(cur);const tb=document.querySelector('.dtabs');if(tb&&tb.getBoundingClientRect().top<0)tb.scrollIntoView();return}
   if(d.like){likes=likes.includes(d.like)?likes.filter(x=>x!==d.like):[...likes,d.like];store.set('likes',likes);g.classList.toggle('on');toast(likes.includes(d.like)?'ถูกใจแล้ว':'ยกเลิกถูกใจ');return}
   if(d.my2){mine=mine.includes(d.my2)?mine.filter(x=>x!==d.my2):[...mine,d.my2];store.set('mine',mine);g.classList.toggle('on');toast(mine.includes(d.my2)?'เพิ่มในรายการของฉันแล้ว':'นำออกจากรายการของฉัน');return}
   if(d.share){const url=location.origin+location.pathname+'?v='+cur.id;if(navigator.share){navigator.share({title:cur.t,url}).catch(()=>{})}else{navigator.clipboard.writeText(url).then(()=>toast('คัดลอกลิงก์แล้ว'),()=>toast(url))}}

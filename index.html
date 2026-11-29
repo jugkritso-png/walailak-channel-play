@@ -415,6 +415,68 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 .plw.islive #ptm{color:#fff;font-weight:600}
 .plw.err .end{display:flex}.plw.err .big,.plw.err .ctl{display:none}
 @media(max-width:700px){.livehero{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== watch experience ===== */
+.sheet>.x{z-index:30}
+.amb{position:absolute;left:0;right:0;top:0;height:70vh;background-size:cover;background-position:center;filter:blur(70px) saturate(1.4);opacity:0;transform:scale(1.2);pointer-events:none;transition:opacity .8s}
+.sheet.watch .amb{opacity:.35}
+.sheet{position:relative}
+.sheet>.stage,.sheet>.info,.sheet>.upn{position:relative;z-index:1}
+.upn{display:none}
+.sheet.watch .stage{position:sticky;top:0;z-index:20;box-shadow:0 10px 30px -10px #000}
+.sheet.watch .dtabs{top:var(--stageH,0px)}
+.sheet.watch .gplay,.sheet.watch .trl{display:none}
+.cdw{display:flex;align-items:center;gap:10px;font-size:14px;color:#ddd;min-height:8px}
+.cdw button{color:var(--acc);font-weight:600;padding:6px 8px;border-radius:8px}.cdw button:hover{background:#ffffff14}
+.cdr{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) var(--p),#ffffff26 0);position:relative}
+.cdr::before{content:"";position:absolute;inset:3px;border-radius:50%;background:#000}
+.cdr b{position:relative;font:600 15px Prompt,sans-serif}
+.uh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.uh b{font:600 17px Prompt,sans-serif}
+.sw{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:38px;height:22px;border-radius:99px;background:#ffffff2e;position:relative;transition:.2s}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--acc)}.sw input:checked+span::after{left:19px}
+.sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.ur{display:grid;grid-template-columns:168px minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:6px;border-radius:14px;align-items:start}
+.ur:hover{background:#ffffff0d}
+.ur .th{aspect-ratio:16/9;border-radius:12px}
+.ur b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:14px;line-height:1.4}
+.ur small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+@media(min-width:1100px){
+ .sheet.watch{width:min(1560px,100%);display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"stage side" "info side";column-gap:24px;padding:20px 24px 0;border-radius:24px}
+ .sheet.watch .stage{grid-area:stage;position:relative;border-radius:18px;overflow:hidden;top:auto}
+ .sheet.watch .info{grid-area:info;padding:0 4px 40px}
+ .sheet.watch .info h3{font-size:24px;margin-top:16px}
+ .sheet.watch .upn{grid-area:side;display:block;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 80px);overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+ .sheet.watch .dtabs{top:0}
+ .sheet.watch .x{top:30px;left:34px}
+}
+@media(min-width:1600px){.lc{width:320px}.pc{width:200px}body{font-size:16px}}
+/* mini player */
+.mbar{display:none}
+.modal.mini{position:fixed;inset:auto 16px 16px auto;width:min(380px,calc(100% - 24px));height:auto;padding:0;background:none;backdrop-filter:none;overflow:visible;display:block!important;z-index:70}
+.modal.mini .sheet{width:100%!important;min-height:0!important;display:block!important;padding:0!important;border-radius:16px!important;overflow:hidden!important;background:#141414;box-shadow:0 20px 50px #000c,0 0 0 1px #ffffff1a;animation:none}
+.modal.mini .info,.modal.mini .upn,.modal.mini .amb,.modal.mini .x{display:none!important}
+.modal.mini .stage{position:relative!important;top:auto;border-radius:0!important;cursor:pointer}
+.modal.mini .plw .ctl,.modal.mini .plw .skip,.modal.mini .plw .big,.modal.mini .plw .mark,.modal.mini .plw .shade{display:none!important}
+.modal.mini .plw.yt .vbox{aspect-ratio:16/9}
+.modal.mini .mbar{display:flex;align-items:center;gap:4px;padding:8px 8px 8px 14px}
+.mexp{flex:1;text-align:left;min-width:0}.mexp b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mexp small{color:var(--dim);font-size:12px}
+.mbtn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}.mbtn:hover{background:#ffffff14}.mbtn svg{width:20px;height:20px}
+@media(max-width:860px){.modal.mini{inset:auto 10px calc(84px + env(safe-area-inset-bottom)) 10px;width:auto}
+ .modal.mini .sheet{display:flex!important;align-items:center}.modal.mini .stage{width:42%;flex:none}.modal.mini .mbar{flex:1;padding:4px 4px 4px 10px}}
+/* phone turned sideways while watching: video takes the whole screen */
+@media (orientation:landscape) and (max-height:540px){
+ .modal.open:not(.mini) .sheet.watch .stage{position:fixed;inset:0;z-index:80;aspect-ratio:auto;height:100dvh}
+ .modal.open:not(.mini) .sheet.watch .plw.yt{position:absolute;inset:0;display:block}
+ .modal.open:not(.mini) .sheet.watch .plw.yt .vbox{position:absolute;inset:0;aspect-ratio:auto}
+ .modal.open:not(.mini) .sheet.watch .plw.yt .shade{display:block}
+ .modal.open:not(.mini) .sheet.watch .plw.yt .ctl{position:absolute;left:0;right:0;bottom:0;background:none;border:0;opacity:0;transform:translateY(8px);padding:0 max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left))}
+ .modal.open:not(.mini) .sheet.watch .plw.yt.show .ctl,.modal.open:not(.mini) .sheet.watch .plw.yt.paused .ctl{opacity:1;transform:none}
+ .modal.open:not(.mini) .sheet.watch .x{z-index:90;position:fixed}
+}
 </style>
 </head>
 <body>
@@ -435,8 +497,11 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="รายละเอียดรายการ">
   <div class="sheet">
     <button class="x" id="close" aria-label="ย้อนกลับ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="amb" id="amb" aria-hidden="true"></div>
     <div class="stage" id="stage"></div>
     <div class="info" id="info"></div>
+    <aside class="upn" id="upnext" aria-label="ถัดไป"></aside>
+    <div class="mbar"><button class="mexp" id="mexp" aria-label="ขยาย"><b id="mtitle"></b><small>Walailak Channel</small></button><button class="mbtn" id="mpp" aria-label="เล่น/หยุด"></button><button class="mbtn" id="mclose" aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -606,7 +671,7 @@ function playerHTML(item){
   <button class="skip b hm" data-pl="back" aria-label="ย้อน 10 วินาที">${IP.back.replace('<svg','<svg width="26"')}<span>10</span></button>
   <button class="big" data-pl="toggle" aria-label="เล่น/หยุด" id="pbig">${IP.play}</button>
   <button class="skip f hm" data-pl="fwd" aria-label="ข้าม 10 วินาที">${IP.fwd.replace('<svg','<svg width="26"')}<span>10</span></button>
-  <div class="end"><small>ดูจบแล้ว</small><b id="pnext"></b><div class="cta"><button class="btn gr" data-pl="replay">${IP.re.replace('<svg','<svg width="20"')} ดูอีกครั้ง</button><button class="btn acc" data-pl="next" id="pnb">${PLAY} ตอนถัดไป</button></div></div></div>
+  <div class="end"><small>ดูจบแล้ว</small><b id="pnext"></b><div class="cdw" id="cdw"></div><div class="cta"><button class="btn gr" data-pl="replay">${IP.re.replace('<svg','<svg width="20"')} ดูอีกครั้ง</button><button class="btn acc" data-pl="next" id="pnb">${PLAY} ตอนถัดไป</button></div></div></div>
   <div class="ctl"><div class="sk" id="psk"><div class="tr"><div class="bf" id="pbf"></div><div class="fl" id="pfl"></div></div><div class="kn" id="pkn"></div><input type="range" id="pseek" min="0" max="1000" value="0" aria-label="ตำแหน่งวิดีโอ"></div>
    <div class="cr"><button data-pl="toggle" id="ppp" aria-label="เล่น/หยุด">${IP.play}</button><button data-pl="back" aria-label="ย้อน 10 วินาที">${IP.back}</button><button data-pl="fwd" aria-label="ข้าม 10 วินาที">${IP.fwd}</button>
    <button data-pl="mute" id="pmu" aria-label="เปิด/ปิดเสียง">${IP.vol}</button><input class="vol" id="pvol" type="range" min="0" max="100" value="100" aria-label="ระดับเสียง"><time id="ptm">0:00 / 0:00</time>
@@ -630,7 +695,7 @@ async function H5Player(slot,src,start,ev){
 async function mountPlayer(item,next){
   nextV=next||null;killPlayer(true);
   const rs=resume[item.id],start=rs&&rs.t>10&&rs.t<rs.d-15?Math.floor(rs.t):0;
-  const ev={onReady:e=>{try{e.target.setVolume(+($('pvol')?.value||100));e.target.playVideo()}catch(_){}},onStateChange:onState,onError:e=>onPErr(e,item)};
+  const ev={onReady:e=>{try{e.target.setVolume(pref.vol);if($('pvol'))$('pvol').value=pref.vol;if(pref.rate!==1&&!item.liveNow){e.target.setPlaybackRate(pref.rate);$('pspd').textContent=pref.rate+'x'}e.target.playVideo();if(start>10)toast('เล่นต่อจาก '+fmt(start))}catch(_){}},onStateChange:onState,onError:e=>onPErr(e,item)};
   $('plw').classList.toggle('islive',!!item.liveNow);
   if(item.hls){try{P=await H5Player($('ytp'),item.hls,start,ev)}catch(_){return}}
   else{await loadYT();if(cur!==item||!$('ytp'))return;
@@ -644,14 +709,16 @@ function onPErr(e,item){const w=$('plw');if(!w)return;const c=e&&e.data;const ms
   w.classList.remove('loading');w.classList.add('err');const b=w.querySelector('.end');b.innerHTML=`<small>${msg}</small><b>${esc(item.t)}</b><div class="cta">${c===100?'':`<a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} ดูบน YouTube</a>`}</div>`}
 function onState(e){const w=$('plw');if(!w)return;const st=e.data;
   w.classList.toggle('loading',st===3||st===-1);w.classList.toggle('paused',st!==1);w.classList.toggle('ended',st===0);
-  const ic=st===1?IP.pause:IP.play;$('pbig').innerHTML=ic;$('ppp').innerHTML=ic;if(st===1)wake();if(st===0)saveRes(true)}
+  const ic=st===1?IP.pause:IP.play;$('pbig').innerHTML=ic;$('ppp').innerHTML=ic;$('mpp').innerHTML=ic;if(st===1){wake();stopCd()}if(st===0){saveRes(true);startCd()}}
+function stopCd(){clearInterval(cdT);cdT=null;const c=$('cdw');if(c)c.innerHTML=''}
+function startCd(){stopCd();const c=$('cdw');if(!c||!nextV||!pref.auto)return;let n=6;const tick=()=>{n--;if(n<=0){stopCd();plAct('next');return}c.innerHTML=`<span class="cdr" style="--p:${(6-n)/6*100}%"><b>${n}</b></span> เล่นตอนถัดไปอัตโนมัติ <button data-pl="cancelnext">ยกเลิก</button>`};tick();cdT=setInterval(tick,1000)}
 function upd(){if(!P||!P.getDuration||!$('plw'))return;const d=P.getDuration()||0,t=P.getCurrentTime()||0,b=P.getVideoLoadedFraction?P.getVideoLoadedFraction():0;
   if(!$('psk').classList.contains('drag')){const p=d?t/d*100:0;$('pfl').style.width=p+'%';$('pkn').style.left=p+'%';$('pseek').value=d?t/d*1000:0}
   $('pbf').style.width=(b*100)+'%';$('ptm').textContent=cur&&cur.liveNow?'● สด':`${fmt(t)} / ${fmt(d)}`;
   if(Date.now()-lastSave>4000){lastSave=Date.now();saveRes()}}
 function saveRes(done){if(!P||!cur||!P.getDuration||cur.liveNow)return;const d=P.getDuration(),t=P.getCurrentTime();if(!d)return;
   if(done||t>d-15)delete resume[cur.id];else if(t>5)resume[cur.id]={t,d};store.set('resume',resume)}
-function killPlayer(keepDom){clearInterval(pTick);clearTimeout(hideT);if(P){saveRes();try{P.destroy()}catch(_){}}P=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function killPlayer(keepDom){stopCd();clearInterval(pTick);clearTimeout(hideT);if(P){saveRes();try{P.destroy()}catch(_){}}P=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 function wake(){const w=$('plw');if(!w)return;w.classList.add('show');w.classList.remove('idle');clearTimeout(hideT);hideT=setTimeout(()=>{if(P&&P.getPlayerState&&P.getPlayerState()===1){w.classList.remove('show');w.classList.add('idle')}},2800)}
 function seekBy(x){if(!P)return;const t=Math.max(0,Math.min(P.getDuration()-1,P.getCurrentTime()+x));P.seekTo(t,true);upd();
   const r=$(x<0?'ripl':'ripr');if(r){r.classList.add('on');setTimeout(()=>r.classList.remove('on'),350)}}
@@ -659,9 +726,10 @@ function plAct(a){if(!P||!P.getPlayerState){return}const w=$('plw');
   if(a==='toggle'){P.getPlayerState()===1?P.pauseVideo():P.playVideo()}
   else if(a==='back')seekBy(-10);else if(a==='fwd')seekBy(10);
   else if(a==='mute'){P.isMuted()?P.unMute():P.mute();setTimeout(()=>$('pmu').innerHTML=P.isMuted()?IP.mute:IP.vol,60)}
-  else if(a==='speed'){const c=P.getPlaybackRate(),n=SPEEDS[(SPEEDS.indexOf(c)+1)%SPEEDS.length];P.setPlaybackRate(n);$('pspd').textContent=n+'x'}
+  else if(a==='speed'){const c=P.getPlaybackRate(),n=SPEEDS[(SPEEDS.indexOf(c)+1)%SPEEDS.length];P.setPlaybackRate(n);$('pspd').textContent=n+'x';pref.rate=n;savePref()}
   else if(a==='fs')toggleFs();
-  else if(a==='replay'){P.seekTo(0,true);P.playVideo()}
+  else if(a==='replay'){stopCd();P.seekTo(0,true);P.playVideo()}
+  else if(a==='cancelnext'){stopCd()}
   else if(a==='next'&&nextV){killPlayer();$('stage').innerHTML='';open(nextV,false,true)}
   wake()}
 function toggleFs(){const w=$('plw');if(!w)return;const on=document.fullscreenElement||w.classList.contains('pfs');
@@ -670,16 +738,16 @@ function toggleFs(){const w=$('plw');if(!w)return;const on=document.fullscreenEl
   else w.classList.add('pfs');
   setTimeout(()=>{const f=document.fullscreenElement||w.classList.contains('pfs');$('pfs').innerHTML=f?IP.xfs:IP.fs},120)}
 document.addEventListener('fullscreenchange',()=>{const b=$('pfs');if(b)b.innerHTML=document.fullscreenElement?IP.xfs:IP.fs});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b){e.stopPropagation();plAct(b.dataset.pl);return}
+document.addEventListener('click',e=>{if(M.classList.contains('mini'))return;const b=e.target.closest('[data-pl]');if(b){e.stopPropagation();plAct(b.dataset.pl);return}
   if(e.target.id==='ptap'){const w=$('plw'),now=Date.now(),coarse=matchMedia('(pointer:coarse)').matches,x=e.offsetX/e.target.clientWidth;
     if(now-lastTap<300&&(x<.35||x>.65)){seekBy(x<.35?-10:10);lastTap=0;return}lastTap=now;
     if(coarse){w.classList.contains('show')?(w.classList.remove('show'),w.classList.add('idle')):wake()}else plAct('toggle')}},true);
 document.addEventListener('dblclick',e=>{if(e.target.id==='ptap'&&!matchMedia('(pointer:coarse)').matches){plAct('toggle');toggleFs()}});
 document.addEventListener('mousemove',e=>{if(e.target.closest&&e.target.closest('#plw'))wake()},{passive:true});
 document.addEventListener('input',e=>{if(e.target.id==='pseek'&&P){const d=P.getDuration(),p=e.target.value/10;$('psk').classList.add('drag');$('pfl').style.width=p+'%';$('pkn').style.left=p+'%';$('ptm').textContent=`${fmt(d*p/100)} / ${fmt(d)}`;wake()}
-  if(e.target.id==='pvol'&&P){P.setVolume(+e.target.value);if(+e.target.value>0&&P.isMuted())P.unMute();$('pmu').innerHTML=+e.target.value?IP.vol:IP.mute}});
+  if(e.target.id==='pvol'&&P){P.setVolume(+e.target.value);pref.vol=+e.target.value;savePref();if(+e.target.value>0&&P.isMuted())P.unMute();$('pmu').innerHTML=+e.target.value?IP.vol:IP.mute}});
 document.addEventListener('change',e=>{if(e.target.id==='pseek'&&P){P.seekTo(P.getDuration()*e.target.value/1000,true);$('psk').classList.remove('drag');upd()}});
-document.addEventListener('keydown',e=>{if(!P||!M.classList.contains('open')||/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
+document.addEventListener('keydown',e=>{if(!P||!M.classList.contains('open')||M.classList.contains('mini')||/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
   const k=e.key.toLowerCase();if(k===' '||k==='k'){e.preventDefault();plAct('toggle')}else if(k==='arrowleft'||k==='j'){e.preventDefault();seekBy(k==='j'?-10:-5)}else if(k==='arrowright'||k==='l'){e.preventDefault();seekBy(k==='l'?10:5)}else if(k==='m')plAct('mute');else if(k==='f')toggleFs()});
 const M=$('modal');
 const IC2={like:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.7 0 2.6 1.3 2.2 3L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>',
@@ -689,11 +757,23 @@ const IC2={like:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>',
  dots:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
  bm:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'};
-let likes=store.get('likes',[]),dtab='ep';
+let likes=store.get('likes',[]),dtab='ep',pref=Object.assign({vol:100,rate:1,auto:true},store.get('pref',{})),cdT=null;
+const savePref=()=>store.set('pref',pref);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function poster(item){return `<div class="poster">${art(seedOf(item.id)+4)}${item.hls?'':`<img src="https://i.ytimg.com/vi/${item.id}/maxresdefault.jpg" alt="">`}</div>`}
-function startPlay(item){const rel=catList(item.c).filter(v=>v.id!==item.id&&!v.hls);
-  if(EMBED){$('stage').innerHTML=playerHTML(item);mountPlayer(item,rel[0])}else window.open(item.url,'_blank','noopener')}
+function queue(item){const l=catList(item.c).filter(v=>!v.hls),i=l.findIndex(v=>v.id===item.id);const after=i<0?l:[...l.slice(i+1),...l.slice(0,i)];
+  const seen=new Set([item.id]),out=[];for(const v of [...after,...LATEST,...TOP.map(byId)]){if(v&&!v.hls&&!seen.has(v.id)){seen.add(v.id);out.push(v)}if(out.length>=20)break}return out}
+function upNextHTML(item,q){return `<div class="uh"><b>ถัดไป</b><label class="sw"><input type="checkbox" id="autoN" ${pref.auto?'checked':''}><span></span>เล่นต่ออัตโนมัติ</label></div>`+q.map((v,k)=>`<button class="ur" data-v="${v.id}" data-auto="1"><div class="th">${pic(v)}${v.dur?`<span class="du">${durS(v.dur)}</span>`:''}${k===0?'<span class="tg" style="background:var(--acc)">ถัดไป</span>':''}</div><div><b>${esc(v.sh||v.t)}</b><small>${esc(v.c<0?'ถ่ายทอดสด':SHORT[v.c]||'')}</small><small>${[v.views?views(v.views):'',v.age&&v.views?'':v.age].filter(Boolean).join(' · ')}</small></div></button>`).join('')}
+function startPlay(item){
+  if(!EMBED){window.open(item.url,'_blank','noopener');return}
+  const q=queue(item),sh=M.querySelector('.sheet');sh.classList.add('watch');
+  $('amb').style.backgroundImage=item.hls?'':`url(https://i.ytimg.com/vi/${item.id}/mqdefault.jpg)`;
+  $('upnext').innerHTML=upNextHTML(item,q);$('mtitle').textContent=item.sh||item.t;
+  $('stage').innerHTML=playerHTML(item);mountPlayer(item,q[0]);
+  if(!matchMedia('(min-width:1100px)').matches)M.scrollTop=0;
+}
+new ResizeObserver(()=>{const st=$('stage');M.style.setProperty('--stageH',(st?st.offsetHeight:0)+'px')}).observe(document.getElementById('stage'));
+document.addEventListener('change',e=>{if(e.target.id==='autoN'){pref.auto=e.target.checked;savePref();toast(pref.auto?'เปิดเล่นต่ออัตโนมัติ':'ปิดเล่นต่ออัตโนมัติ')}});
 function epList(item){const l=catList(item.c).filter(v=>!v.hls).slice(0,60);
   return `<div class="sel">Playlist: ${esc(CATS[item.c]||'Walailak Channel')} <span style="color:var(--dim);font-weight:400">· ${catList(item.c).length} ตอน</span></div>`+l.map((v,i)=>`<div class="ep${v.id===item.id?' now':''}"><button class="th" data-v="${v.id}" data-auto="1" style="aspect-ratio:16/9;display:block" aria-label="เล่น ${esc(v.t)}">${pic(v)}<span class="po">${PLAY}</span></button><button data-v="${v.id}" style="text-align:left"><b>${i+1}. ${esc(v.sh||v.t)}</b><small>${[v.dur?durS(v.dur):'',v.age].filter(Boolean).join(' · ')}</small><em>${esc(v.d!==v.t?v.d:'')}</em></button><button class="mo${mine.includes(v.id)?' on':''}" data-my2="${v.id}" aria-label="บันทึกไว้ดูภายหลัง">${IC2.bm}</button></div>`).join('');}
 function simList(item){const other=(item.cats||[]).slice(1).flatMap(i=>catList(i));const pool=[...other,...TOP.map(byId),...LATEST].filter(v=>v&&v.id!==item.id&&!v.hls&&v.c!==item.c);
@@ -704,7 +784,7 @@ function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);
   <dt>Playlist</dt><dd>${pls.map(i=>`<button class="chipl" data-cat="${i}">${esc(CATS[i])}</button>`).join('')}</dd><dt>ช่อง</dt><dd>Walailak Channel · มหาวิทยาลัยวลัยลักษณ์</dd></dl>`}
 function tabBody(item){return dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
 function open(item,live,auto){
-  cur=item;dtab='ep';
+  cur=item;dtab='ep';M.classList.remove('mini');M.querySelector('.sheet').classList.remove('watch');$('upnext').innerHTML='';$('amb').style.backgroundImage='';
   if(!live&&item&&!item.hls){try{history.replaceState(null,'',location.pathname+'?v='+item.id+location.hash)}catch(_){}}
   if(live){
     const n=nowProg(item);
@@ -732,7 +812,13 @@ document.addEventListener('click',e=>{
   if(d.my2){mine=mine.includes(d.my2)?mine.filter(x=>x!==d.my2):[...mine,d.my2];store.set('mine',mine);g.classList.toggle('on');toast(mine.includes(d.my2)?'เพิ่มในรายการของฉันแล้ว':'นำออกจากรายการของฉัน');return}
   if(d.share){const url=location.origin+location.pathname+'?v='+cur.id;if(navigator.share){navigator.share({title:cur.t,url}).catch(()=>{})}else{navigator.clipboard.writeText(url).then(()=>toast('คัดลอกลิงก์แล้ว'),()=>toast(url))}}
 });
-function shut(){try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}killPlayer();$('stage').innerHTML='';M.classList.remove('open');document.body.style.overflow='';render()}
+function minimize(){M.classList.add('mini');M.scrollTop=0;document.body.style.overflow='';try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}const w=$('plw');if(w&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function expand(){M.classList.remove('mini');document.body.style.overflow='hidden';if(cur&&!cur.hls){try{history.replaceState(null,'',location.pathname+'?v='+cur.id+location.hash)}catch(_){}}}
+document.addEventListener('click',e=>{if(!M.classList.contains('mini'))return;
+  if(e.target.closest('#mpp')){e.stopPropagation();plAct('toggle');return}
+  if(e.target.closest('#mclose')){e.stopPropagation();shut();return}
+  if(e.target.closest('#mexp')||e.target.closest('#stage')){e.stopPropagation();e.preventDefault();expand()}},true);
+function shut(){M.classList.remove('mini');M.querySelector('.sheet').classList.remove('watch');try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}killPlayer();$('stage').innerHTML='';M.classList.remove('open');document.body.style.overflow='';render()}
 function onScroll(){$('top').classList.toggle('solid',scrollY>30||route()!=='home')}
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 document.addEventListener('load',e=>{const i=e.target;if(i.tagName==='IMG'&&i.naturalWidth<200&&/maxres/.test(i.src))i.src=i.src.replace('maxresdefault','hqdefault')},true);
@@ -743,14 +829,14 @@ document.addEventListener('click',e=>{
   if(d.r){if(d.r==='browse')cat=-1;if(location.hash==='#'+d.r)render();else location.hash=d.r;scrollTo(0,0);return}
   if(d.cat!==undefined){e.preventDefault();if(M.classList.contains('open'))shut();cat=+d.cat;shown=48;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
   if(d.h){hi=+d.h;clearInterval(heroT);heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);return}
-  if(d.v){if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(findAny(d.v),false,!!d.auto||M.classList.contains('open'));return}
+  if(d.v){if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(findAny(d.v),false,true);return}
   if(d.c!==undefined){open(CH[+d.c],true);return}
-  if(t.id==='close')shut();
+  if(t.id==='close'){P&&M.querySelector('.sheet').classList.contains('watch')?minimize():shut()}
 });
 document.addEventListener('click',e=>{if(e.target.id==='more'){const y=scrollY;shown+=48;render();scrollTo(0,y)}});
 addEventListener('hashchange',()=>{shown=48});
-M.addEventListener('click',e=>{if(e.target===M)shut()});
-document.addEventListener('keydown',e=>{if(M.classList.contains('open')&&e.key==='Escape'){const w=$('plw');if(w&&w.classList.contains('pfs')){w.classList.remove('pfs');return}if(!document.fullscreenElement)shut()}});
+M.addEventListener('click',e=>{if(e.target===M&&!M.classList.contains('mini'))(P?minimize():shut())});
+document.addEventListener('keydown',e=>{if(M.classList.contains('open')&&e.key==='Escape'){const w=$('plw');if(w&&w.classList.contains('pfs')){w.classList.remove('pfs');return}if(!document.fullscreenElement&&!M.classList.contains('mini'))(P?minimize():shut())}});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
 addEventListener('scroll',onScroll,{passive:true});
 render();

@@ -32,6 +32,9 @@ def details(vid):
         return None
 
 
+API_STATE = {"state": "unused" if API_KEY else "none", "error": ""}
+
+
 def api_details(ids):
     """รายละเอียดผ่าน YouTube Data API (ถ้าตั้ง YOUTUBE_API_KEY ไว้) ครั้งละ 50 คลิป"""
     out = {}
@@ -40,8 +43,15 @@ def api_details(ids):
         try:
             data = json.loads(urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/videos?{q}", timeout=30).read())
         except Exception as e:  # noqa: BLE001
-            print(f"api error: {e}", file=sys.stderr)
+            msg = str(e)
+            try:
+                msg = json.loads(e.read()).get("error", {}).get("message", msg)  # HTTPError: เหตุผลจาก Google
+            except Exception:  # noqa: BLE001
+                pass
+            print(f"api error: {msg}", file=sys.stderr)
+            API_STATE.update(state="error", error=msg[:200])
             break
+        API_STATE.update(state="ok", error="")
         for it in data.get("items", []):
             sn, st = it.get("snippet", {}), it.get("statistics", {})
             out[it["id"]] = {"description": sn.get("description", ""), "upload_date": (sn.get("publishedAt") or "")[:10].replace("-", ""),
@@ -253,12 +263,13 @@ def rss(channel_id=CHANNEL_ID):
 
 
 def main():
-    old = {}
+    old, old_raw = {}, {}
     if OUT.exists():
         try:
-            old = {v["id"]: v for v in json.loads(OUT.read_text("utf-8"))["videos"]}
+            old_raw = json.loads(OUT.read_text("utf-8"))
+            old = {v["id"]: v for v in old_raw["videos"]}
         except Exception:  # noqa: BLE001
-            old = {}
+            old, old_raw = {}, {}
     vids, streams, feed = flat("videos"), flat("streams"), rss()
     live_ids = {e["id"] for e in streams}
     feed_by = {f["id"]: f for f in feed}
@@ -380,8 +391,12 @@ def main():
     for p in pls:
         p["videos"] = [i for i in p["videos"] if i in known]
     pls = [p for p in pls if p["videos"]]
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%d %H:%M")
+    added = [v["id"] for v in result if old and v["id"] not in old]
+    recent = [{"id": i, "at": now} for i in added] + [x for x in (old_raw.get("recent_added") or []) if x.get("id") in known and x.get("id") not in added]
+    print(f"new videos this run: {len(added)} · api: {API_STATE['state']}")
     data = {"channel": "Walailak Channel", "source": CHANNEL,
-            "updated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%d %H:%M"),
+            "updated": now, "added_last": len(added), "recent_added": recent[:30], "api": API_STATE,
             "count": len(result), "playlists": pls, "videos": result,
             "sources_hash": sources_hash(), "sources_status": status}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")

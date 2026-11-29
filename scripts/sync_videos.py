@@ -320,6 +320,11 @@ def main():
             "count": len(result), "playlists": pls, "videos": result,
             "sources_hash": sources_hash(), "sources_status": status}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+    try:
+        from share_pages import write_share_pages
+        print(f"share pages: {write_share_pages(result)}")
+    except Exception as e:  # noqa: BLE001
+        print(f"share pages error: {e}", file=sys.stderr)
     print(f"wrote {len(result)} videos, {len(pls)} playlists (videos tab {len(vids)}, streams {len(streams)}, rss {len(feed)})")
 
 

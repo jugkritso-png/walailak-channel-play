@@ -165,7 +165,16 @@ main{padding-bottom:30px}
 
 /* custom player */
 .plw{position:absolute;inset:0;background:#000;overflow:hidden;user-select:none;-webkit-user-select:none}
-.plw #ytp,.plw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.plw .vbox{position:absolute;inset:0}
+.plw #ytp,.plw iframe,.plw video{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;object-fit:contain;background:#000}
+.stage:has(.plw.yt){aspect-ratio:auto}
+.plw.yt{position:relative;inset:auto}
+.plw.yt .vbox{position:relative;inset:auto;aspect-ratio:16/9}
+.plw.yt .ctl{position:static;opacity:1;transform:none;background:#000;padding:4px 16px 10px;border-bottom:1px solid var(--line)}
+.plw.yt .shade{display:none}
+.plw.pfs.yt,.plw.yt:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#000}
+.plw.pfs.yt .vbox,.plw.yt:fullscreen .vbox{flex:1;aspect-ratio:auto}
+
 .plw .tap{position:absolute;inset:0;z-index:2;cursor:pointer}
 .plw.idle .tap{cursor:none}
 .plw .mark{position:absolute;z-index:3;left:16px;top:14px;font:700 13px Prompt,sans-serif;opacity:.0;transition:opacity .3s;pointer-events:none;display:flex;gap:6px;align-items:center;text-shadow:0 1px 6px #000}
@@ -288,6 +297,9 @@ const V=[
  ['u_IwyKIsJ-0','น้องๆ โรงเรียนธิดาแม่พระ สุราษฎร์ธานี ตะลุยสตูดิโอ Walailak Channel',2,'ราว 3 ปีก่อน','นักเรียนมัธยมเยี่ยมชมสตูดิโอของ Walailak Channel','ตะลุยสตูดิโอ Walailak Channel'],
  ['qICpnJCWK4s','Language Institute Festival และ Walailak Young Ambassador Camp 2018',2,'ราว 8 ปีก่อน','รายการ @Walailak พากิจกรรมของสถาบันภาษา','Young Ambassador Camp 2018']
 ].map(([id,t,c,age,d,sh])=>({id,t,c,cat:CATS[c],age,d,sh,url:'https://www.youtube.com/watch?v='+id}));
+/* ตัวอย่างวิดีโอที่สตรีมจากเซิร์ฟเวอร์ของเราเอง (HLS) — ใช้คลิปทดสอบสาธารณะ Big Buck Bunny แทนไฟล์จริงของ ม. */
+const DEMO={id:'demo-hls',t:'ตัวอย่าง: สตรีมจากเซิร์ฟเวอร์ของเราเอง (ไม่มี YouTube)',c:2,cat:'ตัวอย่างระบบสตรีมของ ม.',age:'',d:'คลิปทดสอบสาธารณะ Big Buck Bunny สตรีมแบบ HLS ผ่านเครื่องเล่นของแอปทั้งหมด ไม่มีส่วนใดของ YouTube',sh:'สตรีมจากเซิร์ฟเวอร์ของเราเอง',hls:'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',url:''};
+V.unshift(DEMO);
 const HERO=['tt9So42FS9o','LmAcm588aQo','0v0Q0vsn7FU','jEFU1YKTKYM'];
 const TOP=['tt9So42FS9o','0v0Q0vsn7FU','LmAcm588aQo','mCqCJkkgmTo','8LFe81auTok','t9l48jc15yc','jEFU1YKTKYM','u_IwyKIsJ-0','RbU2WhgNesE','Lnljei-Uh8M'];
 const PICK=['LmAcm588aQo','jEFU1YKTKYM','0v0Q0vsn7FU','u_IwyKIsJ-0','t9l48jc15yc','qICpnJCWK4s','8icSvxIEu-k','mCqCJkkgmTo'];
@@ -327,9 +339,10 @@ function render(){
     el.innerHTML=`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
      +shelf('ช่องทีวีสด',CH.map(chTile).join(''),'<a href="#live">ผังรายการทีวี ›</a>')
      +(rec.length?shelf('ดูต่อ',rec.map(v=>lc(v,resume[v.id]?Math.round(resume[v.id].t/resume[v.id].d*100):0)).join('')):'')
+     +shelf('ทดลอง: เครื่องเล่นแบบไม่มี YouTube',lc(DEMO),'')
      +shelf('Top 10 ใน Walailak Channel',TOP.map((id,i)=>`<div class="top10"><span class="n">${i+1}</span>${pc(byId(id))}</div>`).join(''))
      +shelf('รายการแนะนำ',PICK.map(id=>pc(byId(id))).join(''))
-     +CATS.map((c,i)=>shelf(c,V.filter(v=>v.c===i).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join('')+src;
+     +CATS.map((c,i)=>shelf(c,V.filter(v=>v.c===i&&!v.hls).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join('')+src;
     heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);
   }else if(r==='live'){
     const hw=matchMedia('(max-width:860px)').matches?130:180,h=new Date().getHours()+new Date().getMinutes()/60;
@@ -372,24 +385,43 @@ const SPEEDS=[0.75,1,1.25,1.5,2];
 function loadYT(){if(YTP)return YTP;YTP=new Promise(res=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=res;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)});return YTP}
 const fmt=x=>{x=Math.max(0,Math.floor(x||0));const h=x/3600|0,m=(x%3600)/60|0,s=String(x%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
 function playerHTML(item){
-  return `<div class="plw paused loading" id="plw"><div id="ytp"></div><div class="shade"></div>
-  <div class="mark">Walailak Channel <i>PLAY</i></div>
+  const yt=!item.hls;
+  return `<div class="plw paused loading${yt?' yt':''}" id="plw"><div class="vbox"><div id="ytp"></div><div class="shade"></div>
+  ${yt?'':'<div class="mark">Walailak Channel <i>PLAY</i></div>'}
   <div class="tap" id="ptap"></div><div class="rip l" id="ripl">« 10 วินาที</div><div class="rip r" id="ripr">10 วินาที »</div><div class="ld"></div>
   <button class="skip b hm" data-pl="back" aria-label="ย้อน 10 วินาที">${IP.back.replace('<svg','<svg width="26"')}<span>10</span></button>
   <button class="big" data-pl="toggle" aria-label="เล่น/หยุด" id="pbig">${IP.play}</button>
   <button class="skip f hm" data-pl="fwd" aria-label="ข้าม 10 วินาที">${IP.fwd.replace('<svg','<svg width="26"')}<span>10</span></button>
+  <div class="end"><small>ดูจบแล้ว</small><b id="pnext"></b><div class="cta"><button class="btn gr" data-pl="replay">${IP.re.replace('<svg','<svg width="20"')} ดูอีกครั้ง</button><button class="btn acc" data-pl="next" id="pnb">${PLAY} ตอนถัดไป</button></div></div></div>
   <div class="ctl"><div class="sk" id="psk"><div class="tr"><div class="bf" id="pbf"></div><div class="fl" id="pfl"></div></div><div class="kn" id="pkn"></div><input type="range" id="pseek" min="0" max="1000" value="0" aria-label="ตำแหน่งวิดีโอ"></div>
    <div class="cr"><button data-pl="toggle" id="ppp" aria-label="เล่น/หยุด">${IP.play}</button><button data-pl="back" aria-label="ย้อน 10 วินาที">${IP.back}</button><button data-pl="fwd" aria-label="ข้าม 10 วินาที">${IP.fwd}</button>
    <button data-pl="mute" id="pmu" aria-label="เปิด/ปิดเสียง">${IP.vol}</button><input class="vol" id="pvol" type="range" min="0" max="100" value="100" aria-label="ระดับเสียง"><time id="ptm">0:00 / 0:00</time>
-   <span class="sp"></span><button class="spd" data-pl="speed" id="pspd" aria-label="ความเร็ว">1x</button><button data-pl="fs" id="pfs" aria-label="เต็มจอ">${IP.fs}</button></div></div>
-  <div class="end"><small>ดูจบแล้ว</small><b id="pnext"></b><div class="cta"><button class="btn gr" data-pl="replay">${IP.re.replace('<svg','<svg width="20"')} ดูอีกครั้ง</button><button class="btn acc" data-pl="next" id="pnb">${PLAY} ตอนถัดไป</button></div></div></div>`;
+   <span class="sp"></span><button class="spd" data-pl="speed" id="pspd" aria-label="ความเร็ว">1x</button><button data-pl="fs" id="pfs" aria-label="เต็มจอ">${IP.fs}</button></div></div></div>`;
+}
+/* HTML5 / HLS source with the same API shape as YT.Player */
+let HLSP=null;
+function loadHls(){if(HLSP)return HLSP;HLSP=new Promise((res,rej)=>{if(window.Hls)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});return HLSP}
+async function H5Player(slot,src,start,ev){
+  const v=document.createElement('video');v.id='ytp';v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';slot.replaceWith(v);
+  let hls=null,ready=false;
+  if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=src;else{await loadHls();if(Hls.isSupported()){hls=new Hls({maxBufferLength:30});hls.loadSource(src);hls.attachMedia(v)}else v.src=src}
+  const api={getDuration:()=>isFinite(v.duration)?v.duration:0,getCurrentTime:()=>v.currentTime,getVideoLoadedFraction:()=>v.buffered.length&&v.duration?v.buffered.end(v.buffered.length-1)/v.duration:0,
+   getPlayerState:()=>v.ended?0:v.paused?2:1,playVideo:()=>{v.play().catch(()=>ev.onStateChange({data:2}))},pauseVideo:()=>v.pause(),seekTo:t=>{v.currentTime=t},setVolume:x=>{v.volume=x/100},
+   isMuted:()=>v.muted,mute:()=>{v.muted=true},unMute:()=>{v.muted=false},getPlaybackRate:()=>v.playbackRate,setPlaybackRate:r=>{v.playbackRate=r},destroy:()=>{try{hls&&hls.destroy()}catch(_){}v.removeAttribute('src');v.load()}};
+  const st=d=>ev.onStateChange({data:d});
+  v.addEventListener('playing',()=>st(1));v.addEventListener('pause',()=>{if(!v.ended)st(2)});v.addEventListener('waiting',()=>st(3));v.addEventListener('ended',()=>st(0));
+  v.addEventListener('loadedmetadata',()=>{if(ready)return;ready=true;if(start)v.currentTime=start;ev.onReady({target:api})});
+  return api;
 }
 async function mountPlayer(item,next){
-  nextV=next||null;killPlayer(true);await loadYT();if(cur!==item||!$('ytp'))return;
+  nextV=next||null;killPlayer(true);
   const rs=resume[item.id],start=rs&&rs.t>10&&rs.t<rs.d-15?Math.floor(rs.t):0;
-  P=new YT.Player('ytp',{videoId:item.id,host:'https://www.youtube-nocookie.com',
-    playerVars:{controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,cc_load_policy:0,playsinline:1,autoplay:1,start,origin:location.origin},
-    events:{onReady:e=>{try{e.target.setVolume(+($('pvol')?.value||100));e.target.playVideo()}catch(_){}},onStateChange:onState}});
+  const ev={onReady:e=>{try{e.target.setVolume(+($('pvol')?.value||100));e.target.playVideo()}catch(_){}},onStateChange:onState};
+  if(item.hls){try{P=await H5Player($('ytp'),item.hls,start,ev)}catch(_){return}}
+  else{await loadYT();if(cur!==item||!$('ytp'))return;
+   P=new YT.Player('ytp',{videoId:item.id,host:'https://www.youtube-nocookie.com',
+    playerVars:{controls:0,disablekb:1,fs:0,rel:0,iv_load_policy:3,cc_load_policy:0,playsinline:1,autoplay:1,start,origin:location.origin},events:ev})}
+  if(cur!==item)return;
   clearInterval(pTick);pTick=setInterval(upd,250);wake();
   if(nextV){$('pnext').textContent='ถัดไป: '+nextV.t}else{$('pnb').style.display='none';$('pnext').textContent=item.t}
 }
@@ -444,10 +476,10 @@ function open(item,live){
     $('stage').innerHTML=EMBED
      ?playerHTML(item)
      :`${art(seedOf(item.id)+4)}<img src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg" alt=""><div class="fd"></div><div class="go"><a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} ดูบน YouTube</a></div>`;
-    const rel=V.filter(v=>v.c===item.c&&v.id!==item.id);
+    const rel=V.filter(v=>v.c===item.c&&v.id!==item.id&&!v.hls);
     if(EMBED)mountPlayer(item,rel[0]);
     $('info').innerHTML=`<div class="badges">${isLive(item)?'<span class="bd lv">LIVE ย้อนหลัง</span>':''}<span class="bd p">Walailak Channel</span><span class="bd o">HD</span></div><h3>${esc(item.t)}</h3><div class="mt"><span>${esc(item.cat)}</span>${item.age?`<span>${item.age}</span>`:''}</div><p>${esc(item.d)}</p>
-    <div class="cta"><a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} เปิดใน YouTube</a><button class="btn gr" data-my="${item.id}">${mine.includes(item.id)?CHECK:PLUS} รายการของฉัน</button></div>
+    <div class="cta">${item.url?`<a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} เปิดใน YouTube</a>`:''}<button class="btn gr" data-my="${item.id}">${mine.includes(item.id)?CHECK:PLUS} รายการของฉัน</button></div>
     ${rel.length?`<h4>ตอนอื่นใน ${esc(SHORT[item.c])}</h4>${rel.map((v,i)=>`<button class="ep" data-v="${v.id}"><span>${i+1}</span><div class="th">${pic(v)}</div><div><b>${esc(v.t)}</b><small>${v.age||'Walailak Channel'}</small></div></button>`).join('')}`:''}`;
   }
   M.classList.add('open');M.scrollTop=0;document.body.style.overflow='hidden';$('close').focus();

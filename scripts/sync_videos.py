@@ -5,10 +5,53 @@
 รายการเดิมใน videos.json จะถูกรวมไว้ เพื่อไม่ให้ข้อมูลหายถ้ารอบไหนดึงไม่สำเร็จ
 """
 import json, subprocess, sys, urllib.request, xml.etree.ElementTree as ET, datetime, pathlib
+from concurrent.futures import ThreadPoolExecutor
 
 CHANNEL = "https://www.youtube.com/@WalailakChannel"
 CHANNEL_ID = "UCM5BsQ-Ant4d1FjPnPm2FRw"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "videos.json"
+LIVE_OUT = pathlib.Path(__file__).resolve().parent.parent / "live.json"
+DATE_BATCH = 200  # จำนวนคลิปที่เติมวันที่เผยแพร่ต่อรอบ (ทยอยเติมจนครบ)
+TZ = datetime.timezone(datetime.timedelta(hours=7))
+
+
+def upload_date(vid):
+    """วันที่เผยแพร่ของคลิปเดียว (YYYY-MM-DD) หรือ '' ถ้าดึงไม่ได้"""
+    try:
+        r = subprocess.run(["yt-dlp", "--skip-download", "--no-warnings", "--print", "%(upload_date)s",
+                            f"https://www.youtube.com/watch?v={vid}"], capture_output=True, text=True, timeout=60)
+        d = r.stdout.strip().splitlines()[-1] if r.returncode == 0 and r.stdout.strip() else ""
+        return f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 and d.isdigit() else ""
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def live_main():
+    """งานเบา: ตรวจว่ามีถ่ายทอดสด/นัดถ่ายทอดสดอยู่ไหม แล้วเขียน live.json"""
+    try:
+        r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--no-warnings", "--playlist-end", "15",
+                            f"{CHANNEL}/streams"], capture_output=True, text=True, timeout=180)
+        entries = [e for e in (json.loads(r.stdout).get("entries") or []) if e] if r.returncode == 0 else None
+    except Exception as e:  # noqa: BLE001
+        print(f"live error: {e}", file=sys.stderr)
+        entries = None
+    if entries is None:
+        print("could not read streams tab; keeping live.json", file=sys.stderr)
+        return
+    items = [{"id": e["id"], "title": e.get("title") or "", "status": e.get("live_status")}
+             for e in entries if e.get("live_status") in ("is_live", "is_upcoming")]
+    old = None
+    if LIVE_OUT.exists():
+        try:
+            old = json.loads(LIVE_OUT.read_text("utf-8")).get("items")
+        except Exception:  # noqa: BLE001
+            old = None
+    if old == items:
+        print("live status unchanged")
+        return
+    LIVE_OUT.write_text(json.dumps({"checked": datetime.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
+                                    "items": items}, ensure_ascii=False, indent=1), "utf-8")
+    print(f"live.json: {len(items)} item(s)")
 
 
 def flat(tab):
@@ -94,6 +137,7 @@ def main():
                 "views": int(e.get("view_count") or prev.get("views") or 0),
                 "published": f.get("published") or prev.get("published") or "",
                 "live": e["id"] in live_ids or prev.get("live", False),
+                "date_tried": prev.get("date_tried", False),
             })
     else:
         # ดึงรายการเต็มไม่ได้: ใช้ของเดิม + เพิ่มคลิปใหม่จาก RSS
@@ -106,6 +150,21 @@ def main():
         for v in result:
             if v["id"] in feed_by:
                 v["published"] = v.get("published") or feed_by[v["id"]]["published"]
+    # ทยอยเติมวันที่เผยแพร่ให้คลิปที่ยังไม่มี (รอบละ DATE_BATCH คลิป)
+    todo = [v for v in result if not v.get("published") and not v.get("date_tried")][:DATE_BATCH]
+    if todo:
+        with ThreadPoolExecutor(6) as ex:
+            dates = list(ex.map(lambda v: upload_date(v["id"]), todo))
+        got = 0
+        for v, d in zip(todo, dates):
+            if d:
+                v["published"] = d
+                got += 1
+            v["date_tried"] = True
+        print(f"dates: filled {got}/{len(todo)}")
+        if todo and got == 0:  # น่าจะโดน YouTube บล็อกชั่วคราว: ให้ลองใหม่รอบหน้า
+            for v in todo:
+                v["date_tried"] = False
     # เรียงใหม่ก่อน: คลิปที่รู้วันที่เรียงตามวันที่ ที่เหลือคงลำดับของช่อง
     order = {v["id"]: i for i, v in enumerate(result)}
     result.sort(key=lambda v: (v["published"] or "0000", -order[v["id"]]), reverse=True)
@@ -130,4 +189,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    live_main() if "--live" in sys.argv else main()

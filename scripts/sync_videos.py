@@ -24,6 +24,26 @@ def flat(tab):
         return []
 
 
+def playlists():
+    """รายการ playlist ของช่อง และวิดีโอในแต่ละ playlist (ตามลำดับใน playlist)"""
+    out = []
+    for p in flat("playlists"):
+        pid = p.get("id") or ""
+        if not pid.startswith("PL") and not pid.startswith("OL"):
+            continue
+        try:
+            r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--no-warnings",
+                                f"https://www.youtube.com/playlist?list={pid}"],
+                               capture_output=True, text=True, timeout=300)
+            ids = [e["id"] for e in (json.loads(r.stdout).get("entries") or []) if e and e.get("id")] if r.returncode == 0 else []
+        except Exception as e:  # noqa: BLE001
+            print(f"playlist {pid} error: {e}", file=sys.stderr)
+            ids = []
+        if ids:
+            out.append({"id": pid, "title": p.get("title") or "", "videos": ids})
+    return out
+
+
 def rss():
     try:
         url = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
@@ -92,11 +112,21 @@ def main():
     if not result:
         print("no videos found; keeping existing file", file=sys.stderr)
         return
+    pls = playlists()
+    if not pls and OUT.exists():
+        try:
+            pls = json.loads(OUT.read_text("utf-8")).get("playlists") or []
+        except Exception:  # noqa: BLE001
+            pls = []
+    known = {v["id"] for v in result}
+    for p in pls:
+        p["videos"] = [i for i in p["videos"] if i in known]
+    pls = [p for p in pls if p["videos"]]
     data = {"channel": "Walailak Channel", "source": CHANNEL,
             "updated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%d %H:%M"),
-            "count": len(result), "videos": result}
+            "count": len(result), "playlists": pls, "videos": result}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
-    print(f"wrote {len(result)} videos (videos tab {len(vids)}, streams {len(streams)}, rss {len(feed)})")
+    print(f"wrote {len(result)} videos, {len(pls)} playlists (videos tab {len(vids)}, streams {len(streams)}, rss {len(feed)})")
 
 
 if __name__ == "__main__":

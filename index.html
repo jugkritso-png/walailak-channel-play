@@ -427,6 +427,18 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 .htxt h1{line-height:1.3;padding-bottom:.12em}
 @media(max-width:860px){.page{padding-top:132px}}
 @media(max-width:400px){.cr [data-pl=back],.cr [data-pl=fwd]{display:none}.cr time{font-size:12.5px}}
+
+/* details */
+.dbox{margin-top:16px;padding:16px 18px;border-radius:18px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.dtext{font-size:14.5px;line-height:1.75;color:#e6e6e6;overflow-wrap:anywhere}
+.dtext a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.hash,.ts{color:var(--acc);font:inherit;padding:0}.ts{font-weight:600;font-variant-numeric:tabular-nums}
+.dh{font:600 16px Prompt,sans-serif;margin:22px 0 10px}
+.chs2{display:grid;gap:4px}
+.chp{display:flex;gap:14px;align-items:baseline;text-align:left;padding:10px 12px;border-radius:12px;background:var(--s1)}
+.chp:hover{background:var(--s2)}.chp time{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums;min-width:52px}
+.chipl.tag{background:#ffffff14;color:#ddd}
+.more2{color:var(--acc);font-size:14px;font-weight:500;margin:2px 0 4px;min-height:36px}
 </style>
 </head>
 <body>
@@ -509,7 +521,7 @@ function applyData(j){
   const memb={};pls.forEach((p,i)=>p.videos.forEach(id=>(memb[id]=memb[id]||[]).push(i)));
   if(pls.length){CATS=[...pls.map(p=>p.title),'รายการอื่นๆ'];SHORT=CATS.map(t=>t.length>26?t.slice(0,25)+'…':t)}else{CATS=CAT2;SHORT=SHORT2}
   const OTHER=pls.length;
-  const list=raw.map(v=>{const cats=pls.length?(memb[v.id]||[OTHER]):[catOf(v.title)];return{id:v.id,t:v.title,c:cats[0],cats,cat:CATS[cats[0]],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim())||v.title,sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
+  const list=raw.map(v=>{const cats=pls.length?(memb[v.id]||[OTHER]):[catOf(v.title)];return{id:v.id,t:v.title,c:cats[0],cats,cat:CATS[cats[0]],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim()&&!/^https?:/.test(x.trim()))||v.title,full:v.desc||'',likes:v.likes||0,tags:v.tags||[],chapters:v.chapters||[],sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
   V=[DEMO,...list];LATEST=list.slice(0,24);
   PLV=pls.length?pls.map(p=>p.videos):null;
   const cnt=i=>catList(i).length;
@@ -711,9 +723,12 @@ function epList(item){const l=catList(item.c).filter(v=>!v.hls).slice(0,60);
 function simList(item){const other=(item.cats||[]).slice(1).flatMap(i=>catList(i));const pool=[...other,...TOP.map(byId),...LATEST].filter(v=>v&&v.id!==item.id&&!v.hls&&v.c!==item.c);
   const seen=new Set(),out=[];for(const v of pool){if(!seen.has(v.id)){seen.add(v.id);out.push(v)}if(out.length>=24)break}
   return `<div class="grid" style="margin-top:18px">${out.map(v=>lc(v)).join('')}</div>`}
-function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);
-  return `<p class="ds full" style="margin-top:16px">${esc(item.d)}</p><dl class="dl"><dt>ชื่อเต็ม</dt><dd>${esc(item.t)}</dd>${item.dur?`<dt>ความยาว</dt><dd>${durS(item.dur)}</dd>`:''}${item.views?`<dt>ยอดชม</dt><dd>${item.views.toLocaleString('th-TH')} ครั้ง</dd>`:''}${item.pub?`<dt>เผยแพร่</dt><dd>${new Date(item.pub).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}</dd>`:''}
-  <dt>Playlist</dt><dd>${pls.map(i=>`<button class="chipl" data-cat="${i}">${esc(CATS[i])}</button>`).join('')}</dd><dt>ช่อง</dt><dd>Walailak Channel · มหาวิทยาลัยวลัยลักษณ์</dd></dl>`}
+function richText(t){return esc(t).replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u.replace(/&amp;/g,'&')}" target="_blank" rel="noopener">${u.length>60?u.slice(0,58)+'…':u}</a>`).replace(/(^|\s)#([\p{L}\p{M}\p{N}_]+)/gu,'$1<button class="hash" data-q="$2">#$2</button>').replace(/(^|\n|\s)((?:\d{1,2}:)?\d{1,2}:\d{2})(?=\s|$)/g,(m,p,ts)=>`${p}<button class="ts" data-seek="${ts.split(':').reduce((a,x)=>a*60+(+x),0)}">${ts}</button>`).replace(/\n/g,'<br>')}
+function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);const full=(item.full||'').trim();
+  const ch=(item.chapters||[]).length?`<h5 class="dh">ช่วงในคลิป</h5><div class="chs2">${item.chapters.map(c=>`<button class="chp" data-seek="${c.s}"><time>${fmt(c.s)}</time><span>${esc(c.t)}</span></button>`).join('')}</div>`:'';
+  return `<div class="dbox">${full?`<div class="dtext">${richText(full)}</div>`:`<p class="ds full">${esc(item.d)}</p><p class="cred">ยังไม่มีคำอธิบายจากช่องสำหรับคลิปนี้ ระบบกำลังทยอยดึงรายละเอียดของทุกคลิป</p>`}</div>${ch}
+  <dl class="dl"><dt>ชื่อเต็ม</dt><dd>${esc(item.t)}</dd>${item.pub?`<dt>เผยแพร่</dt><dd>${new Date(item.pub).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}</dd>`:''}${item.dur?`<dt>ความยาว</dt><dd>${durS(item.dur)}</dd>`:''}${item.views?`<dt>ยอดชม</dt><dd>${item.views.toLocaleString('th-TH')} ครั้ง</dd>`:''}${item.likes?`<dt>ถูกใจ</dt><dd>${item.likes.toLocaleString('th-TH')} ครั้ง</dd>`:''}
+  <dt>Playlist</dt><dd>${pls.map(i=>`<button class="chipl" data-cat="${i}">${esc(CATS[i])}</button>`).join('')||'-'}</dd>${(item.tags||[]).length?`<dt>แท็ก</dt><dd>${item.tags.map(t=>`<button class="chipl tag" data-q="${esc(t)}">${esc(t)}</button>`).join('')}</dd>`:''}<dt>ช่อง</dt><dd>Walailak Channel · มหาวิทยาลัยวลัยลักษณ์</dd>${item.url?`<dt>ลิงก์</dt><dd><a href="${item.url}" target="_blank" rel="noopener" style="color:var(--acc)">${item.url}</a></dd>`:''}</dl>`}
 function tabBody(item){return dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
 function open(item,live,auto){
   cur=item;dtab='ep';
@@ -727,8 +742,8 @@ function open(item,live,auto){
     $('stage').innerHTML=`${poster(item)}<button class="gplay" data-go="1" aria-label="เล่น">${PLAY}</button>${item.url?`<a class="trl" href="${item.url}" target="_blank" rel="noopener">${IC2.yt.replace('<svg','<svg width="16"')} YouTube</a>`:''}`;
     const yr=item.pub?(+item.pub.slice(0,4)+543):'',nEp=catList(item.c).length;
     $('info').innerHTML=`<h3>${esc(item.sh||item.t)}</h3><div class="mt">${yr?`<span>${yr}</span>`:''}<span>${esc(CATS[item.c]||'Walailak Channel')}</span>${nEp>1?`<span>${nEp} ตอน</span>`:''}${item.views?`<span>${views(item.views)}</span>`:''}</div>
-    <div class="bgs">${item.liveNow?'<span class="lv">● สด</span>':item.upcoming?'<span class="lv">เร็วๆ นี้</span>':''}<span>HD</span>${item.dur?`<span>${durS(item.dur)}</span>`:''}${isLive(item)?'<span class="lv">LIVE ย้อนหลัง</span>':''}<span>TH</span></div>
-    <p class="ds" id="dsc">${esc(item.d)}</p><p class="cred"><b>ช่อง</b>Walailak Channel · มหาวิทยาลัยวลัยลักษณ์</p>
+    <div class="bgs">${item.liveNow?'<span class="lv">● สด</span>':item.upcoming?'<span class="lv">เร็วๆ นี้</span>':''}${item.likes?`<span>♥ ${views(item.likes).replace(' ครั้ง','')}</span>`:''}<span>HD</span>${item.dur?`<span>${durS(item.dur)}</span>`:''}${isLive(item)?'<span class="lv">LIVE ย้อนหลัง</span>':''}<span>TH</span></div>
+    <p class="ds" id="dsc">${esc((item.full||item.d).replace(/https?:\/\/\S+/g,"").trim()||item.d)}</p>${(item.full||"").length>140?'<button class="more2" data-dt2="det">อ่านรายละเอียดทั้งหมด ›</button>':''}<p class="cred"><b>ช่อง</b>Walailak Channel · มหาวิทยาลัยวลัยลักษณ์</p>
     <div class="acts"><button data-my="${item.id}" class="${mine.includes(item.id)?'on':''}">${mine.includes(item.id)?IC2.check:IC2.plus}รายการของฉัน</button><button data-like="${item.id}" class="${likes.includes(item.id)?'on':''}">${IC2.like}ถูกใจ</button><button data-share="1">${IC2.share}แชร์</button>${item.url?`<a href="${item.url}" target="_blank" rel="noopener">${IC2.yt}YouTube</a>`:''}</div>
     <div class="dtabs"><button data-dt="ep" class="on">ตอนทั้งหมด</button><button data-dt="sim">ที่คล้ายกัน</button><button data-dt="det">รายละเอียด</button></div><div id="tbody">${tabBody(item)}</div>`;
     if(auto)startPlay(item);
@@ -736,6 +751,11 @@ function open(item,live,auto){
   M.classList.add('open');M.scrollTop=0;document.body.style.overflow='hidden';$('close').focus();
 }
 document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-seek],[data-q],[data-dt2]');
+  if(h){const d=h.dataset;
+    if(d.seek!==undefined){if(!P){startPlay(cur);const t=+d.seek;const w=setInterval(()=>{if(P&&P.seekTo&&P.getDuration&&P.getDuration()){P.seekTo(t,true);clearInterval(w)}},300);setTimeout(()=>clearInterval(w),8000)}else{P.seekTo(+d.seek,true);P.playVideo&&P.playVideo()}M.scrollTo({top:0,behavior:'smooth'});return}
+    if(d.q){qText=d.q;shut(true);location.hash='search';return}
+    if(d.dt2){const b=document.querySelector(`.dtabs [data-dt="${d.dt2}"]`);if(b){b.click();b.scrollIntoView({behavior:'smooth',block:'start'})}return}}
   const g=e.target.closest('[data-go],[data-dt],[data-like],[data-share],[data-my2],#dsc');if(!g||!cur)return;const d=g.dataset;
   if(d.go){startPlay(cur);return}
   if(g.id==='dsc'){g.classList.toggle('full');return}

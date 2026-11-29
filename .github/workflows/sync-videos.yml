@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/sync_videos.py"
       - ".github/workflows/sync-videos.yml"
+      - "config.json"
 
 permissions:
   contents: write
@@ -27,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --upgrade yt-dlp
-      - run: python scripts/sync_videos.py
+      - run: python scripts/sync_videos.py ${{ github.event_name == 'push' && '--if-sources-changed' || '' }}
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - name: Commit videos.json

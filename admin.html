@@ -195,6 +195,16 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
 .steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:#ffffff14;color:#fff;display:grid;place-items:center;font:600 13px Prompt}
 .steps b{color:#fff;font-weight:600}
 
+.srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--s2)}
+.srow.main{background:transparent;padding:4px 0;grid-template-columns:44px minmax(0,1fr) auto}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 17px Prompt;background:linear-gradient(135deg,#ff8a3d,#e2620f)}
+.av.pl{border-radius:12px;background:#ffffff14;color:var(--acc)}
+.srow b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.srow small{display:block;color:var(--dim);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .nm2{height:38px;font-size:14.5px;font-weight:600;padding:0 10px;margin-bottom:2px}
+.pill.bad{background:#ff5a5a1f;color:var(--bad)}
+.addf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;margin-top:12px}
+.err{color:var(--bad);font-size:13.5px;margin:8px 0 0;min-height:1px}
+@media(max-width:820px){.addf{grid-template-columns:minmax(0,1fr)}.srow{grid-template-columns:44px minmax(0,1fr) auto}.srow:not(.main) .pill{grid-column:2/-1;justify-self:start;grid-row:2}}
 /* responsive */
 .mtabs{display:none}
 @media(max-width:1250px){.shell{grid-template-columns:220px minmax(0,1fr)}.prev{display:none}.prev.show{display:flex;position:fixed;inset:60px 0 0 0;z-index:40;background:#000e;border:0}}
@@ -279,6 +289,21 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
       <div class="list" id="plList"></div>
     </section>
 
+    <!-- sources -->
+    <section class="pg" id="pg-src">
+      <div class="ph"><div><h1>แหล่งวิดีโอ</h1><p>เพิ่มช่อง YouTube อื่น เช่น ช่องของสำนักวิชา หรือเพิ่ม Playlist ใดก็ได้ วิดีโอจะถูกดึงเข้าแอปและขึ้นเป็นหมวดใหม่ จัดชื่อ ซ่อน หรือเรียงลำดับต่อได้ที่ "หมวดรายการ"</p></div></div>
+      <div class="card"><h3>ช่องหลัก</h3><div class="srow main"><span class="av">W</span><div><b>Walailak Channel</b><small>youtube.com/@WalailakChannel · ทุกคลิป ทุก Playlist และถ่ายทอดสด</small></div><span class="pill ok" id="mainCount"></span></div></div>
+      <div class="card"><h3>ช่องเพิ่มเติม</h3><p class="sub">ดึงคลิปล่าสุดสูงสุด 400 คลิปต่อช่อง แต่ละช่องจะเป็น 1 หมวดในแอป</p>
+        <div class="list" id="chList"></div>
+        <div class="addf"><input class="inp" id="chUrl" placeholder="ลิงก์ช่อง หรือ @ชื่อช่อง เช่น https://www.youtube.com/@WUNursing" aria-label="ลิงก์ช่อง"><input class="inp" id="chName" placeholder="ชื่อที่แสดง (ไม่บังคับ)" aria-label="ชื่อช่องที่แสดง"><button class="btn acc" id="chAdd">+ เพิ่มช่อง</button></div>
+        <p class="err" id="chErr"></p></div>
+      <div class="card"><h3>Playlist เพิ่มเติม</h3><p class="sub">ใช้ได้ทั้ง Playlist ของช่องนี้และช่องอื่น ต้องเป็นแบบสาธารณะหรือไม่แสดงในรายการ (Unlisted)</p>
+        <div class="list" id="xpList"></div>
+        <div class="addf"><input class="inp" id="xpUrl" placeholder="ลิงก์ Playlist เช่น https://www.youtube.com/playlist?list=PL…" aria-label="ลิงก์ Playlist"><input class="inp" id="xpName" placeholder="ชื่อที่แสดง (ไม่บังคับ)" aria-label="ชื่อ Playlist ที่แสดง"><button class="btn acc" id="xpAdd">+ เพิ่ม Playlist</button></div>
+        <p class="err" id="xpErr"></p></div>
+      <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>หลังกด "เผยแพร่" ระบบจะดึงวิดีโอจากแหล่งใหม่ภายในประมาณ 5–10 นาที จากนั้นสถานะจะเปลี่ยนเป็น "พร้อมใช้" และหมวดใหม่จะขึ้นในแอปเอง</span></div>
+    </section>
+
     <!-- connect -->
     <section class="pg" id="pg-conn">
       <div class="ph"><div><h1>การเชื่อมต่อ</h1><p>หลังบ้านบันทึกการตั้งค่าลงใน GitHub ของแอปโดยตรง ต้องใช้โทเค็นของคุณหนึ่งครั้ง ระบบจะจำไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งไปที่อื่น</p></div></div>
@@ -320,15 +345,15 @@ const OWNER='jugkritso-png',REPO='walailak-channel-play',PATH='config.json';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',src:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ico=(k,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const SV={grip:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'};
-const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['pl','หมวดรายการ'],['conn','การเชื่อมต่อ']];
+const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['conn','การเชื่อมต่อ']];
 
-let token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],byId={},pos={},cfg=null,orig='',page='home',updated='',pk=null,plFilter='all';
-const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{}});
+let SST={},token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],byId={},pos={},cfg=null,orig='',page='home',updated='',pk=null,plFilter='all';
+const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{},sources:{channels:[],playlists:[]}});
 const api=(p,o={})=>fetch(`https://api.github.com/repos/${OWNER}/${REPO}${p?'/'+p:''}`,{...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(o.headers||{})}});
 const b64=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
@@ -340,13 +365,13 @@ function toast(t,k='ok'){const e=$('toast');e.textContent=t;e.className='toast o
 /* ---------- data ---------- */
 async function load(){
   const j=await fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
-  if(j){V=j.videos||[];PL=j.playlists||[];updated=j.updated||'';byId=Object.fromEntries(V.map(v=>[v.id,v]));V.forEach((v,i)=>pos[v.id]=i)}
+  if(j){V=j.videos||[];PL=j.playlists||[];updated=j.updated||'';SST=j.sources_status||{};byId=Object.fromEntries(V.map(v=>[v.id,v]));V.forEach((v,i)=>pos[v.id]=i)}
   cfg=null;
   if(token){try{const r=await api('contents/'+PATH);if(r.ok){const d=await r.json();sha=d.sha;cfg=JSON.parse(unb64(d.content))}else if(r.status===401){token='';ls.set('wuadmin-token',null);toast('โทเค็นหมดอายุ กรุณาเชื่อมต่อใหม่','bad')}}catch(e){}}
   if(!cfg)cfg=await fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   norm();orig=JSON.stringify(cfg);drawAll();
 }
-function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{}}
+function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources)}
 const pc=id=>cfg.playlists[id]||{};
 const setPc=(id,patch)=>{const c=Object.assign({},pc(id),patch);for(const k of Object.keys(c))if(c[k]===''||c[k]==null||(k==='hidden'&&!c[k])||(k==='home'&&c[k]===true))delete c[k];if(Object.keys(c).length)cfg.playlists[id]=c;else delete cfg.playlists[id]};
 const fresh=p=>Math.min(...p.videos.map(id=>pos[id]??1e9));
@@ -359,25 +384,26 @@ function changes(){const o=JSON.parse(orig),n=[];
   if(JSON.stringify(o.notice)!==JSON.stringify(cfg.notice))n.push('ประกาศ');
   if(JSON.stringify(o.hero)!==JSON.stringify(cfg.hero))n.push('แบนเนอร์');
   if(JSON.stringify(o.featured)!==JSON.stringify(cfg.featured))n.push('แถวแนะนำ');
-  if(JSON.stringify(o.playlists)!==JSON.stringify(cfg.playlists))n.push('หมวดรายการ');return n}
+  if(JSON.stringify(o.playlists)!==JSON.stringify(cfg.playlists))n.push('หมวดรายการ');
+  if(JSON.stringify(o.sources||{channels:[],playlists:[]})!==JSON.stringify(cfg.sources))n.push('แหล่งวิดีโอ');return n}
 function changed(scrollKey){const c=changes();$('bar').classList.toggle('on',c.length>0);$('chg').innerHTML=c.length?(innerWidth<820?`แก้ไข <b>${c.length} ส่วน</b> ยังไม่เผยแพร่`:`แก้ไข <b>${c.join(' · ')}</b> ยังไม่เผยแพร่`):'';$('saveBtn').disabled=!c.length;drawNav();preview(scrollKey)}
 
 /* ---------- navigation ---------- */
-function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):''}
-function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ'};
+function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):k==='src'?1+cfg.sources.channels.length+cfg.sources.playlists.length:''}
+function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ',src:'แหล่งวิดีโอ'};
   $('side').innerHTML=PAGES.map(([k,t])=>`<button class="nv${k===page?' on':''}" data-go="${k}">${ico(k)}${t}${ch.includes(map[k])?'<span class="dot" title="มีการแก้ไข"></span>':count(k)!==''?`<em>${count(k)}</em>`:''}</button>`).join('')+`<div class="foot">อัปเดตรายการจากช่อง<br>${esc(updated)}</div>`;
   $('mtabs').innerHTML=PAGES.filter(p=>p[0]!=='conn').map(([k,t])=>`<button data-go="${k}" class="${k===page?'on':''}">${ico(k,22)}${t}</button>`).join('')}
 function go(k){page=k;document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl'}[k])}
 
 /* ---------- pages ---------- */
-function drawAll(){drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();changed();go(page)}
+function drawAll(){drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();changed();go(page)}
 function drawConn(){const on=!!token;$('cpill').textContent=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('cpill').className='pill '+(on?'ok':'warn');
   $('connBox').innerHTML=on?'':`<div class="conn">${ico('conn',22)}<div><b>ยังไม่ได้เชื่อมต่อ · แก้ไขและดูตัวอย่างได้ แต่ยังเผยแพร่ไม่ได้</b>ใช้เวลา 2 นาที ทำครั้งเดียว</div><button class="btn acc" data-go="conn">เชื่อมต่อ</button></div>`;
   $('connCard').innerHTML=on?`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill ok">เชื่อมต่อแล้ว</span><span style="color:var(--mute);flex:1">พร้อมเผยแพร่การแก้ไขไปยังแอป</span><button class="btn gr" id="outBtn">ออกจากระบบ</button></div>`
    :`<h3>วางโทเค็น GitHub</h3><p class="sub">ยังไม่มีโทเค็น ดูวิธีสร้างด้านล่าง</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" type="password" id="tok" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px"><button class="btn acc" id="conBtn">เชื่อมต่อ</button></div>`}
 function drawStats(){const vis=PL.filter(p=>!pc(p.id).hidden).length,det=V.filter(v=>v.detailed||v.desc).length;
-  $('stats').innerHTML=[['คลิปทั้งหมด',V.length.toLocaleString('th-TH'),'จากช่อง Walailak Channel'],['หมวดที่แสดง',vis+' / '+PL.length,'Playlist บน YouTube'],['แบนเนอร์',cfg.hero.length||'อัตโนมัติ',cfg.hero.length?'คลิปที่เลือกเอง':'5 คลิปล่าสุด'],['มีคำอธิบาย',det.toLocaleString('th-TH'),'คลิปที่มีรายละเอียดเต็ม']].map(([a,b,c])=>`<div class="st"><small>${a}</small><b>${b}</b><i>${c}</i></div>`).join('');
-  $('tasks').innerHTML=[['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`]].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
+  $('stats').innerHTML=[['คลิปทั้งหมด',V.length.toLocaleString('th-TH'),'จากช่อง Walailak Channel'],['หมวดที่แสดง',vis+' / '+PL.length,'Playlist บน YouTube'],['แบนเนอร์',cfg.hero.length||'อัตโนมัติ',cfg.hero.length?'คลิปที่เลือกเอง':'5 คลิปล่าสุด'],['แหล่งวิดีโอ',1+cfg.sources.channels.length+cfg.sources.playlists.length,'ช่องหลัก + ช่อง/Playlist ที่เพิ่ม']].map(([a,b,c])=>`<div class="st"><small>${a}</small><b>${b}</b><i>${c}</i></div>`).join('');
+  $('tasks').innerHTML=[['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`],['src','แหล่งวิดีโอ','เพิ่มช่อง YouTube อื่น หรือ Playlist ใดก็ได้',cfg.sources.channels.length+cfg.sources.playlists.length?`เพิ่มแล้ว ${cfg.sources.channels.length} ช่อง · ${cfg.sources.playlists.length} Playlist`:'ใช้ช่องหลักอย่างเดียว']].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
 function drawNotice(){$('nOn').checked=!!cfg.notice.on;$('nText').value=cfg.notice.text;$('nUrl').value=cfg.notice.url;$('nCnt').textContent=cfg.notice.text.length+'/140';$('fTitle').value=cfg.featured.title;$('fCnt').textContent=cfg.featured.title.length+'/60'}
 const listOf=k=>k==='hero'?cfg.hero:cfg.featured.ids;
 function drawList(k){const ids=listOf(k),el=$(k==='hero'?'heroList':'featList');
@@ -388,7 +414,7 @@ function drawList(k){const ids=listOf(k),el=$(k==='hero'?'heroList':'featList');
 function drawPl(){const m=manual();$('plManual').checked=m;$('plModeTxt').textContent=m?'เปิดอยู่ · ลาก ⠿ เพื่อเรียงหมวดตามต้องการ ลำดับนี้ใช้ทั้งหน้าแรกและแท็บหมวด':'ปิดอยู่ · หมวดที่เพิ่งมีคลิปใหม่จะขึ้นก่อนโดยอัตโนมัติ';
   const q=$('plQ').value.trim().toLowerCase(),list=plOrdered().filter(p=>(!q||(plName(p)+' '+p.title).toLowerCase().includes(q))&&(plFilter==='all'||(plFilter==='off')===!!pc(p.id).hidden));
   const el=$('plList');el.classList.toggle('lock',!m||!!q||plFilter!=='all');
-  el.innerHTML=list.length?list.map(p=>{const c=pc(p.id);return `<div class="row prow${c.hidden?' off':''}" data-i="${esc(p.id)}"><button class="hdl" aria-label="ลากเพื่อจัดลำดับ">${SV.grip}</button>${thumb(p.videos[0])}<div><input class="inp nm" data-k="name" value="${esc(c.name||'')}" placeholder="${esc(p.title)}" aria-label="ชื่อหมวดที่แสดงในแอป"><div class="org">${c.name?'ชื่อเดิม: '+esc(p.title)+' · ':''}${p.videos.length} คลิป</div></div><div class="sws"><label class="sw"><input type="checkbox" data-k="show" ${c.hidden?'':'checked'}><span></span>แสดงในแอป</label><label class="sw"><input type="checkbox" data-k="home" ${c.home===false||c.hidden?'':'checked'} ${c.hidden?'disabled':''}><span></span>แถวหน้าแรก</label></div></div>`}).join(''):'<div class="empty"><b>ไม่พบหมวด</b>ลองคำค้นอื่น</div>';
+  el.innerHTML=list.length?list.map(p=>{const c=pc(p.id);return `<div class="row prow${c.hidden?' off':''}" data-i="${esc(p.id)}"><button class="hdl" aria-label="ลากเพื่อจัดลำดับ">${SV.grip}</button>${thumb(p.videos[0])}<div><input class="inp nm" data-k="name" value="${esc(c.name||'')}" placeholder="${esc(p.title)}" aria-label="ชื่อหมวดที่แสดงในแอป"><div class="org">${p.src==='channel'?'ช่องเพิ่มเติม · ':p.src==='playlist'?'Playlist เพิ่มเติม · ':''}${c.name?'ชื่อเดิม: '+esc(p.title)+' · ':''}${p.videos.length} คลิป</div></div><div class="sws"><label class="sw"><input type="checkbox" data-k="show" ${c.hidden?'':'checked'}><span></span>แสดงในแอป</label><label class="sw"><input type="checkbox" data-k="home" ${c.home===false||c.hidden?'':'checked'} ${c.hidden?'disabled':''}><span></span>แถวหน้าแรก</label></div></div>`}).join(''):'<div class="empty"><b>ไม่พบหมวด</b>ลองคำค้นอื่น</div>';
   sortable(el,order=>{order.forEach((id,i)=>setPc(id,{order:i+1}));drawPl();changed('pl')})}
 
 /* ---------- drag to reorder (mouse + touch) ---------- */
@@ -455,7 +481,7 @@ $('plList').addEventListener('change',e=>{const row=e.target.closest('.prow');if
   if(k==='show'){setPc(id,{hidden:!e.target.checked});drawPl();toast(e.target.checked?'แสดงหมวดในแอปแล้ว':'ซ่อนหมวดแล้ว')}
   if(k==='home')setPc(id,{home:e.target.checked});changed('pl')});
 $('plList').addEventListener('input',e=>{if(e.target.dataset.k!=='name')return;const id=e.target.closest('.prow').dataset.i,p=PL.find(x=>x.id===id);setPc(id,{name:e.target.value.trim()===p.title?'':e.target.value.trim()});changed('pl')});
-$('resetBtn').addEventListener('click',()=>{cfg=JSON.parse(orig);norm();drawNotice();drawList('hero');drawList('feat');drawPl();drawStats();changed();toast('ยกเลิกการแก้ไขแล้ว')});
+$('resetBtn').addEventListener('click',()=>{cfg=JSON.parse(orig);norm();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawStats();changed();toast('ยกเลิกการแก้ไขแล้ว')});
 $('saveBtn').addEventListener('click',save);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pk)closePicker();if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}});
 addEventListener('beforeunload',e=>{if(changes().length){e.preventDefault();e.returnValue=''}});
@@ -481,6 +507,32 @@ async function save(){if(!changes().length)return;if(!token){toast('เชื่
     if(r.status===409||r.status===422){const g=await api('contents/'+PATH);if(g.ok){body.sha=(await g.json()).sha;r=await api('contents/'+PATH,{method:'PUT',body:JSON.stringify(body)})}}
     if(!r.ok)throw new Error(r.status);sha=(await r.json()).content.sha;orig=JSON.stringify(cfg);changed();drawStats();toast('เผยแพร่แล้ว · แอปจะอัปเดตภายใน 1–2 นาที')}
   catch(e){toast(e.message==='403'?'โทเค็นยังไม่มีสิทธิ์เขียน · ตั้ง Contents เป็น Read and write':e.message==='401'?'โทเค็นหมดอายุ กรุณาเชื่อมต่อใหม่':'เผยแพร่ไม่สำเร็จ ('+e.message+') ลองอีกครั้ง','bad')}finally{b.textContent='เผยแพร่';b.disabled=!changes().length}}
+/* ---------- sources ---------- */
+const chUrlOk=u=>/^@[\w.\-]{3,}$/.test(u)||/^UC[\w-]{22}$/.test(u)||/youtube\.com\/(@[^/?#\s]+|channel\/UC[\w-]{22}|c\/[^/?#\s]+|user\/[^/?#\s]+)/.test(u);
+const plUrlOk=u=>/[?&]list=[\w-]{10,}/.test(u)||/^(PL|OL|UU|FL)[\w-]{10,}$/.test(u);
+const normCh=u=>{u=u.trim();const m=u.match(/youtube\.com\/(@[^/?#\s]+|channel\/UC[\w-]{22}|c\/[^/?#\s]+|user\/[^/?#\s]+)/);return m?'https://www.youtube.com/'+m[1]:u};
+const normPl=u=>{u=u.trim();const m=u.match(/[?&]list=([\w-]+)/);return 'https://www.youtube.com/playlist?list='+(m?m[1]:u)};
+function stBadge(url){const st=SST[url];if(!st)return '<span class="pill warn">รอซิงก์หลังเผยแพร่</span>';return st.ok?`<span class="pill ok">พร้อมใช้ · ${(st.count||0).toLocaleString('th-TH')} คลิป</span>`:`<span class="pill bad">${esc(st.error||'ดึงข้อมูลไม่ได้')}</span>`}
+function srcRows(kind){const l=cfg.sources[kind];
+  return l.length?l.map((x,i)=>`<div class="srow" data-i="${i}"><span class="av${kind==='playlists'?' pl':''}">${kind==='playlists'?'≡':esc((x.name||SST[x.url]?.name||x.url.replace(/^.*\/@?/,'')||'?').trim().charAt(0).toUpperCase())}</span><div><input class="inp nm2" data-src="${kind}:${i}" value="${esc(x.name||'')}" placeholder="${esc(SST[x.url]?.name||'ชื่อจะมาจาก YouTube อัตโนมัติ')}" aria-label="ชื่อที่แสดง"><small>${esc(x.url.replace('https://www.',''))}</small></div>${stBadge(x.url)}<button class="ib del" data-srm="${kind}:${i}" aria-label="ลบแหล่งนี้">${SV.del}</button></div>`).join('')
+   :`<div class="empty">${kind==='channels'?'<b>ยังไม่มีช่องเพิ่มเติม</b>วางลิงก์ช่องด้านล่างเพื่อเพิ่ม':'<b>ยังไม่มี Playlist เพิ่มเติม</b>วางลิงก์ Playlist ด้านล่างเพื่อเพิ่ม'}</div>`}
+function drawSrc(){$('chList').innerHTML=srcRows('channels');$('xpList').innerHTML=srcRows('playlists');
+  const main=V.filter(v=>!v.ch).length;$('mainCount').textContent=`พร้อมใช้ · ${main.toLocaleString('th-TH')} คลิป`}
+function addSrc(kind){const isCh=kind==='channels',u=$(isCh?'chUrl':'xpUrl').value.trim(),n=$(isCh?'chName':'xpName').value.trim(),err=$(isCh?'chErr':'xpErr');err.textContent='';
+  if(!u){err.textContent='วางลิงก์ก่อน';return}
+  if(isCh&&!chUrlOk(u)){err.textContent='ลิงก์ช่องไม่ถูกต้อง ใช้แบบ https://www.youtube.com/@ชื่อช่อง หรือ @ชื่อช่อง';return}
+  if(!isCh&&!plUrlOk(u)){err.textContent='ลิงก์ Playlist ไม่ถูกต้อง ต้องมี list=… เช่น https://www.youtube.com/playlist?list=PL…';return}
+  const url=isCh?(u.startsWith('@')?'https://www.youtube.com/'+u:normCh(u)):normPl(u);
+  if(isCh&&/@walailakchannel$/i.test(url)){err.textContent='ช่องนี้คือช่องหลักอยู่แล้ว';return}
+  if(!isCh&&PL.some(p=>!p.src&&url.endsWith('='+p.id))){err.textContent='Playlist นี้อยู่ในช่องหลักแล้ว แอปดึงเข้ามาให้อยู่แล้ว';return}
+  if(cfg.sources[kind].some(x=>x.url===url)){err.textContent='เพิ่มแหล่งนี้ไว้แล้ว';return}
+  cfg.sources[kind].push(n?{url,name:n}:{url});$(isCh?'chUrl':'xpUrl').value='';$(isCh?'chName':'xpName').value='';drawSrc();changed();toast(isCh?'เพิ่มช่องแล้ว · กดเผยแพร่เพื่อเริ่มดึงวิดีโอ':'เพิ่ม Playlist แล้ว · กดเผยแพร่เพื่อเริ่มดึงวิดีโอ')}
+$('chAdd').addEventListener('click',()=>addSrc('channels'));$('xpAdd').addEventListener('click',()=>addSrc('playlists'));
+['chUrl','chName'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')addSrc('channels')}));['xpUrl','xpName'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')addSrc('playlists')}));
+document.addEventListener('click',e=>{const r=e.target.closest('[data-srm]');if(!r)return;const [k,i]=r.dataset.srm.split(':'),[gone]=cfg.sources[k].splice(+i,1);drawSrc();changed();
+  const t=$('toast');t.innerHTML='ลบแหล่งแล้ว <button class="btn gr" style="height:32px;padding:0 12px" id="undoSrc">เลิกทำ</button>';t.className='toast on ok';t.style.pointerEvents='auto';clearTimeout(t._t);
+  $('undoSrc').onclick=()=>{cfg.sources[k].splice(+i,0,gone);drawSrc();changed();t.className='toast';t.style.pointerEvents='none'};t._t=setTimeout(()=>{t.className='toast';t.style.pointerEvents='none'},5000)});
+document.addEventListener('input',e=>{const t=e.target.closest('[data-src]');if(!t)return;const [k,i]=t.dataset.src.split(':'),x=cfg.sources[k][+i];if(t.value.trim())x.name=t.value.trim();else delete x.name;changed()});
 function syncPv(){$('pvBtn').hidden=innerWidth>1250}addEventListener('resize',syncPv);syncPv();
 load();
 }

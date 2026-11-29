@@ -4,13 +4,15 @@
 แล้วเสริมวันที่เผยแพร่จาก RSS ของช่อง (มีเฉพาะ 15 คลิปล่าสุด)
 รายการเดิมใน videos.json จะถูกรวมไว้ เพื่อไม่ให้ข้อมูลหายถ้ารอบไหนดึงไม่สำเร็จ
 """
-import json, os, subprocess, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET, datetime, pathlib
+import hashlib, json, os, re, subprocess, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET, datetime, pathlib
 from concurrent.futures import ThreadPoolExecutor
 
 CHANNEL = "https://www.youtube.com/@WalailakChannel"
 CHANNEL_ID = "UCM5BsQ-Ant4d1FjPnPm2FRw"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "videos.json"
 LIVE_OUT = pathlib.Path(__file__).resolve().parent.parent / "live.json"
+CFG = pathlib.Path(__file__).resolve().parent.parent / "config.json"
+EXTRA_LIMIT = 400  # จำนวนคลิปล่าสุดสูงสุดต่อช่องที่เพิ่มจากหลังบ้าน
 DATE_BATCH = 250  # จำนวนคลิปที่เติมรายละเอียดต่อรอบ (ทยอยเติมจนครบ)
 API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 TZ = datetime.timezone(datetime.timedelta(hours=7))
@@ -99,17 +101,58 @@ def live_main():
     print(f"live.json: {len(items)} item(s)")
 
 
-def flat(tab):
+def flat_full(url, limit=None):
+    """อ่านรายการแบบ flat จาก URL ใดๆ คืน (ข้อมูลหัวรายการ, entries) หรือ (None, []) ถ้าไม่สำเร็จ"""
+    cmd = ["yt-dlp", "--flat-playlist", "-J", "--no-warnings"] + (["--playlist-end", str(limit)] if limit else []) + [url]
     try:
-        r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--no-warnings", f"{CHANNEL}/{tab}"],
-                           capture_output=True, text=True, timeout=600)
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
         if r.returncode != 0:
-            print(f"[{tab}] yt-dlp failed: {r.stderr[-400:]}", file=sys.stderr)
-            return []
-        return [e for e in json.loads(r.stdout).get("entries") or [] if e and e.get("id")]
+            print(f"[{url}] yt-dlp failed: {r.stderr[-400:]}", file=sys.stderr)
+            return None, []
+        j = json.loads(r.stdout)
+        return j, [e for e in j.get("entries") or [] if e and e.get("id")]
     except Exception as e:  # noqa: BLE001
-        print(f"[{tab}] error: {e}", file=sys.stderr)
-        return []
+        print(f"[{url}] error: {e}", file=sys.stderr)
+        return None, []
+
+
+def flat(tab):
+    return flat_full(f"{CHANNEL}/{tab}")[1]
+
+
+def load_sources():
+    """แหล่งวิดีโอเพิ่มเติมที่ตั้งจากหลังบ้าน (config.json → sources)"""
+    try:
+        src = json.loads(CFG.read_text("utf-8")).get("sources") or {}
+    except Exception:  # noqa: BLE001
+        src = {}
+    chs = [c for c in (src.get("channels") or []) if c.get("url")]
+    pls = [p for p in (src.get("playlists") or []) if p.get("url")]
+    return chs, pls
+
+
+def channel_url(u):
+    u = u.strip()
+    if u.startswith("@"):
+        return "https://www.youtube.com/" + u
+    if re.fullmatch(r"UC[\w-]{22}", u):
+        return "https://www.youtube.com/channel/" + u
+    m = re.search(r"youtube\.com/(@[^/?#]+|channel/UC[\w-]{22}|c/[^/?#]+|user/[^/?#]+)", u)
+    return "https://www.youtube.com/" + m.group(1) if m else None
+
+
+def playlist_id(u):
+    u = u.strip()
+    m = re.search(r"[?&]list=([\w-]+)", u)
+    if m:
+        return m.group(1)
+    return u if re.fullmatch(r"(PL|OL|UU|FL|RD)[\w-]{10,}", u) else None
+
+
+def sources_hash():
+    chs, pls = load_sources()
+    key = json.dumps([[c["url"] for c in chs], [p["url"] for p in pls], [c.get("name") for c in chs], [p.get("name") for p in pls]])
+    return hashlib.sha1(key.encode() + pathlib.Path(__file__).read_bytes()).hexdigest()[:12]
 
 
 def playlists():
@@ -119,22 +162,15 @@ def playlists():
         pid = p.get("id") or ""
         if not pid.startswith("PL") and not pid.startswith("OL"):
             continue
-        try:
-            r = subprocess.run(["yt-dlp", "--flat-playlist", "-J", "--no-warnings",
-                                f"https://www.youtube.com/playlist?list={pid}"],
-                               capture_output=True, text=True, timeout=300)
-            ids = [e["id"] for e in (json.loads(r.stdout).get("entries") or []) if e and e.get("id")] if r.returncode == 0 else []
-        except Exception as e:  # noqa: BLE001
-            print(f"playlist {pid} error: {e}", file=sys.stderr)
-            ids = []
+        ids = [e["id"] for e in flat_full(f"https://www.youtube.com/playlist?list={pid}")[1]]
         if ids:
             out.append({"id": pid, "title": p.get("title") or "", "videos": ids})
     return out
 
 
-def rss():
+def rss(channel_id=CHANNEL_ID):
     try:
-        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL_ID}"
+        url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
         xml = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
         ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
               "m": "http://search.yahoo.com/mrss/"}
@@ -196,6 +232,52 @@ def main():
         for v in result:
             if v["id"] in feed_by:
                 v["published"] = v.get("published") or feed_by[v["id"]]["published"]
+    # ---- แหล่งวิดีโอเพิ่มเติมจากหลังบ้าน: ช่องอื่น และ playlist ใดๆ ----
+    extra_pls, status = [], {}
+    ids_now = {v["id"] for v in result}
+    def add_video(e, ch_name, feed_by_x=None):
+        if not e or not e.get("id") or e["id"] in ids_now:
+            return
+        prev, f = old.get(e["id"], {}), (feed_by_x or {}).get(e["id"], {})
+        result.append({"id": e["id"], "title": e.get("title") or prev.get("title") or f.get("title") or "",
+                       "desc": (prev.get("desc") if prev.get("detailed") else (f.get("desc") or prev.get("desc") or ""))[:3000],
+                       "duration": int(e.get("duration") or prev.get("duration") or 0),
+                       "views": int(e.get("view_count") or prev.get("views") or 0),
+                       "published": f.get("published") or prev.get("published") or "",
+                       "live": prev.get("live", False), "ch": ch_name, "date_tried": prev.get("date_tried", False),
+                       **{k: prev[k] for k in ("likes", "tags", "chapters", "detailed") if k in prev}})
+        ids_now.add(e["id"])
+    xchs, xpls = load_sources()
+    for c in xchs:
+        url = channel_url(c["url"])
+        if not url:
+            status[c["url"]] = {"ok": False, "error": "ลิงก์ช่องไม่ถูกต้อง"}
+            continue
+        head, ents = flat_full(url + "/videos", EXTRA_LIMIT)
+        if not ents:
+            status[c["url"]] = {"ok": False, "error": "อ่านรายการคลิปของช่องนี้ไม่ได้"}
+            continue
+        name = (c.get("name") or "").strip() or (head or {}).get("channel") or (head or {}).get("uploader") or re.sub(r"\s*-\s*Videos$", "", (head or {}).get("title") or "ช่องเพิ่มเติม")
+        cid = (head or {}).get("channel_id") or ""
+        fx = {f["id"]: f for f in rss(cid)} if cid.startswith("UC") else {}
+        for e in ents:
+            add_video(e, name, fx)
+        extra_pls.append({"id": "CH:" + (cid or url), "title": name, "videos": [e["id"] for e in ents], "src": "channel"})
+        status[c["url"]] = {"ok": True, "name": name, "count": len(ents)}
+    for p in xpls:
+        pid = playlist_id(p["url"])
+        if not pid:
+            status[p["url"]] = {"ok": False, "error": "ลิงก์ playlist ไม่ถูกต้อง"}
+            continue
+        head, ents = flat_full(f"https://www.youtube.com/playlist?list={pid}")
+        if not ents:
+            status[p["url"]] = {"ok": False, "error": "อ่าน playlist นี้ไม่ได้ (อาจเป็นแบบส่วนตัว)"}
+            continue
+        name = (p.get("name") or "").strip() or (head or {}).get("title") or "Playlist เพิ่มเติม"
+        for e in ents:
+            add_video(e, e.get("channel") or e.get("uploader") or (head or {}).get("channel") or "", None)
+        extra_pls.append({"id": pid, "title": name, "videos": [e["id"] for e in ents], "src": "playlist"})
+        status[p["url"]] = {"ok": True, "name": name, "count": len(ents)}
     # เติมรายละเอียด (คำอธิบาย วันที่ ยอดถูกใจ แท็ก บท) ให้คลิปที่ยังไม่มี
     todo = [v for v in result if not v.get("detailed")]
     if API_KEY and todo:
@@ -227,16 +309,31 @@ def main():
             pls = json.loads(OUT.read_text("utf-8")).get("playlists") or []
         except Exception:  # noqa: BLE001
             pls = []
+    main_ids = {p["id"] for p in pls}
+    pls += [p for p in extra_pls if p["id"] not in main_ids]
     known = {v["id"] for v in result}
     for p in pls:
         p["videos"] = [i for i in p["videos"] if i in known]
     pls = [p for p in pls if p["videos"]]
     data = {"channel": "Walailak Channel", "source": CHANNEL,
             "updated": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%d %H:%M"),
-            "count": len(result), "playlists": pls, "videos": result}
+            "count": len(result), "playlists": pls, "videos": result,
+            "sources_hash": sources_hash(), "sources_status": status}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
     print(f"wrote {len(result)} videos, {len(pls)} playlists (videos tab {len(vids)}, streams {len(streams)}, rss {len(feed)})")
 
 
 if __name__ == "__main__":
-    live_main() if "--live" in sys.argv else main()
+    if "--live" in sys.argv:
+        live_main()
+    elif "--if-sources-changed" in sys.argv:
+        try:
+            cur = json.loads(OUT.read_text("utf-8")).get("sources_hash")
+        except Exception:  # noqa: BLE001
+            cur = None
+        if cur == sources_hash():
+            print("sources unchanged; skip")
+        else:
+            main()
+    else:
+        main()

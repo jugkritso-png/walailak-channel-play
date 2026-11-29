@@ -444,6 +444,20 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 .notice a,.notice span{display:block;padding:12px 16px;border-radius:14px;background:#f373211f;box-shadow:inset 0 0 0 1px #f3732155;color:#ffd9bf;font-size:14px}
 .notice b{color:var(--acc);margin-right:6px}
 @media(max-width:860px){.notice{margin:118px 12px 0}.notice+.hero{margin-top:12px}}
+
+/* schedule + captions */
+.evs{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 16px;border-radius:20px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.ev.on{box-shadow:inset 0 0 0 1.5px var(--live)}
+.evd{width:64px;height:68px;border-radius:16px;background:#f373211a;display:grid;place-items:center;align-content:center;text-align:center;line-height:1.05}
+.evd b{font:700 26px Prompt,sans-serif;color:var(--acc)}.evd small{font-size:12.5px;color:#ffd6bd}
+.evb h3{font-size:17px;font-weight:600;margin:4px 0 2px}.evb p{margin:0;color:var(--mute);font-size:13.5px}.evb .evx{color:var(--dim);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.evc{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:#ffffff14;color:#fff}
+.ev.on .evc{background:var(--live)}
+.eva{display:flex;gap:8px}.eva .btn{height:42px;padding:0 16px;font-size:14px}
+.cr .cc{width:auto;padding:0 10px;border-radius:8px;font:700 12.5px Prompt,sans-serif;letter-spacing:.5px;box-shadow:inset 0 0 0 1.5px #ffffff80}
+.cr .cc.on{background:#fff;color:#000;box-shadow:none}
+@media(max-width:700px){.ev{grid-template-columns:56px minmax(0,1fr);gap:12px}.evd{width:56px;height:60px}.eva{grid-column:1/-1}.eva .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -517,6 +531,12 @@ const durS=x=>{if(!x)return '';const h=x/3600|0,m=(x%3600)/60|0,s=String(x%60).p
 let PLV=null,LIVE=[];
 function liveItem(x){const v=byId(x.id);const o=v?{...v}:{id:x.id,t:x.title,c:-1,cats:[],cat:'ถ่ายทอดสด',age:'',d:x.title,sh:shortT(x.title),url:'https://www.youtube.com/watch?v='+x.id,dur:0,views:0,pub:'',live:true};o.liveNow=x.status==='is_live';o.upcoming=x.status==='is_upcoming';o.t=x.title||o.t;o.sh=shortT(o.t);return o}
 const liveNow=()=>LIVE.filter(x=>x.status==='is_live').map(liveItem),liveSoon=()=>LIVE.filter(x=>x.status==='is_upcoming').map(liveItem);
+const ytId=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);return m?m[1]:''};
+const SCHED=()=>(CFG.schedule||[]).map(e=>{const t0=new Date(e.start);return{...e,t0,t1:new Date(t0.getTime()+(+e.dur||120)*60000),vid:ytId(e.url)}}).filter(e=>!isNaN(e.t0)&&e.t1>Date.now()).sort((a,b)=>a.t0-b.t0);
+function untilTxt(e){const now=Date.now();if(now>=e.t0)return '● กำลังถ่ายทอดสด';const m=Math.round((e.t0-now)/60000);if(m<60)return `เริ่มในอีก ${m} นาที`;const h=Math.floor(m/60);if(h<24)return `เริ่มในอีก ${h} ชม. ${m%60} นาที`;const d=Math.floor(h/24);return d===1?'พรุ่งนี้':`อีก ${d} วัน`}
+const gcal=e=>{const f=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title)+'&dates='+f(e.t0)+'/'+f(e.t1)+'&details='+encodeURIComponent((e.desc?e.desc+'\n\n':'')+'ดูได้ที่ Walailak Channel Play '+location.origin+location.pathname+'#live')};
+function evCard(e){const live=Date.now()>=e.t0,soon=e.t0-Date.now()<15*60000;
+  return `<div class="ev${live?' on':''}"><div class="evd"><b>${e.t0.getDate()}</b><small>${e.t0.toLocaleDateString('th-TH',{month:'short'})}</small></div><div class="evb"><span class="evc">${untilTxt(e)}</span><h3>${esc(e.title)}</h3><p>${e.t0.toLocaleDateString('th-TH',{weekday:'long'})} · ${e.t0.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}–${e.t1.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.</p>${e.desc?`<p class="evx">${esc(e.desc)}</p>`:''}</div><div class="eva">${(live||soon)&&e.vid?`<button class="btn acc" data-ev="${e.vid}" data-evt="${esc(e.title)}">${PLAY} ดูสด</button>`:''}<a class="btn gr" href="${gcal(e)}" target="_blank" rel="noopener">+ ปฏิทิน</a></div></div>`}
 const pastLive=()=>V.filter(v=>v.live&&!v.hls);
 const inCat=(v,i)=>v.cats?v.cats.includes(i):v.c===i;
 function catList(i){if(PLV&&PLV[i])return PLV[i].map(byId).filter(Boolean);return V.filter(v=>inCat(v,i)&&!v.hls)}
@@ -584,6 +604,7 @@ function render(){
      +(liveNow().length?`<section class="shelf"><div class="sh"><h2><span class="ldot"></span> กำลังถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="row">${liveNow().map(v=>lc(v)).join('')}</div></section>`:'')
      +(liveSoon().length?shelf('ถ่ายทอดสดเร็วๆ นี้',liveSoon().map(v=>lc(v)).join(''),'<a href="#live">ดูทั้งหมด ›</a>'):'')
      +(rec.length?shelf('ดูต่อ',rec.map(v=>lc(v,resume[v.id]?Math.round(resume[v.id].t/resume[v.id].d*100):0)).join('')):'')
+     +(()=>{const sc=SCHED().filter(e=>e.t0-Date.now()<14*864e5).slice(0,3);return sc.length?`<section class="shelf"><div class="sh"><h2>ตารางถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="evs">${sc.map(evCard).join('')}</div></section>`:''})()
      +(FEAT?shelf(esc(FEAT.title),FEAT.ids.map(id=>lc(byId(id))).join(''),''):'')
      +(LATEST.length?shelf('ล่าสุดจาก Walailak Channel',LATEST.map(v=>lc(v)).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):'')
      +shelf('Top 10 ใน Walailak Channel',TOP.map((id,i)=>`<div class="top10"><span class="n">${i+1}</span>${pc(byId(id))}</div>`).join(''))
@@ -595,9 +616,11 @@ function render(){
     heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);
   }else if(r==='live'){
     const now=liveNow(),soon=liveSoon(),past=pastLive();
+    const sch=SCHED();
     el.innerHTML=`<section class="page"><h1>ถ่ายทอดสด</h1>
     ${now.length?now.map(v=>`<button class="livehero" data-v="${v.id}" data-auto="1"><div class="th">${pic(v,'hqdefault')}<span class="po big2">${PLAY}</span></div><div><span class="np lv">● กำลังถ่ายทอดสด</span><h2>${esc(v.t)}</h2><p>Walailak Channel · แตะเพื่อดูสด</p></div></button>`).join('')
       :`<div class="livenone"><span class="ldot off"></span><div><b>ขณะนี้ยังไม่มีการถ่ายทอดสด</b><p>ระบบตรวจสอบช่อง Walailak Channel ทุก 15 นาที เมื่อเริ่มถ่ายทอดสดจะแสดงที่นี่และบนหน้าแรกโดยอัตโนมัติ</p></div><a class="btn gr" href="${CHURL}/streams" target="_blank" rel="noopener">ดูบน YouTube</a></div>`}
+    ${sch.length?`<div class="sh" style="margin-top:30px"><h2>ตารางถ่ายทอดสด</h2><small style="color:var(--dim)">${sch.length} รายการ</small></div><div class="evs">${sch.map(evCard).join('')}</div>`:''}
     ${soon.length?`<div class="sh" style="margin-top:30px"><h2>เร็วๆ นี้</h2></div><div class="grid">${soon.map(v=>lc(v)).join('')}</div>`:''}
     <div class="sh" style="margin-top:34px"><h2>ถ่ายทอดสดย้อนหลัง</h2><small style="color:var(--dim)">${past.length} รายการ</small></div>
     <div class="grid">${past.slice(0,shown).map(v=>lc(v)).join('')}</div>${past.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,past.length-shown)} รายการ</button>`:''}</section>`+srcF();
@@ -645,7 +668,7 @@ function playerHTML(item){
   <div class="ctl"><div class="sk" id="psk"><div class="tr"><div class="bf" id="pbf"></div><div class="fl" id="pfl"></div></div><div class="kn" id="pkn"></div><input type="range" id="pseek" min="0" max="1000" value="0" aria-label="ตำแหน่งวิดีโอ"></div>
    <div class="cr"><button data-pl="toggle" id="ppp" aria-label="เล่น/หยุด">${IP.play}</button><button data-pl="back" aria-label="ย้อน 10 วินาที">${IP.back}</button><button data-pl="fwd" aria-label="ข้าม 10 วินาที">${IP.fwd}</button>
    <button data-pl="mute" id="pmu" aria-label="เปิด/ปิดเสียง">${IP.vol}</button><input class="vol" id="pvol" type="range" min="0" max="100" value="100" aria-label="ระดับเสียง"><time id="ptm">0:00 / 0:00</time>
-   <span class="sp"></span><button class="spd" data-pl="speed" id="pspd" aria-label="ความเร็ว">1x</button><button data-pl="fs" id="pfs" aria-label="เต็มจอ">${IP.fs}</button></div></div></div>`;
+   <span class="sp"></span>${yt?'<button class="cc" data-pl="cc" id="pcc" aria-label="คำบรรยาย" aria-pressed="false">CC</button>':''}<button class="spd" data-pl="speed" id="pspd" aria-label="ความเร็ว">1x</button><button data-pl="fs" id="pfs" aria-label="เต็มจอ">${IP.fs}</button></div></div></div>`;
 }
 /* HTML5 / HLS source with the same API shape as YT.Player */
 let HLSP=null;
@@ -665,7 +688,7 @@ async function H5Player(slot,src,start,ev){
 async function mountPlayer(item,next){
   nextV=next||null;killPlayer(true);
   const rs=resume[item.id],start=rs&&rs.t>10&&rs.t<rs.d-15?Math.floor(rs.t):0;
-  const ev={onReady:e=>{try{e.target.setVolume(+($('pvol')?.value||100));e.target.playVideo()}catch(_){}},onStateChange:onState,onError:e=>onPErr(e,item)};
+  const ev={onReady:e=>{try{e.target.setVolume(+($('pvol')?.value||100));e.target.playVideo();if(store.get('cc',false)&&!item.hls)setTimeout(()=>setCC(true),800)}catch(_){}},onStateChange:onState,onError:e=>onPErr(e,item)};
   $('plw').classList.toggle('islive',!!item.liveNow);
   if(item.hls){try{P=await H5Player($('ytp'),item.hls,start,ev)}catch(_){return}}
   else{await loadYT();if(cur!==item||!$('ytp'))return;
@@ -690,10 +713,14 @@ function killPlayer(keepDom){clearInterval(pTick);clearTimeout(hideT);if(P){save
 function wake(){const w=$('plw');if(!w)return;w.classList.add('show');w.classList.remove('idle');clearTimeout(hideT);hideT=setTimeout(()=>{if(P&&P.getPlayerState&&P.getPlayerState()===1){w.classList.remove('show');w.classList.add('idle')}},2800)}
 function seekBy(x){if(!P)return;const t=Math.max(0,Math.min(P.getDuration()-1,P.getCurrentTime()+x));P.seekTo(t,true);upd();
   const r=$(x<0?'ripl':'ripr');if(r){r.classList.add('on');setTimeout(()=>r.classList.remove('on'),350)}}
+function setCC(on){const b=$('pcc');if(!P||!b||typeof P.loadModule!=='function'){toast&&toast('คลิปนี้ไม่มีคำบรรยาย');return}
+  try{if(on){P.loadModule('captions');setTimeout(()=>{try{const tl=P.getOption('captions','tracklist')||[];const t=tl.find(x=>/^th/.test(x.languageCode))||tl[0];if(t)P.setOption('captions','track',{languageCode:t.languageCode});else{toast('คลิปนี้ไม่มีคำบรรยาย');P.unloadModule('captions');b.classList.remove('on');b.setAttribute('aria-pressed','false');store.set('cc',false)}}catch(_){}},900)}else P.unloadModule('captions')}catch(_){}
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));store.set('cc',on)}
 function plAct(a){if(!P||!P.getPlayerState){return}const w=$('plw');
   if(a==='toggle'){P.getPlayerState()===1?P.pauseVideo():P.playVideo()}
   else if(a==='back')seekBy(-10);else if(a==='fwd')seekBy(10);
   else if(a==='mute'){P.isMuted()?P.unMute():P.mute();setTimeout(()=>$('pmu').innerHTML=P.isMuted()?IP.mute:IP.vol,60)}
+  else if(a==='cc'){setCC(!$('pcc').classList.contains('on'))}
   else if(a==='speed'){const c=P.getPlaybackRate(),n=SPEEDS[(SPEEDS.indexOf(c)+1)%SPEEDS.length];P.setPlaybackRate(n);$('pspd').textContent=n+'x'}
   else if(a==='fs')toggleFs();
   else if(a==='replay'){P.seekTo(0,true);P.playVideo()}
@@ -790,6 +817,7 @@ document.addEventListener('click',e=>{
   if(d.c!==undefined){open(CH[+d.c],true);return}
   if(t.id==='close')shut();
 });
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(!b)return;const id=b.dataset.ev;const it=findAny(id)||liveItem({id,title:b.dataset.evt,status:'is_live'});it.liveNow=true;open(it,false,true)});
 document.addEventListener('click',e=>{if(e.target.id==='more'){const y=scrollY;shown+=48;render();scrollTo(0,y)}});
 addEventListener('hashchange',()=>{shown=48});
 M.addEventListener('click',e=>{if(e.target===M)shut()});

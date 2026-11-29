@@ -205,6 +205,24 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
 .addf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;margin-top:12px}
 .err{color:var(--bad);font-size:13.5px;margin:8px 0 0;min-height:1px}
 @media(max-width:820px){.addf{grid-template-columns:minmax(0,1fr)}.srow{grid-template-columns:44px minmax(0,1fr) auto}.srow:not(.main) .pill{grid-column:2/-1;justify-self:start;grid-row:2}}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#aaa 50%),linear-gradient(135deg,#aaa 50%,transparent 50%);background-position:calc(100% - 18px) 20px,calc(100% - 13px) 20px;background-size:5px 5px;background-repeat:no-repeat}
+input[type=date].inp,input[type=time].inp{color-scheme:dark}
+.erow{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px;border-radius:16px;background:var(--s2)}
+.erow.past{opacity:.5}
+.edt{width:64px;height:66px;border-radius:14px;background:#f373211a;display:grid;place-items:center;align-content:center;line-height:1.05;text-align:center}
+.edt b{font:700 24px Prompt;color:var(--acc)}.edt small{font-size:12px;color:#ffd6bd}
+.erow h4{font-size:15.5px;font-weight:600}.erow small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.hrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--s2)}
+.hrow .hi{width:44px;height:44px;border-radius:50%;background:#ffffff10;display:grid;place-items:center;color:var(--mute)}
+.hrow.cur .hi{background:#3ccf7a1f;color:var(--ok)}
+.hrow b{display:block;font-weight:500;font-size:14.5px;line-height:1.4}.hrow small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.hrow.sel{box-shadow:inset 0 0 0 2px var(--acc)}
+.m-ev{margin:10px 10px 0;padding:9px;border-radius:12px;background:#141414;display:flex;gap:8px;align-items:center}
+.m-ev i{font-style:normal;width:34px;height:36px;border-radius:9px;background:#f373211a;display:grid;place-items:center;align-content:center;line-height:1;font:700 13px Prompt;color:var(--acc)}
+.m-ev i small{display:block;font:500 7px "Noto Sans Thai";color:#ffd6bd}
+.m-ev b{display:block;font-size:9.5px;font-weight:600}.m-ev em{font-style:normal;font-size:7.5px;color:#aaa}
+@media(max-width:820px){.g3{grid-template-columns:1fr 1fr}.g3>div:last-child{grid-column:1/-1}.erow{grid-template-columns:56px minmax(0,1fr) auto}.erow .acts{grid-column:1/-1;justify-content:flex-end}.erow .pill{display:none}}
 /* responsive */
 .mtabs{display:none}
 @media(max-width:1250px){.shell{grid-template-columns:220px minmax(0,1fr)}.prev{display:none}.prev.show{display:flex;position:fixed;inset:60px 0 0 0;z-index:40;background:#000e;border:0}}
@@ -304,6 +322,28 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
       <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>หลังกด "เผยแพร่" ระบบจะดึงวิดีโอจากแหล่งใหม่ภายในประมาณ 5–10 นาที จากนั้นสถานะจะเปลี่ยนเป็น "พร้อมใช้" และหมวดใหม่จะขึ้นในแอปเอง</span></div>
     </section>
 
+    <!-- schedule -->
+    <section class="pg" id="pg-sched">
+      <div class="ph"><div><h1>ตารางถ่ายทอดสด</h1><p>ลงตารางถ่ายทอดสดล่วงหน้า แอปจะแสดงบนหน้าแรกพร้อมนับถอยหลัง ผู้ชมกดเพิ่มลงปฏิทินได้ และเมื่อถึงเวลา ปุ่ม "ดูสด" จะพาไปยังการถ่ายทอดสดทันที</p></div></div>
+      <div class="card">
+        <h3 id="evFormTitle">เพิ่มรายการถ่ายทอดสด</h3>
+        <label class="f" for="evTitle">ชื่อรายการ</label><input class="inp" id="evTitle" maxlength="100" placeholder="เช่น พิธีพระราชทานปริญญาบัตร ประจำปี 2569">
+        <div class="g3"><div><label class="f" for="evDate">วันที่</label><input class="inp" id="evDate" type="date"></div><div><label class="f" for="evTime">เวลาเริ่ม</label><input class="inp" id="evTime" type="time" value="13:00"></div><div><label class="f" for="evDur">ความยาว</label><select class="inp" id="evDur"><option value="30">30 นาที</option><option value="60">1 ชั่วโมง</option><option value="90">1 ชม. 30 นาที</option><option value="120" selected>2 ชั่วโมง</option><option value="180">3 ชั่วโมง</option><option value="240">4 ชั่วโมง</option><option value="360">6 ชั่วโมง</option></select></div></div>
+        <label class="f" for="evUrl">ลิงก์ถ่ายทอดสดบน YouTube <span class="cnt">ใส่ทีหลังได้</span></label><input class="inp" id="evUrl" placeholder="เช่น https://www.youtube.com/live/xxxxxxxxxxx หรือ https://youtu.be/xxxxxxxxxxx">
+        <label class="f" for="evDesc">รายละเอียดสั้นๆ <span class="cnt">ไม่บังคับ</span></label><input class="inp" id="evDesc" maxlength="160" placeholder="เช่น ถ่ายทอดสดจากอาคารไทยบุรี">
+        <p class="err" id="evErr"></p>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:6px"><button class="btn gr" id="evCancel" hidden>ยกเลิกการแก้ไข</button><button class="btn acc" id="evSave">+ เพิ่มลงตาราง</button></div>
+      </div>
+      <div class="tools" style="justify-content:space-between"><h3 style="font-size:16px">รายการในตาราง</h3><label class="sw"><input type="checkbox" id="evPast"><span></span>แสดงรายการที่จบแล้ว</label></div>
+      <div class="list" id="evList"></div>
+    </section>
+
+    <!-- history -->
+    <section class="pg" id="pg-hist">
+      <div class="ph"><div><h1>ประวัติการเปลี่ยนแปลง</h1><p>ทุกครั้งที่เผยแพร่ ระบบเก็บสำเนาการตั้งค่าไว้ เลือกเวอร์ชันเก่าเพื่อดูในตัวอย่าง แล้วกด "เผยแพร่" ถ้าต้องการกู้คืน</p></div></div>
+      <div class="list" id="histList"><div class="empty">กำลังโหลด…</div></div>
+    </section>
+
     <!-- connect -->
     <section class="pg" id="pg-conn">
       <div class="ph"><div><h1>การเชื่อมต่อ</h1><p>หลังบ้านบันทึกการตั้งค่าลงใน GitHub ของแอปโดยตรง ต้องใช้โทเค็นของคุณหนึ่งครั้ง ระบบจะจำไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ได้ส่งไปที่อื่น</p></div></div>
@@ -345,15 +385,15 @@ const OWNER='jugkritso-png',REPO='walailak-channel-play',PATH='config.json';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',src:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',src:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ico=(k,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const SV={grip:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'};
-const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['conn','การเชื่อมต่อ']];
+const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['sched','ตารางถ่ายทอดสด'],['hist','ประวัติ'],['conn','การเชื่อมต่อ']];
 
 let SST={},token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],byId={},pos={},cfg=null,orig='',page='home',updated='',pk=null,plFilter='all';
-const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{},sources:{channels:[],playlists:[]}});
+const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{},sources:{channels:[],playlists:[]},schedule:[]});
 const api=(p,o={})=>fetch(`https://api.github.com/repos/${OWNER}/${REPO}${p?'/'+p:''}`,{...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(o.headers||{})}});
 const b64=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)};
 const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
@@ -371,7 +411,7 @@ async function load(){
   if(!cfg)cfg=await fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   norm();orig=JSON.stringify(cfg);drawAll();
 }
-function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources)}
+function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources);cfg.schedule=Array.isArray(cfg.schedule)?cfg.schedule:[]}
 const pc=id=>cfg.playlists[id]||{};
 const setPc=(id,patch)=>{const c=Object.assign({},pc(id),patch);for(const k of Object.keys(c))if(c[k]===''||c[k]==null||(k==='hidden'&&!c[k])||(k==='home'&&c[k]===true))delete c[k];if(Object.keys(c).length)cfg.playlists[id]=c;else delete cfg.playlists[id]};
 const fresh=p=>Math.min(...p.videos.map(id=>pos[id]??1e9));
@@ -385,25 +425,26 @@ function changes(){const o=JSON.parse(orig),n=[];
   if(JSON.stringify(o.hero)!==JSON.stringify(cfg.hero))n.push('แบนเนอร์');
   if(JSON.stringify(o.featured)!==JSON.stringify(cfg.featured))n.push('แถวแนะนำ');
   if(JSON.stringify(o.playlists)!==JSON.stringify(cfg.playlists))n.push('หมวดรายการ');
-  if(JSON.stringify(o.sources||{channels:[],playlists:[]})!==JSON.stringify(cfg.sources))n.push('แหล่งวิดีโอ');return n}
+  if(JSON.stringify(o.sources||{channels:[],playlists:[]})!==JSON.stringify(cfg.sources))n.push('แหล่งวิดีโอ');
+  if(JSON.stringify(o.schedule||[])!==JSON.stringify(cfg.schedule))n.push('ตารางถ่ายทอดสด');return n}
 function changed(scrollKey){const c=changes();$('bar').classList.toggle('on',c.length>0);$('chg').innerHTML=c.length?(innerWidth<820?`แก้ไข <b>${c.length} ส่วน</b> ยังไม่เผยแพร่`:`แก้ไข <b>${c.join(' · ')}</b> ยังไม่เผยแพร่`):'';$('saveBtn').disabled=!c.length;drawNav();preview(scrollKey)}
 
 /* ---------- navigation ---------- */
-function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):k==='src'?1+cfg.sources.channels.length+cfg.sources.playlists.length:''}
-function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ',src:'แหล่งวิดีโอ'};
+function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):k==='src'?1+cfg.sources.channels.length+cfg.sources.playlists.length:k==='sched'?(cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length||''):''}
+function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ',src:'แหล่งวิดีโอ',sched:'ตารางถ่ายทอดสด'};
   $('side').innerHTML=PAGES.map(([k,t])=>`<button class="nv${k===page?' on':''}" data-go="${k}">${ico(k)}${t}${ch.includes(map[k])?'<span class="dot" title="มีการแก้ไข"></span>':count(k)!==''?`<em>${count(k)}</em>`:''}</button>`).join('')+`<div class="foot">อัปเดตรายการจากช่อง<br>${esc(updated)}</div>`;
-  $('mtabs').innerHTML=PAGES.filter(p=>p[0]!=='conn').map(([k,t])=>`<button data-go="${k}" class="${k===page?'on':''}">${ico(k,22)}${t}</button>`).join('')}
-function go(k){page=k;document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl'}[k])}
+  $('mtabs').innerHTML=PAGES.filter(p=>['home','notice','hero','sched','pl'].includes(p[0])).map(([k,t])=>`<button data-go="${k}" class="${k===page?'on':''}">${ico(k,22)}${t}</button>`).join('')}
+function go(k){page=k;if(k==='hist')drawHist();document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl',sched:'sched'}[k])}
 
 /* ---------- pages ---------- */
-function drawAll(){drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();changed();go(page)}
+function drawAll(){drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
 function drawConn(){const on=!!token;$('cpill').textContent=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('cpill').className='pill '+(on?'ok':'warn');
   $('connBox').innerHTML=on?'':`<div class="conn">${ico('conn',22)}<div><b>ยังไม่ได้เชื่อมต่อ · แก้ไขและดูตัวอย่างได้ แต่ยังเผยแพร่ไม่ได้</b>ใช้เวลา 2 นาที ทำครั้งเดียว</div><button class="btn acc" data-go="conn">เชื่อมต่อ</button></div>`;
   $('connCard').innerHTML=on?`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill ok">เชื่อมต่อแล้ว</span><span style="color:var(--mute);flex:1">พร้อมเผยแพร่การแก้ไขไปยังแอป</span><button class="btn gr" id="outBtn">ออกจากระบบ</button></div>`
    :`<h3>วางโทเค็น GitHub</h3><p class="sub">ยังไม่มีโทเค็น ดูวิธีสร้างด้านล่าง</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" type="password" id="tok" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px"><button class="btn acc" id="conBtn">เชื่อมต่อ</button></div>`}
 function drawStats(){const vis=PL.filter(p=>!pc(p.id).hidden).length,det=V.filter(v=>v.detailed||v.desc).length;
   $('stats').innerHTML=[['คลิปทั้งหมด',V.length.toLocaleString('th-TH'),'จากช่อง Walailak Channel'],['หมวดที่แสดง',vis+' / '+PL.length,'Playlist บน YouTube'],['แบนเนอร์',cfg.hero.length||'อัตโนมัติ',cfg.hero.length?'คลิปที่เลือกเอง':'5 คลิปล่าสุด'],['แหล่งวิดีโอ',1+cfg.sources.channels.length+cfg.sources.playlists.length,'ช่องหลัก + ช่อง/Playlist ที่เพิ่ม']].map(([a,b,c])=>`<div class="st"><small>${a}</small><b>${b}</b><i>${c}</i></div>`).join('');
-  $('tasks').innerHTML=[['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`],['src','แหล่งวิดีโอ','เพิ่มช่อง YouTube อื่น หรือ Playlist ใดก็ได้',cfg.sources.channels.length+cfg.sources.playlists.length?`เพิ่มแล้ว ${cfg.sources.channels.length} ช่อง · ${cfg.sources.playlists.length} Playlist`:'ใช้ช่องหลักอย่างเดียว']].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
+  $('tasks').innerHTML=[['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`],['sched','ตารางถ่ายทอดสด','ลงตารางล่วงหน้า แสดงบนหน้าแรกพร้อมนับถอยหลัง',(()=>{const n=cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length;return n?`กำลังจะมาถึง ${n} รายการ`:'ยังไม่มีรายการ'})()],['hist','ประวัติการเปลี่ยนแปลง','ดูว่าแก้อะไรเมื่อไร และกู้คืนเวอร์ชันเก่าได้','เก็บทุกครั้งที่เผยแพร่'],['src','แหล่งวิดีโอ','เพิ่มช่อง YouTube อื่น หรือ Playlist ใดก็ได้',cfg.sources.channels.length+cfg.sources.playlists.length?`เพิ่มแล้ว ${cfg.sources.channels.length} ช่อง · ${cfg.sources.playlists.length} Playlist`:'ใช้ช่องหลักอย่างเดียว']].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
 function drawNotice(){$('nOn').checked=!!cfg.notice.on;$('nText').value=cfg.notice.text;$('nUrl').value=cfg.notice.url;$('nCnt').textContent=cfg.notice.text.length+'/140';$('fTitle').value=cfg.featured.title;$('fCnt').textContent=cfg.featured.title.length+'/60'}
 const listOf=k=>k==='hero'?cfg.hero:cfg.featured.ids;
 function drawList(k){const ids=listOf(k),el=$(k==='hero'?'heroList':'featList');
@@ -432,6 +473,7 @@ function preview(focus){const s=$('scr');if(!s)return;
   s.innerHTML=`<div class="m-top"><b></b>Walailak Channel</div><div class="m-chips"><i>หน้าแรก</i><i>ถ่ายทอดสด</i><i>รายการทั้งหมด</i>${plOrdered().filter(p=>!pc(p.id).hidden).slice(0,4).map(p=>`<i>${esc(plName(p))}</i>`).join('')}</div>
   ${cfg.notice.on&&cfg.notice.text?`<div class="m-notice" data-f="notice"><b>ประกาศ</b> ${esc(cfg.notice.text)}${cfg.notice.url?' ›':''}</div>`:''}
   <div class="m-hero" data-f="hero" style="background-image:url(${h.id?tn(h.id):''})">${cfg.hero.length?'':'<span class="m-auto">อัตโนมัติ</span>'}<div class="m-dots">${heroIds.map(()=>'<span></span>').join('')}</div><div><small>แนะนำ</small><b>${esc(h.title||'')}</b><i>▶ เล่นเลย</i></div></div>
+  ${(()=>{const n=Date.now(),ev=cfg.schedule.map(e=>({e,t0:new Date(e.start)})).filter(x=>x.t0.getTime()+(x.e.dur||120)*6e4>n&&x.t0-n<14*864e5).sort((a,b)=>a.t0-b.t0).slice(0,2);return ev.length?`<div class="m-sh" data-f="sched" style="padding-bottom:0"><h5>ตารางถ่ายทอดสด</h5></div>`+ev.map(({e,t0})=>`<div class="m-ev"><i>${t0.getDate()}<small>${t0.toLocaleDateString('th-TH',{month:'short'})}</small></i><div><b>${esc(e.title)}</b><em>${t0.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.</em></div></div>`).join(''):''})()}
   ${cfg.featured.ids.length?`<div class="m-sh" data-f="feat"><h5>${esc(cfg.featured.title)}</h5>${row(cfg.featured.ids)}</div>`:''}
   <div class="m-sh"><h5>ล่าสุดจาก Walailak Channel <em>ดูทั้งหมด ›</em></h5>${row(V.slice(0,4).map(v=>v.id))}</div>
   <div class="m-sh" data-f="pl"><h5>หมวดรายการ (Playlist)</h5>${row(plOrdered().filter(p=>!pc(p.id).hidden).map(p=>p.videos[0]))}</div>
@@ -481,7 +523,7 @@ $('plList').addEventListener('change',e=>{const row=e.target.closest('.prow');if
   if(k==='show'){setPc(id,{hidden:!e.target.checked});drawPl();toast(e.target.checked?'แสดงหมวดในแอปแล้ว':'ซ่อนหมวดแล้ว')}
   if(k==='home')setPc(id,{home:e.target.checked});changed('pl')});
 $('plList').addEventListener('input',e=>{if(e.target.dataset.k!=='name')return;const id=e.target.closest('.prow').dataset.i,p=PL.find(x=>x.id===id);setPc(id,{name:e.target.value.trim()===p.title?'':e.target.value.trim()});changed('pl')});
-$('resetBtn').addEventListener('click',()=>{cfg=JSON.parse(orig);norm();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawStats();changed();toast('ยกเลิกการแก้ไขแล้ว')});
+$('resetBtn').addEventListener('click',()=>{cfg=JSON.parse(orig);norm();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();drawStats();changed();toast('ยกเลิกการแก้ไขแล้ว')});
 $('saveBtn').addEventListener('click',save);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pk)closePicker();if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}});
 addEventListener('beforeunload',e=>{if(changes().length){e.preventDefault();e.returnValue=''}});
@@ -533,6 +575,46 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-srm]');if(
   const t=$('toast');t.innerHTML='ลบแหล่งแล้ว <button class="btn gr" style="height:32px;padding:0 12px" id="undoSrc">เลิกทำ</button>';t.className='toast on ok';t.style.pointerEvents='auto';clearTimeout(t._t);
   $('undoSrc').onclick=()=>{cfg.sources[k].splice(+i,0,gone);drawSrc();changed();t.className='toast';t.style.pointerEvents='none'};t._t=setTimeout(()=>{t.className='toast';t.style.pointerEvents='none'},5000)});
 document.addEventListener('input',e=>{const t=e.target.closest('[data-src]');if(!t)return;const [k,i]=t.dataset.src.split(':'),x=cfg.sources[k][+i];if(t.value.trim())x.name=t.value.trim();else delete x.name;changed()});
+/* ---------- live schedule ---------- */
+let evEdit=-1;
+const ytIdA=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);return m?m[1]:''};
+const evT=e=>{const t0=new Date(e.start);return{t0,t1:new Date(t0.getTime()+(+e.dur||120)*60000)}};
+const two=n=>String(n).padStart(2,'0');
+function drawSched(){const now=Date.now(),showPast=$('evPast').checked;
+  const l=cfg.schedule.map((e,i)=>({e,i,...evT(e)})).sort((a,b)=>a.t0-b.t0).filter(x=>showPast||x.t1>now);
+  $('evList').innerHTML=l.length?l.map(({e,i,t0,t1})=>{const past=t1<now,live=t0<=now&&!past;return `<div class="erow${past?' past':''}"><div class="edt"><b>${t0.getDate()}</b><small>${t0.toLocaleDateString('th-TH',{month:'short',year:'2-digit'})}</small></div><div><h4>${esc(e.title)}</h4><small>${t0.toLocaleDateString('th-TH',{weekday:'long'})} · ${two(t0.getHours())}:${two(t0.getMinutes())}–${two(t1.getHours())}:${two(t1.getMinutes())} น.${e.desc?' · '+esc(e.desc):''}</small></div><span class="pill ${live?'ok':past?'':e.url?'ok':'warn'}">${live?'กำลังถ่ายทอด':past?'จบแล้ว':e.url?'มีลิงก์แล้ว':'ยังไม่มีลิงก์'}</span><div class="acts"><button class="ib" data-eved="${i}" aria-label="แก้ไข"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button class="ib del" data-evrm="${i}" aria-label="ลบ">${SV.del}</button></div></div>`}).join('')
+   :'<div class="empty"><b>ยังไม่มีรายการในตาราง</b>เพิ่มรายการถ่ายทอดสดครั้งถัดไปด้านบน แอปจะแสดงบนหน้าแรกเมื่อเหลือไม่เกิน 14 วัน</div>'}
+function evForm(e){$('evTitle').value=e?e.title:'';const d=e?new Date(e.start):null;$('evDate').value=d?`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`:'';$('evTime').value=d?`${two(d.getHours())}:${two(d.getMinutes())}`:'13:00';$('evDur').value=e?String(e.dur||120):'120';$('evUrl').value=e?e.url||'':'';$('evDesc').value=e?e.desc||'':'';
+  $('evFormTitle').textContent=e?'แก้ไขรายการ':'เพิ่มรายการถ่ายทอดสด';$('evSave').textContent=e?'บันทึกการแก้ไข':'+ เพิ่มลงตาราง';$('evCancel').hidden=!e;$('evErr').textContent=''}
+$('evSave').addEventListener('click',()=>{const title=$('evTitle').value.trim(),d=$('evDate').value,t=$('evTime').value,url=$('evUrl').value.trim(),err=$('evErr');err.textContent='';
+  if(!title){err.textContent='ใส่ชื่อรายการ';$('evTitle').focus();return}
+  if(!d||!t){err.textContent='เลือกวันที่และเวลาเริ่ม';return}
+  if(url&&!ytIdA(url)){err.textContent='ลิงก์ YouTube ไม่ถูกต้อง ใช้ลิงก์ของคลิปหรือการถ่ายทอดสด';return}
+  const start=new Date(d+'T'+t).toISOString(),ev={title,start,dur:+$('evDur').value};if(url)ev.url=url;const ds=$('evDesc').value.trim();if(ds)ev.desc=ds;
+  if(new Date(start).getTime()+ev.dur*60000<Date.now()&&evEdit<0){err.textContent='เวลานี้ผ่านไปแล้ว ตรวจสอบวันที่อีกครั้ง';return}
+  if(evEdit>=0){cfg.schedule[evEdit]=ev;toast('แก้ไขรายการแล้ว')}else{cfg.schedule.push(ev);toast('เพิ่มลงตารางแล้ว')}
+  evEdit=-1;evForm(null);drawSched();changed('sched')});
+$('evCancel').addEventListener('click',()=>{evEdit=-1;evForm(null)});
+$('evPast').addEventListener('change',drawSched);
+document.addEventListener('click',e=>{const ed=e.target.closest('[data-eved]'),rm=e.target.closest('[data-evrm]');
+  if(ed){evEdit=+ed.dataset.eved;evForm(cfg.schedule[evEdit]);$('evTitle').scrollIntoView({behavior:'smooth',block:'center'});$('evTitle').focus()}
+  if(rm){const i=+rm.dataset.evrm,[gone]=cfg.schedule.splice(i,1);if(evEdit===i){evEdit=-1;evForm(null)}drawSched();changed('sched');
+    const t=$('toast');t.innerHTML='ลบรายการแล้ว <button class="btn gr" style="height:32px;padding:0 12px" id="undoEv">เลิกทำ</button>';t.className='toast on ok';t.style.pointerEvents='auto';clearTimeout(t._t);
+    $('undoEv').onclick=()=>{cfg.schedule.splice(i,0,gone);drawSched();changed('sched');t.className='toast';t.style.pointerEvents='none'};t._t=setTimeout(()=>{t.className='toast';t.style.pointerEvents='none'},5000)}});
+
+/* ---------- history ---------- */
+let histSel=null;
+const relTime=d=>{const m=Math.round((Date.now()-d)/60000);if(m<1)return 'เมื่อสักครู่';if(m<60)return m+' นาทีที่แล้ว';const h=Math.round(m/60);if(h<24)return h+' ชั่วโมงที่แล้ว';const dd=Math.round(h/24);return dd<7?dd+' วันที่แล้ว':d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})};
+async function drawHist(){const el=$('histList');el.innerHTML='<div class="empty">กำลังโหลดประวัติ…</div>';
+  try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits?path=${PATH}&per_page=30`,{headers:token?{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}:{Accept:'application/vnd.github+json'}});
+    if(!r.ok)throw new Error(r.status);const cs=await r.json();
+    el.innerHTML=cs.length?cs.map((c,i)=>{const d=new Date(c.commit.author.date),msg=c.commit.message.split('\n')[0].replace(/^อัปเดตการตั้งค่าแอปจากหลังบ้าน:\s*/,'แก้ไข: ');return `<div class="hrow${i===0?' cur':''}${histSel===c.sha?' sel':''}"><span class="hi">${i===0?'✓':'↺'}</span><div><b>${esc(msg)}</b><small>${relTime(d)} · ${d.toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${esc(c.author?.login||c.commit.author.name)}</small></div>${i===0?'<span class="pill ok">ใช้อยู่ตอนนี้</span>':`<button class="btn ln" data-hist="${c.sha}" style="height:38px">ดูเวอร์ชันนี้</button>`}</div>`}).join(''):'<div class="empty"><b>ยังไม่มีประวัติ</b>ประวัติจะเริ่มเก็บหลังเผยแพร่ครั้งแรก</div>'}
+  catch(e){el.innerHTML='<div class="empty"><b>โหลดประวัติไม่ได้</b>ลองใหม่อีกครั้งในภายหลัง</div>'}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-hist]');if(!b)return;b.disabled=true;b.textContent='กำลังโหลด…';
+  try{const r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${b.dataset.hist}/${PATH}`);if(!r.ok)throw 0;cfg=await r.json();norm();histSel=b.dataset.hist;
+    drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();drawStats();changed();drawHist();
+    toast(changes().length?'โหลดเวอร์ชันเก่าแล้ว · ตรวจในตัวอย่าง แล้วกด "เผยแพร่" เพื่อกู้คืน':'เวอร์ชันนี้เหมือนกับที่ใช้อยู่')}
+  catch(_){toast('โหลดเวอร์ชันนี้ไม่ได้','bad');b.disabled=false;b.textContent='ดูเวอร์ชันนี้'}});
 function syncPv(){$('pvBtn').hidden=innerWidth>1250}addEventListener('resize',syncPv);syncPv();
 load();
 }

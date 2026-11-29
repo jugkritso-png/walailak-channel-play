@@ -439,6 +439,11 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 .chp:hover{background:var(--s2)}.chp time{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums;min-width:52px}
 .chipl.tag{background:#ffffff14;color:#ddd}
 .more2{color:var(--acc);font-size:14px;font-weight:500;margin:2px 0 4px;min-height:36px}
+
+.notice{margin:84px var(--pad) 0;position:relative;z-index:3}.notice+.hero{margin-top:14px}
+.notice a,.notice span{display:block;padding:12px 16px;border-radius:14px;background:#f373211f;box-shadow:inset 0 0 0 1px #f3732155;color:#ffd9bf;font-size:14px}
+.notice b{color:var(--acc);margin-right:6px}
+@media(max-width:860px){.notice{margin:118px 12px 0}.notice+.hero{margin-top:12px}}
 </style>
 </head>
 <body>
@@ -515,19 +520,24 @@ const liveNow=()=>LIVE.filter(x=>x.status==='is_live').map(liveItem),liveSoon=()
 const pastLive=()=>V.filter(v=>v.live&&!v.hls);
 const inCat=(v,i)=>v.cats?v.cats.includes(i):v.c===i;
 function catList(i){if(PLV&&PLV[i])return PLV[i].map(byId).filter(Boolean);return V.filter(v=>inCat(v,i)&&!v.hls)}
+let CFG={},FEAT=null,NOHOME=new Set();
 function applyData(j){
   const raw=j.videos.filter(v=>v.id&&v.title&&!/\[(private|deleted)/i.test(v.title));if(!raw.length)return;
   const pls=(j.playlists||[]).filter(p=>p.videos&&p.videos.length);
   const memb={};pls.forEach((p,i)=>p.videos.forEach(id=>(memb[id]=memb[id]||[]).push(i)));
-  if(pls.length){CATS=[...pls.map(p=>p.title),'รายการอื่นๆ'];SHORT=CATS.map(t=>t.length>26?t.slice(0,25)+'…':t)}else{CATS=CAT2;SHORT=SHORT2}
+  const pc=CFG.playlists||{},hid=new Set(pls.map((p,i)=>pc[p.id]&&pc[p.id].hidden?i:-1).filter(i=>i>=0));
+  if(pls.length){CATS=[...pls.map(p=>(pc[p.id]&&pc[p.id].name)||p.title),'รายการอื่นๆ'];SHORT=CATS.map(t=>t.length>26?t.slice(0,25)+'…':t)}else{CATS=CAT2;SHORT=SHORT2}
   const OTHER=pls.length;
-  const list=raw.map(v=>{const cats=pls.length?(memb[v.id]||[OTHER]):[catOf(v.title)];return{id:v.id,t:v.title,c:cats[0],cats,cat:CATS[cats[0]],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim()&&!/^https?:/.test(x.trim()))||v.title,full:v.desc||'',likes:v.likes||0,tags:v.tags||[],chapters:v.chapters||[],sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
+  const list=raw.map(v=>{let cats=pls.length?(memb[v.id]||[OTHER]).filter(i=>!hid.has(i)):[catOf(v.title)];if(!cats.length)cats=[OTHER];return{id:v.id,t:v.title,c:cats[0],cats,cat:CATS[cats[0]],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim()&&!/^https?:/.test(x.trim()))||v.title,full:v.desc||'',likes:v.likes||0,tags:v.tags||[],chapters:v.chapters||[],sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
   V=[DEMO,...list];LATEST=list.slice(0,24);
   PLV=pls.length?pls.map(p=>p.videos):null;
   const cnt=i=>catList(i).length;
   const pos={};list.forEach((v,k)=>pos[v.id]=k);const fresh=i=>Math.min(...catList(i).map(v=>pos[v.id]??1e9));
-  window.__USED=CATS.map((_,i)=>i).filter(i=>cnt(i)>0).sort((a,b)=>(a===OTHER)-(b===OTHER)||fresh(a)-fresh(b));
-  HERO=list.slice(0,5).map(v=>v.id);
+  const ord=i=>i<pls.length&&pc[pls[i].id]&&pc[pls[i].id].order!=null?pc[pls[i].id].order:1e6;
+  window.__USED=CATS.map((_,i)=>i).filter(i=>cnt(i)>0&&!hid.has(i)).sort((a,b)=>(a===OTHER)-(b===OTHER)||ord(a)-ord(b)||fresh(a)-fresh(b));
+  NOHOME=new Set(pls.map((p,i)=>pc[p.id]&&pc[p.id].home===false?i:-1).filter(i=>i>=0));
+  const ok=id=>list.some(v=>v.id===id);HERO=(CFG.hero||[]).filter(ok);if(!HERO.length)HERO=list.slice(0,5).map(v=>v.id);
+  FEAT=CFG.featured&&CFG.featured.ids&&CFG.featured.ids.filter(ok).length?{title:CFG.featured.title||'แนะนำโดยทีมงาน',ids:CFG.featured.ids.filter(ok)}:null;
   const byViews=[...list].sort((a,b)=>b.views-a.views);
   TOP=(byViews[0]&&byViews[0].views?byViews:list).slice(0,10).map(v=>v.id);
   PICK=byViews.slice(10,22).map(v=>v.id);if(PICK.length<6)PICK=list.slice(5,17).map(v=>v.id);
@@ -570,15 +580,16 @@ function render(){
   $('tabbar').innerHTML=['home','live','browse','search','mine'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${TABI[k]}</svg>${k==='browse'?'รายการ':k==='mine'?'ของฉัน':ROUTES[k]}</button>`).join('');
   if(r==='home'){
     const rec=recent.map(byId).filter(Boolean);
-    el.innerHTML=`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
+    el.innerHTML=(CFG.notice&&CFG.notice.on&&CFG.notice.text?`<div class="notice">${CFG.notice.url?`<a href="${esc(CFG.notice.url)}" target="_blank" rel="noopener">`:'<span>'}<b>ประกาศ</b> ${esc(CFG.notice.text)}${CFG.notice.url?' ›</a>':'</span>'}</div>`:'')+`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
      +(liveNow().length?`<section class="shelf"><div class="sh"><h2><span class="ldot"></span> กำลังถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="row">${liveNow().map(v=>lc(v)).join('')}</div></section>`:'')
      +(liveSoon().length?shelf('ถ่ายทอดสดเร็วๆ นี้',liveSoon().map(v=>lc(v)).join(''),'<a href="#live">ดูทั้งหมด ›</a>'):'')
      +(rec.length?shelf('ดูต่อ',rec.map(v=>lc(v,resume[v.id]?Math.round(resume[v.id].t/resume[v.id].d*100):0)).join('')):'')
+     +(FEAT?shelf(esc(FEAT.title),FEAT.ids.map(id=>lc(byId(id))).join(''),''):'')
      +(LATEST.length?shelf('ล่าสุดจาก Walailak Channel',LATEST.map(v=>lc(v)).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):'')
      +shelf('Top 10 ใน Walailak Channel',TOP.map((id,i)=>`<div class="top10"><span class="n">${i+1}</span>${pc(byId(id))}</div>`).join(''))
      +shelf('รายการแนะนำ',PICK.map(id=>pc(byId(id))).join(''))
      +((window.__USED||[]).length>4?shelf('หมวดรายการ (Playlist)',(window.__USED).map(i=>{const l=catList(i);return `<button class="plc" data-cat="${i}"><div class="th">${pic(l[0])}<span class="cnt">${l.length} คลิป</span></div><b>${esc(CATS[i])}</b></button>`}).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):'')
-     +(window.__USED||CATS.map((_,i)=>i)).filter(i=>catList(i).length>=2).slice(0,12).map(i=>shelf(esc(CATS[i]),catList(i).slice(0,20).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join('')
+     +(window.__USED||CATS.map((_,i)=>i)).filter(i=>catList(i).length>=2&&!NOHOME.has(i)).slice(0,12).map(i=>shelf(esc(CATS[i]),catList(i).slice(0,20).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join('')
      +(pastLive().length?shelf('ถ่ายทอดสดย้อนหลัง',pastLive().slice(0,20).map(v=>lc(v)).join(''),'<a href="#live">ดูทั้งหมด ›</a>'):'')
      +shelf('ทดลองระบบสตรีมของ ม. (ไม่ผ่าน YouTube)',lc(DEMO),'')+srcF();
     heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);
@@ -790,8 +801,10 @@ render();
 const want=new URLSearchParams(location.search).get('v');
 Promise.all([
  fetch('videos.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),
- fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
-]).then(([j,l])=>{
+ fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),
+ fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
+]).then(([j,l,c])=>{
+  CFG=c||{};
   if(j&&j.videos&&j.videos.length)applyData(j);
   if(l&&l.items){LIVE=l.items;if(liveNow().length)HERO=[...liveNow().map(v=>v.id),...HERO].slice(0,6)}
   hi=0;if(!M.classList.contains('open'))render();

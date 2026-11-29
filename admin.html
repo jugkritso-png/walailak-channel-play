@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
+<title>หลังบ้าน · Walailak Channel Play</title>
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--s1:#121212;--s2:#1c1c1c;--s3:#292929;--ink:#fff;--mute:#b5b5b5;--dim:#7c7c7c;--acc:#f37321;--acc2:#ff8a3d;--line:#ffffff14;--ok:#3ccf7a;--bad:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3{font-family:Prompt,"Noto Sans Thai",sans-serif;margin:0;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+a{color:var(--acc)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:12px max(3vw,16px);background:#000000e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:600 18px Prompt,sans-serif}
+.logo b{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#ff8a3d,#e2620f);display:grid;place-items:center}
+.logo small{font:500 12px "Noto Sans Thai";color:var(--dim);margin-left:4px}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;font-weight:600;white-space:nowrap}
+.btn.acc{background:var(--acc)}.btn.acc:hover{background:var(--acc2)}.btn.acc:disabled{opacity:.45;cursor:not-allowed}
+.btn.gr{background:#ffffff14}.btn.gr:hover{background:#ffffff22}
+main{max-width:1100px;margin:0 auto;padding:24px max(3vw,16px) 120px;display:grid;gap:18px}
+.card{background:var(--s1);border-radius:20px;padding:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.card h2{font-size:18px;display:flex;align-items:center;gap:10px}
+.card>p{color:var(--mute);margin:6px 0 14px;font-size:14px}
+label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+input[type=text],input[type=password],input[type=url],input[type=search],input[type=number]{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--s2);color:#fff;font-size:15px}
+input:focus{border-color:var(--acc);outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pill{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:#ffffff14;color:var(--mute)}
+.pill.ok{background:#3ccf7a26;color:var(--ok)}.pill.bad{background:#ff5a5a26;color:var(--bad)}
+.picked{display:grid;gap:8px;margin-top:12px}
+.it{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px;border-radius:14px;background:var(--s2)}
+.it img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--s3)}
+.it b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500;font-size:14px}
+.it small{color:var(--dim);font-size:12.5px}
+.ib{width:36px;height:36px;border-radius:10px;display:inline-grid;place-items:center;color:var(--mute)}.ib:hover{background:#ffffff14;color:#fff}.ib:disabled{opacity:.3}
+.empty{color:var(--dim);font-size:14px;padding:12px;border:1px dashed #ffffff26;border-radius:14px;text-align:center}
+.results{display:grid;gap:6px;margin-top:8px;max-height:340px;overflow:auto}
+.results .it{grid-template-columns:96px minmax(0,1fr) auto;background:transparent;border:1px solid var(--line)}
+.results .it img{width:96px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:500;font-size:12.5px;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input[type=text]{height:38px;font-size:14px}
+tr.off td{opacity:.45}tr.off td:first-child,tr.off td:last-child{opacity:1}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none;font-size:13px;color:var(--mute)}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span{width:40px;height:24px;border-radius:99px;background:#ffffff2e;position:relative;transition:.2s;flex:none}
+.sw span::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--acc)}.sw input:checked+span::after{left:19px}
+.sw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px max(3vw,16px) calc(12px + env(safe-area-inset-bottom));background:#0d0d0df2;backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bar #st{font-size:14px;color:var(--mute)}
+.help{font-size:13px;color:var(--dim);line-height:1.7}
+.help ol{margin:6px 0 0;padding-left:20px}
+details summary{cursor:pointer;color:var(--acc);font-size:14px;margin-top:10px}
+@media(max-width:700px){.it{grid-template-columns:88px minmax(0,1fr) auto}.it img{width:88px}
+ table thead{display:none}table tr{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:0}td.nm{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><b><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></b>Walailak Channel <small>หลังบ้าน</small></div>
+  <span class="sp"></span>
+  <a class="btn gr" href="./" target="_blank" rel="noopener">เปิดแอป ↗</a>
+</header>
+<main>
+  <section class="card" id="conn">
+    <h2>เชื่อมต่อ GitHub <span class="pill" id="cst">ยังไม่เชื่อมต่อ</span></h2>
+    <p>การบันทึกจะเขียนไฟล์ config.json ลงใน repo ของแอปโดยตรง แอปจะอัปเดตภายใน 1–2 นาทีหลังบันทึก ใส่โทเค็นครั้งเดียว ระบบจะจำไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+    <label class="f" for="tok">GitHub token (fine-grained · สิทธิ์ Contents: Read and write เฉพาะ repo นี้)</label>
+    <div class="row"><input type="password" id="tok" autocomplete="off" placeholder="github_pat_…" style="flex:1"><button class="btn gr" id="conBtn">เชื่อมต่อ</button><button class="btn gr" id="outBtn" hidden>ออกจากระบบ</button></div>
+    <details class="help"><summary>วิธีสร้างโทเค็น</summary><ol>
+      <li>เข้า github.com → รูปโปรไฟล์ → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+      <li>Repository access: เลือก <b>Only select repositories</b> → walailak-channel-play</li>
+      <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+      <li>กด Generate แล้วคัดลอกโทเค็นมาวางที่ช่องด้านบน</li></ol></details>
+  </section>
+
+  <section class="card">
+    <h2>ประกาศบนหน้าแรก</h2>
+    <p>แถบข้อความด้านบนแบนเนอร์ เช่น แจ้งการถ่ายทอดสด หรือกิจกรรมสำคัญ</p>
+    <label class="sw"><input type="checkbox" id="nOn"><span></span>แสดงประกาศ</label>
+    <label class="f" for="nText">ข้อความ</label><input type="text" id="nText" maxlength="140" placeholder="เช่น ถ่ายทอดสดพิธีพระราชทานปริญญาบัตร 12 ธ.ค. 2569 เวลา 13:00 น.">
+    <label class="f" for="nUrl">ลิงก์ (ไม่บังคับ)</label><input type="url" id="nUrl" placeholder="https://…">
+  </section>
+
+  <section class="card">
+    <h2>แบนเนอร์หน้าแรก <span class="pill" id="hCount">0</span></h2>
+    <p>เลือกคลิปที่จะขึ้นแบนเนอร์ใหญ่ เรียงตามลำดับ ถ้าไม่เลือกเลย ระบบจะใช้ 5 คลิปล่าสุดของช่องอัตโนมัติ</p>
+    <div class="picked" id="hList"></div>
+    <label class="f" for="hQ">ค้นหาคลิปเพื่อเพิ่ม</label><input type="search" id="hQ" placeholder="พิมพ์ชื่อคลิป เช่น ปริญญา, TCAS, podcast">
+    <div class="results" id="hRes"></div>
+  </section>
+
+  <section class="card">
+    <h2>แถวแนะนำพิเศษ <span class="pill" id="fCount">0</span></h2>
+    <p>แถวคลิปที่ทีมงานคัดเอง แสดงบนหน้าแรกถัดจากแบนเนอร์ ถ้าไม่เลือกคลิป แถวนี้จะไม่แสดง</p>
+    <label class="f" for="fTitle">ชื่อแถว</label><input type="text" id="fTitle" maxlength="60" placeholder="แนะนำโดยทีมงาน">
+    <div class="picked" id="fList"></div>
+    <label class="f" for="fQ">ค้นหาคลิปเพื่อเพิ่ม</label><input type="search" id="fQ" placeholder="พิมพ์ชื่อคลิป">
+    <div class="results" id="fRes"></div>
+  </section>
+
+  <section class="card">
+    <h2>หมวดรายการ (Playlist)</h2>
+    <p>ซ่อน Playlist ที่ไม่ต้องการ (เช่น ใช้ภายใน) เปลี่ยนชื่อที่แสดงในแอป เลือกว่าจะขึ้นแถวบนหน้าแรกไหม และจัดลำดับ ลำดับว่างไว้ = เรียงตามคลิปล่าสุด</p>
+    <table><thead><tr><th>แสดง</th><th>ชื่อที่แสดงในแอป</th><th>คลิป</th><th>หน้าแรก</th><th>ลำดับ</th></tr></thead><tbody id="pTab"></tbody></table>
+  </section>
+</main>
+<div class="bar"><span id="st">กำลังโหลดข้อมูล…</span><span class="sp"></span><button class="btn gr" id="resetBtn">ยกเลิกการแก้ไข</button><button class="btn acc" id="saveBtn" disabled>บันทึก</button></div>
+
+<script>
+{
+const OWNER='jugkritso-png',REPO='walailak-channel-play',PATH='config.json';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+let token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],cfg=null,orig='',byId={};
+const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{}});
+const status=(t,kind)=>{$('st').textContent=t;$('st').style.color=kind==='bad'?'var(--bad)':kind==='ok'?'var(--ok)':'var(--mute)'};
+const dirty=()=>JSON.stringify(cfg)!==orig;
+const upd=()=>{$('saveBtn').disabled=!token||!dirty();if(dirty())status('มีการแก้ไขที่ยังไม่บันทึก')};
+const api=(p,o={})=>fetch(`https://api.github.com/repos/${OWNER}/${REPO}/${p}`,{...o,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(o.headers||{})}});
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const unb64=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+
+async function loadAll(){
+  const j=await fetch('videos.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
+  if(j){V=j.videos||[];PL=(j.playlists||[]);byId=Object.fromEntries(V.map(v=>[v.id,v]))}
+  cfg=null;
+  if(token){try{const r=await api('contents/'+PATH);if(r.ok){const d=await r.json();sha=d.sha;cfg=JSON.parse(unb64(d.content))}else if(r.status===404){sha=null}else throw new Error(r.status)}catch(e){status('อ่าน config จาก GitHub ไม่ได้ ใช้ค่าจากเว็บแทน','bad')}}
+  if(!cfg)cfg=await fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};
+  orig=JSON.stringify(cfg);fill();status(`โหลดแล้ว · ${V.length.toLocaleString('th-TH')} คลิป · ${PL.length} Playlist`,'ok');upd();
+}
+const thumb=id=>`<img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">`;
+function pickedHTML(ids,key){
+  if(!ids.length)return `<div class="empty">${key==='hero'?'ยังไม่ได้เลือก · ใช้คลิปล่าสุดอัตโนมัติ':'ยังไม่ได้เลือกคลิป'}</div>`;
+  return ids.map((id,i)=>{const v=byId[id]||{title:id};return `<div class="it">${thumb(id)}<div><b>${i+1}. ${esc(v.title)}</b><small>${v.published||''}</small></div><div><button class="ib" data-mv="${key}:${i}:-1" ${i?'':'disabled'} aria-label="เลื่อนขึ้น">↑</button><button class="ib" data-mv="${key}:${i}:1" ${i<ids.length-1?'':'disabled'} aria-label="เลื่อนลง">↓</button><button class="ib" data-rm="${key}:${i}" aria-label="นำออก">✕</button></div></div>`}).join('')}
+function resultsHTML(q,key){
+  const ids=key==='hero'?cfg.hero:cfg.featured.ids,w=q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if(!w.length)return '';
+  const r=V.filter(v=>w.every(x=>(v.title||'').toLowerCase().includes(x))).slice(0,30);
+  return r.length?r.map(v=>`<div class="it">${thumb(v.id)}<div><b>${esc(v.title)}</b><small>${v.published||''}${v.views?' · '+v.views.toLocaleString('th-TH')+' ครั้ง':''}</small></div><button class="btn ${ids.includes(v.id)?'gr':'acc'}" style="height:36px;padding:0 14px" data-add="${key}:${v.id}" ${ids.includes(v.id)?'disabled':''}>${ids.includes(v.id)?'เลือกแล้ว':'+ เพิ่ม'}</button></div>`).join(''):'<div class="empty">ไม่พบคลิป</div>'}
+function fill(){
+  $('nOn').checked=!!cfg.notice.on;$('nText').value=cfg.notice.text||'';$('nUrl').value=cfg.notice.url||'';
+  $('fTitle').value=cfg.featured.title||'';
+  drawPicked();
+  $('pTab').innerHTML=PL.map(p=>{const c=cfg.playlists[p.id]||{};return `<tr class="${c.hidden?'off':''}" data-pl="${esc(p.id)}"><td><label class="sw"><input type="checkbox" data-k="show" ${c.hidden?'':'checked'}><span></span></label></td><td class="nm"><input type="text" data-k="name" value="${esc(c.name||'')}" placeholder="${esc(p.title)}" aria-label="ชื่อที่แสดงของ ${esc(p.title)}"></td><td>${p.videos.length}</td><td><label class="sw"><input type="checkbox" data-k="home" ${c.home===false?'':'checked'}><span></span></label></td><td><input type="number" data-k="order" min="1" max="99" value="${c.order??''}" style="width:72px" aria-label="ลำดับ"></td></tr>`}).join('');
+}
+function drawPicked(){$('hList').innerHTML=pickedHTML(cfg.hero,'hero');$('fList').innerHTML=pickedHTML(cfg.featured.ids,'feat');$('hCount').textContent=cfg.hero.length;$('fCount').textContent=cfg.featured.ids.length;
+  $('hRes').innerHTML=resultsHTML($('hQ').value,'hero');$('fRes').innerHTML=resultsHTML($('fQ').value,'feat')}
+const listOf=k=>k==='hero'?cfg.hero:cfg.featured.ids;
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-add],[data-rm],[data-mv]');if(!t)return;
+  if(t.dataset.add){const [k,id]=t.dataset.add.split(/:(.+)/);const l=listOf(k);if(!l.includes(id)){if(k==='hero'&&l.length>=8){status('แบนเนอร์เลือกได้สูงสุด 8 คลิป','bad');return}l.push(id)}}
+  if(t.dataset.rm){const [k,i]=t.dataset.rm.split(':');listOf(k).splice(+i,1)}
+  if(t.dataset.mv){const [k,i,d]=t.dataset.mv.split(':');const l=listOf(k),a=+i,b=a+(+d);[l[a],l[b]]=[l[b],l[a]]}
+  drawPicked();upd();
+});
+$('hQ').addEventListener('input',()=>{$('hRes').innerHTML=resultsHTML($('hQ').value,'hero')});
+$('fQ').addEventListener('input',()=>{$('fRes').innerHTML=resultsHTML($('fQ').value,'feat')});
+$('nOn').addEventListener('change',e=>{cfg.notice.on=e.target.checked;upd()});
+$('nText').addEventListener('input',e=>{cfg.notice.text=e.target.value.trim();upd()});
+$('nUrl').addEventListener('input',e=>{cfg.notice.url=e.target.value.trim();upd()});
+$('fTitle').addEventListener('input',e=>{cfg.featured.title=e.target.value.trim()||'แนะนำโดยทีมงาน';upd()});
+$('pTab').addEventListener('input',e=>{const tr=e.target.closest('tr');if(!tr)return;const id=tr.dataset.pl,k=e.target.dataset.k,c=Object.assign({},cfg.playlists[id]);
+  if(k==='show'){c.hidden=!e.target.checked;tr.classList.toggle('off',c.hidden)}
+  if(k==='home')c.home=e.target.checked;
+  if(k==='name')c.name=e.target.value.trim();
+  if(k==='order')c.order=e.target.value===''?null:+e.target.value;
+  for(const x of Object.keys(c))if(c[x]===''||c[x]==null||(x==='hidden'&&!c[x])||(x==='home'&&c[x]))delete c[x];
+  if(Object.keys(c).length)cfg.playlists[id]=c;else delete cfg.playlists[id];upd()});
+$('conBtn').addEventListener('click',async()=>{token=$('tok').value.trim();if(!token)return;
+  status('กำลังตรวจสอบโทเค็น…');const r=await api('').catch(()=>null);
+  if(r&&r.ok){const d=await r.json();if(!d.permissions||!d.permissions.push){status('โทเค็นนี้ไม่มีสิทธิ์เขียน repo','bad');return}ls.set('wuadmin-token',token);$('tok').value='';conn();await loadAll()}
+  else{status('โทเค็นไม่ถูกต้องหรือไม่มีสิทธิ์เข้าถึง repo','bad');token=''}});
+$('outBtn').addEventListener('click',()=>{ls.set('wuadmin-token',null);token='';conn();upd();status('ออกจากระบบแล้ว')});
+$('resetBtn').addEventListener('click',()=>{cfg=JSON.parse(orig);fill();upd();status('ยกเลิกการแก้ไขแล้ว')});
+$('saveBtn').addEventListener('click',async()=>{
+  if(!token||!dirty())return;$('saveBtn').disabled=true;status('กำลังบันทึก…');
+  const body={message:'Update app settings from admin',content:b64(JSON.stringify(cfg,null,1)+'\n'),...(sha?{sha}:{})};
+  try{let r=await api('contents/'+PATH,{method:'PUT',body:JSON.stringify(body)});
+    if(r.status===409||r.status===422){const g=await api('contents/'+PATH);if(g.ok){body.sha=(await g.json()).sha;r=await api('contents/'+PATH,{method:'PUT',body:JSON.stringify(body)})}}
+    if(!r.ok)throw new Error(r.status);const d=await r.json();sha=d.content.sha;orig=JSON.stringify(cfg);
+    status('บันทึกแล้ว · แอปจะอัปเดตภายใน 1–2 นาที','ok');
+  }catch(e){status('บันทึกไม่สำเร็จ ('+e.message+') ลองใหม่อีกครั้ง','bad')}finally{upd()}});
+addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+function conn(){const on=!!token;$('cst').textContent=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('cst').className='pill '+(on?'ok':'');$('outBtn').hidden=!on;$('conBtn').hidden=on;$('tok').hidden=on}
+conn();loadAll();
+}
+</script>
+</body>
+</html>

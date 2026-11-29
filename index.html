@@ -536,6 +536,17 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
   .sheet.lside .chats .cred{font-size:12px}
   .sheet.lside .x{z-index:9}
 }
+/* ===== แคสต์ ===== */
+.plw .cst svg{width:22px;height:22px}
+.castov{position:absolute;inset:0;z-index:6;display:none;place-items:center;text-align:center;background:radial-gradient(circle at 50% 40%,#3a1d0a,#000 70%)}
+.plw.casting .castov{display:grid}.castov div{display:flex;flex-direction:column;align-items:center;gap:6px}.castov svg{width:54px;height:54px;color:var(--acc)}
+.castov small{color:var(--dim);font-size:13px}.castov b{font:600 20px Prompt,sans-serif;margin-bottom:10px}
+.cso .btn.sm{height:40px;padding:0 16px;font-size:14px;display:inline-flex;align-items:center}.cso .shl .btn{height:46px}
+.csn{color:var(--dim);font-size:14px;line-height:1.6;margin:-4px 0 12px}
+.cso{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid #ffffff14}.cso b{display:block;font-size:15px;margin-bottom:3px}.cso b em{font-style:normal;font-size:11.5px;color:#fff;background:var(--acc);border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.cso span{display:block;color:var(--dim);font-size:13.5px;line-height:1.6}.cso .btn{margin-top:10px}.cso .shl{margin-top:10px}
+.csi{flex:none;width:42px;height:42px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:18px;color:#fff}
+.kbd{display:inline!important;color:#fff!important;background:#ffffff1a;border-radius:6px;padding:1px 6px;font-size:12.5px!important}
 </style>
 </head>
 <body>
@@ -776,7 +787,7 @@ function heroTxt(){
 }
 
 /* ===== custom player (YouTube IFrame API, no YouTube controls) ===== */
-const IP={play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>',
+const IP={cast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><circle cx="3.5" cy="19.5" r=".6" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z" fill="currentColor"/></svg>',
  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>',fwd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg>',
  vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m17 9 5 6M22 9l-5 6"/></svg>',
  fs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',xfs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
@@ -797,8 +808,47 @@ function playerHTML(item){
   <div class="ctl"><div class="sk" id="psk"><div class="tr"><div class="bf" id="pbf"></div><div class="fl" id="pfl"></div></div><div class="kn" id="pkn"></div><input type="range" id="pseek" min="0" max="1000" value="0" aria-label="ตำแหน่งวิดีโอ"></div>
    <div class="cr"><button data-pl="toggle" id="ppp" aria-label="เล่น/หยุด">${IP.play}</button><button data-pl="back" aria-label="ย้อน 10 วินาที">${IP.back}</button><button data-pl="fwd" aria-label="ข้าม 10 วินาที">${IP.fwd}</button>
    <button data-pl="mute" id="pmu" aria-label="เปิด/ปิดเสียง">${IP.vol}</button><input class="vol" id="pvol" type="range" min="0" max="100" value="100" aria-label="ระดับเสียง"><time id="ptm">0:00 / 0:00</time>
-   <span class="sp"></span>${yt?'<button class="cc" data-pl="cc" id="pcc" aria-label="คำบรรยาย" aria-pressed="false">CC</button>':''}<button class="spd" data-pl="speed" id="pspd" aria-label="ความเร็ว">1x</button><button data-pl="fs" id="pfs" aria-label="เต็มจอ">${IP.fs}</button></div></div></div>`;
+   <span class="sp"></span>${yt?'<button class="cc" data-pl="cc" id="pcc" aria-label="คำบรรยาย" aria-pressed="false">CC</button>':''}<button class="spd" data-pl="speed" id="pspd" aria-label="ความเร็ว">1x</button><button class="cst" data-pl="cast" id="pcast" aria-label="แคสต์ขึ้นทีวี" title="แคสต์ขึ้นทีวี">${IP.cast}</button><button data-pl="fs" id="pfs" aria-label="เต็มจอ">${IP.fs}</button></div></div><div class="castov" id="castov"><div>${IP.cast}<small>กำลังแคสต์ไปที่</small><b id="castdev">ทีวี</b><button class="btn gr" data-pl="uncast">หยุดแคสต์ ดูต่อบนเครื่องนี้</button></div></div></div>`;
 }
+/* ===== แคสต์ขึ้นทีวี =====
+   สตรีม .m3u8 ของเราเอง: AirPlay (Safari), Remote Playback (Chrome Android) หรือ Google Cast SDK ส่งตรงไป Chromecast/Android TV
+   คลิป YouTube: YouTube ไม่อนุญาตให้เว็บอื่นส่งคลิปไป Chromecast โดยตรง จึงเปิดเมนูวิธีที่ใช้ได้จริง */
+const CAST={on:false,ctl:null,rp:null,sdk:null};
+function castSdk(){if(CAST.sdk)return CAST.sdk;CAST.sdk=new Promise((res,rej)=>{if(!/Chrome|CriOS|Edg/.test(navigator.userAgent)||/CriOS/.test(navigator.userAgent))return rej('nochrome');
+  window.__onGCastApiAvailable=ok=>{if(!ok)return rej('na');try{cast.framework.CastContext.getInstance().setOptions({receiverApplicationId:chrome.cast.media.DEFAULT_MEDIA_RECEIVER_APP_ID,autoJoinPolicy:chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED});res()}catch(e){rej(e)}};
+  const sc=document.createElement('script');sc.src='https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1';sc.onerror=()=>rej('load');document.head.appendChild(sc);setTimeout(()=>rej('timeout'),8000)});CAST.sdk.catch(()=>{CAST.sdk=null});return CAST.sdk}
+async function castStart(){const it=cur;if(!it)return;const v=$('ytp');
+  if(it.hls&&v&&v.tagName==='VIDEO'){
+    if(v.webkitShowPlaybackTargetPicker){v.webkitShowPlaybackTargetPicker();return}
+    if(v.remote&&v.remote.prompt&&v.src&&!v.src.startsWith('blob:')){try{await v.remote.prompt();return}catch(e){if(e&&e.name==='NotAllowedError')return}}
+    try{await castSdk();const ctx=cast.framework.CastContext.getInstance();await ctx.requestSession();const ses=ctx.getCurrentSession();if(!ses)return;
+      const mi=new chrome.cast.media.MediaInfo(it.hls,'application/x-mpegurl');mi.streamType=it.liveNow?chrome.cast.media.StreamType.LIVE:chrome.cast.media.StreamType.BUFFERED;
+      mi.metadata=new chrome.cast.media.GenericMediaMetadata();mi.metadata.title=it.t;mi.metadata.subtitle='Walailak Channel';
+      const rq=new chrome.cast.media.LoadRequest(mi);rq.currentTime=P&&P.getCurrentTime?P.getCurrentTime():0;await ses.loadMedia(rq);
+      try{P&&P.pauseVideo()}catch(_){}CAST.on=true;CAST.rp=new cast.framework.RemotePlayer();CAST.ctl=new cast.framework.RemotePlayerController(CAST.rp);
+      $('castdev').textContent=ses.getCastDevice().friendlyName||'ทีวี';$('plw').classList.add('casting');gc('cast/chromecast',it.t,true);
+      CAST.ctl.addEventListener(cast.framework.RemotePlayerEventType.IS_CONNECTED_CHANGED,()=>{if(!CAST.rp.isConnected)castEnded()});return}
+    catch(e){if(e==='cancel'||(e&&e.code==='cancel'))return}}
+  castSheet(it)}
+function castEnded(){const t=CAST.rp&&CAST.rp.currentTime;CAST.on=false;CAST.ctl=null;const w=$('plw');if(w)w.classList.remove('casting');if(P&&t)try{P.seekTo(t,true)}catch(_){}}
+function castStop(){try{cast.framework.CastContext.getInstance().endCurrentSession(true)}catch(_){}castEnded()}
+function castSheet(it){const ov=$('shs'),t=P&&P.getCurrentTime?Math.floor(P.getCurrentTime()):0,yt=/^[\w-]{11}$/.test(it.id||'')&&!it.hls,ua=navigator.userAgent;
+  const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua),chromeD=/Chrome|Edg/.test(ua)&&!android&&!/CriOS/.test(ua);
+  const ytUrl=yt?`https://www.youtube.com/watch?v=${it.id}${t>5&&!it.liveNow?'&t='+t+'s':''}`:'',appUrl=location.origin+location.pathname.replace(/[^/]*$/,'')+(yt?'?v='+it.id:'');
+  const opt=(ic,title,desc,act)=>`<div class="cso">${ic}<div><b>${title}</b><span>${desc}</span>${act||''}</div></div>`;
+  const tvI='<i class="csi">📺</i>',ytI='<i class="csi" style="background:#ff0033">▶</i>',mirI='<i class="csi" style="background:#2b2b2b">⧉</i>';
+  ov.innerHTML=`<div class="shd" role="dialog" aria-modal="true" aria-label="แคสต์ขึ้นทีวี"><div class="shh"><b>ดูบนทีวี</b><button class="ib2" data-shx aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+   <p class="csn">${yt?'คลิปนี้มาจาก YouTube ซึ่งไม่อนุญาตให้เว็บไซต์อื่นส่งวิดีโอขึ้นทีวีโดยตรง เลือกวิธีที่สะดวกด้านล่าง':'เลือกวิธีส่งขึ้นทีวี'}</p>
+   ${yt?opt(ytI,'ส่งผ่านแอป YouTube <em>แนะนำ</em>',`เปิดคลิปนี้ในแอป YouTube${t>5&&!it.liveNow?' ต่อจากนาทีที่ดูอยู่':''} แล้วแตะปุ่ม <span class="kbd">แคสต์</span> มุมบนของวิดีโอ เลือกทีวีหรือ Chromecast ภาพคมชัดเต็มที่และใช้มือถือเป็นรีโมตได้`,`<a class="btn acc sm" href="${ytUrl}" target="_blank" rel="noopener" data-castyt>เปิดในแอป YouTube</a>`):''}
+   ${ios?opt(mirI,'AirPlay / การสะท้อนหน้าจอ','ปัดเปิดศูนย์ควบคุม แตะ <span class="kbd">การสะท้อนหน้าจอ</span> แล้วเลือก Apple TV หรือสมาร์ททีวีที่รองรับ AirPlay'):''}
+   ${android?opt(mirI,'แคสต์ทั้งหน้าจอ (Android)','ปัดแถบแจ้งเตือนลง แตะ <span class="kbd">แคสต์หน้าจอ</span> หรือ <span class="kbd">Smart View</span> แล้วเลือกทีวี'):''}
+   ${chromeD?opt(mirI,'แคสต์แท็บนี้จาก Chrome','คลิกเมนู <span class="kbd">⋮</span> มุมขวาบน → <span class="kbd">แคสต์…</span> แล้วเลือกทีวี จากนั้นกดเต็มจอในแอป'):''}
+   ${opt(tvI,'เปิดแอปบนทีวีโดยตรง','สมาร์ททีวีหรือ Android TV ที่มีเบราว์เซอร์ เปิดที่อยู่นี้ แล้วใช้รีโมตเลื่อนเลือกคลิปได้เลย',`<div class="shl"><input readonly value="${esc(appUrl)}" aria-label="ที่อยู่แอป"><button class="btn gr sm" data-castcopy>คัดลอก</button></div>`)}
+  </div>`;
+  ov.classList.add('on');ov._url=appUrl;gc('cast/sheet',it.t,true)}
+document.addEventListener('click',e=>{const ov=$('shs');if(!ov||!ov.classList.contains('on'))return;
+  if(e.target.closest('[data-castyt]')){try{P&&P.pauseVideo()}catch(_){}gc('cast/youtube',cur&&cur.t,true);setTimeout(closeShare,300)}
+  if(e.target.closest('[data-castcopy]')){(navigator.clipboard?navigator.clipboard.writeText(ov._url):Promise.reject()).then(()=>toast('คัดลอกแล้ว'),()=>{const i=ov.querySelector('.shl input');i.select()})}});
 /* HTML5 / HLS source with the same API shape as YT.Player */
 let HLSP=null;
 function loadHls(){if(HLSP)return HLSP;HLSP=new Promise((res,rej)=>{if(window.Hls)return res();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});return HLSP}
@@ -845,7 +895,7 @@ function seekBy(x){if(!P)return;const t=Math.max(0,Math.min(P.getDuration()-1,P.
 function setCC(on){const b=$('pcc');if(!P||!b||typeof P.loadModule!=='function'){toast&&toast('คลิปนี้ไม่มีคำบรรยาย');return}
   try{if(on){P.loadModule('captions');setTimeout(()=>{try{const tl=P.getOption('captions','tracklist')||[];const t=tl.find(x=>/^th/.test(x.languageCode))||tl[0];if(t)P.setOption('captions','track',{languageCode:t.languageCode});else{toast('คลิปนี้ไม่มีคำบรรยาย');P.unloadModule('captions');b.classList.remove('on');b.setAttribute('aria-pressed','false');store.set('cc',false)}}catch(_){}},900)}else P.unloadModule('captions')}catch(_){}
   b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));store.set('cc',on)}
-function plAct(a){if(!P||!P.getPlayerState){return}const w=$('plw');
+function plAct(a){if(a==='cast'){castStart();return}if(a==='uncast'){castStop();return}if(a==='toggle'&&CAST.on&&CAST.ctl){CAST.ctl.playOrPause();return}if(!P||!P.getPlayerState){return}const w=$('plw');
   if(a==='toggle'){P.getPlayerState()===1?P.pauseVideo():P.playVideo()}
   else if(a==='back')seekBy(-10);else if(a==='fwd')seekBy(10);
   else if(a==='mute'){P.isMuted()?P.unMute():P.mute();setTimeout(()=>$('pmu').innerHTML=P.isMuted()?IP.mute:IP.vol,60)}

@@ -2,7 +2,7 @@ name: Sync Walailak Channel videos
 
 on:
   schedule:
-    - cron: "17 */6 * * *"   # ทุก 6 ชั่วโมง
+    - cron: "17 */3 * * *"   # ทุก 3 ชั่วโมง
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,6 +28,8 @@ jobs:
           python-version: "3.12"
       - run: pip install --upgrade yt-dlp
       - run: python scripts/sync_videos.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - name: Commit videos.json
         id: commit
         run: |

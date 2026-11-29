@@ -4,26 +4,71 @@
 แล้วเสริมวันที่เผยแพร่จาก RSS ของช่อง (มีเฉพาะ 15 คลิปล่าสุด)
 รายการเดิมใน videos.json จะถูกรวมไว้ เพื่อไม่ให้ข้อมูลหายถ้ารอบไหนดึงไม่สำเร็จ
 """
-import json, subprocess, sys, urllib.request, xml.etree.ElementTree as ET, datetime, pathlib
+import json, os, subprocess, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET, datetime, pathlib
 from concurrent.futures import ThreadPoolExecutor
 
 CHANNEL = "https://www.youtube.com/@WalailakChannel"
 CHANNEL_ID = "UCM5BsQ-Ant4d1FjPnPm2FRw"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "videos.json"
 LIVE_OUT = pathlib.Path(__file__).resolve().parent.parent / "live.json"
-DATE_BATCH = 200  # จำนวนคลิปที่เติมวันที่เผยแพร่ต่อรอบ (ทยอยเติมจนครบ)
+DATE_BATCH = 250  # จำนวนคลิปที่เติมรายละเอียดต่อรอบ (ทยอยเติมจนครบ)
+API_KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 TZ = datetime.timezone(datetime.timedelta(hours=7))
 
 
-def upload_date(vid):
-    """วันที่เผยแพร่ของคลิปเดียว (YYYY-MM-DD) หรือ '' ถ้าดึงไม่ได้"""
+def details(vid):
+    """รายละเอียดของคลิปเดียวด้วย yt-dlp: คำอธิบาย วันที่ ยอดถูกใจ แท็ก บท (chapters)"""
     try:
-        r = subprocess.run(["yt-dlp", "--skip-download", "--no-warnings", "--print", "%(upload_date)s",
-                            f"https://www.youtube.com/watch?v={vid}"], capture_output=True, text=True, timeout=60)
-        d = r.stdout.strip().splitlines()[-1] if r.returncode == 0 and r.stdout.strip() else ""
-        return f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 and d.isdigit() else ""
+        r = subprocess.run(["yt-dlp", "--skip-download", "--no-warnings",
+                            "--extractor-args", "youtube:player_client=tv_embedded,web_embedded,mweb,default",
+                            "-O", "%(.{description,upload_date,like_count,tags,chapters,view_count,duration})j",
+                            f"https://www.youtube.com/watch?v={vid}"], capture_output=True, text=True, timeout=90)
+        if r.returncode != 0 or not r.stdout.strip():
+            return None
+        return json.loads(r.stdout.strip().splitlines()[-1])
     except Exception:  # noqa: BLE001
-        return ""
+        return None
+
+
+def api_details(ids):
+    """รายละเอียดผ่าน YouTube Data API (ถ้าตั้ง YOUTUBE_API_KEY ไว้) ครั้งละ 50 คลิป"""
+    out = {}
+    for i in range(0, len(ids), 50):
+        q = urllib.parse.urlencode({"part": "snippet,statistics,contentDetails", "id": ",".join(ids[i:i + 50]), "key": API_KEY})
+        try:
+            data = json.loads(urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/videos?{q}", timeout=30).read())
+        except Exception as e:  # noqa: BLE001
+            print(f"api error: {e}", file=sys.stderr)
+            break
+        for it in data.get("items", []):
+            sn, st = it.get("snippet", {}), it.get("statistics", {})
+            out[it["id"]] = {"description": sn.get("description", ""), "upload_date": (sn.get("publishedAt") or "")[:10].replace("-", ""),
+                             "like_count": int(st.get("likeCount", 0) or 0), "view_count": int(st.get("viewCount", 0) or 0),
+                             "tags": sn.get("tags") or [], "chapters": None}
+    return out
+
+
+def apply_details(v, d):
+    if not d:
+        return False
+    desc = (d.get("description") or "").strip()
+    if desc:
+        v["desc"] = desc[:3000]
+    ud = str(d.get("upload_date") or "")
+    if len(ud) == 8 and ud.isdigit():
+        v["published"] = f"{ud[:4]}-{ud[4:6]}-{ud[6:8]}"
+    if d.get("like_count") is not None:
+        v["likes"] = int(d.get("like_count") or 0)
+    if d.get("view_count"):
+        v["views"] = int(d["view_count"])
+    tags = [t for t in (d.get("tags") or []) if t][:12]
+    if tags:
+        v["tags"] = tags
+    ch = d.get("chapters") or []
+    if ch:
+        v["chapters"] = [{"t": c.get("title", ""), "s": int(c.get("start_time") or 0)} for c in ch][:40]
+    v["detailed"] = True
+    return True
 
 
 def live_main():
@@ -132,12 +177,13 @@ def main():
             result.append({
                 "id": e["id"],
                 "title": e.get("title") or prev.get("title") or f.get("title") or "",
-                "desc": (f.get("desc") or e.get("description") or prev.get("desc") or "")[:400],
+                "desc": (prev.get("desc") if prev.get("detailed") else (f.get("desc") or e.get("description") or prev.get("desc") or ""))[:3000],
                 "duration": int(e.get("duration") or prev.get("duration") or 0),
                 "views": int(e.get("view_count") or prev.get("views") or 0),
                 "published": f.get("published") or prev.get("published") or "",
                 "live": e["id"] in live_ids or prev.get("live", False),
                 "date_tried": prev.get("date_tried", False),
+                **{k: prev[k] for k in ("likes", "tags", "chapters", "detailed") if k in prev},
             })
     else:
         # ดึงรายการเต็มไม่ได้: ใช้ของเดิม + เพิ่มคลิปใหม่จาก RSS
@@ -150,19 +196,23 @@ def main():
         for v in result:
             if v["id"] in feed_by:
                 v["published"] = v.get("published") or feed_by[v["id"]]["published"]
-    # ทยอยเติมวันที่เผยแพร่ให้คลิปที่ยังไม่มี (รอบละ DATE_BATCH คลิป)
-    todo = [v for v in result if not v.get("published") and not v.get("date_tried")][:DATE_BATCH]
+    # เติมรายละเอียด (คำอธิบาย วันที่ ยอดถูกใจ แท็ก บท) ให้คลิปที่ยังไม่มี
+    todo = [v for v in result if not v.get("detailed")]
+    if API_KEY and todo:
+        got = api_details([v["id"] for v in todo])
+        n = sum(apply_details(v, got.get(v["id"])) for v in todo)
+        print(f"details via API: {n}/{len(todo)}")
+        todo = [v for v in todo if not v.get("detailed")]
+    todo = [v for v in todo if not v.get("date_tried")][:DATE_BATCH]
     if todo:
         with ThreadPoolExecutor(6) as ex:
-            dates = list(ex.map(lambda v: upload_date(v["id"]), todo))
+            res = list(ex.map(lambda v: details(v["id"]), todo))
         got = 0
-        for v, d in zip(todo, dates):
-            if d:
-                v["published"] = d
-                got += 1
+        for v, d in zip(todo, res):
+            got += apply_details(v, d)
             v["date_tried"] = True
-        print(f"dates: filled {got}/{len(todo)}")
-        if todo and got == 0:  # น่าจะโดน YouTube บล็อกชั่วคราว: ให้ลองใหม่รอบหน้า
+        print(f"details via yt-dlp: {got}/{len(todo)}")
+        if got == 0:  # น่าจะโดน YouTube บล็อกชั่วคราว: ให้ลองใหม่รอบหน้า
             for v in todo:
                 v["date_tried"] = False
     # เรียงใหม่ก่อน: คลิปที่รู้วันที่เรียงตามวันที่ ที่เหลือคงลำดับของช่อง

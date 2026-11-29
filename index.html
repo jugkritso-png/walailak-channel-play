@@ -39,6 +39,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .login{height:36px;padding:0 16px;border-radius:6px;border:1px solid #ffffff66;font-weight:500;font-size:14px;white-space:nowrap}
 .login:hover{background:#ffffff14}
 .chips{display:none}
+.ib.mob{display:none}
+@media(max-width:860px){.ib.mob{display:grid}}
 
 /* hero */
 .hero{position:relative;height:min(86vh,760px);min-height:480px;overflow:hidden;background:var(--s1)}
@@ -251,16 +253,142 @@ main{padding-bottom:30px}
  .tabbar svg{width:24px;height:24px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Streamly-style theme (WU purple) ===== */
+:root{--bg:#120c1b;--s1:#1b1427;--s2:#251b35;--s3:#30244a;--ink:#f6f1fc;--mute:#b6a8ca;--dim:#857899;--acc:#c27ddf;--acc2:#df8fd5;--grad:linear-gradient(135deg,#9a6ae0 0%,#d77fcf 100%);--line:#ffffff10;--live:#ff4d6d;--r:18px}
+body{background:radial-gradient(900px 520px at 50% -120px,#3a2160 0%,#120c1b00 70%),var(--bg);background-repeat:no-repeat}
+:focus-visible{outline-color:var(--acc2)}
+.top,.top.solid{background:#120c1bd9;backdrop-filter:blur(18px) saturate(1.3)}
+.tbar{background:none!important;height:68px;gap:22px}
+.logo{gap:10px;font:600 20px Prompt,sans-serif}
+.logo b{width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 18px -6px #c27ddf}
+.logo b svg{width:14px;height:14px;margin-left:2px}
+.logo i{display:none}
+.nav{gap:4px;padding:4px;border-radius:14px;background:#ffffff0a}
+.nav button{height:38px;padding:0 16px;border-radius:11px;font-size:14px;color:var(--mute)}
+.nav button.on{background:#c27ddf2e;color:#fff}
+.nav button.on::after{display:none}
+.srch-pill{display:flex;align-items:center;gap:10px;height:42px;width:min(260px,24vw);padding:0 14px;border-radius:14px;background:#ffffff0d;color:var(--dim);font-size:14px;box-shadow:inset 0 0 0 1px #ffffff12}
+.srch-pill:hover{background:#ffffff14}
+.login{height:42px;border:0;border-radius:14px;background:#ffffff0d;box-shadow:inset 0 0 0 1px #ffffff12}
+.chips button{background:#ffffff0d;border-radius:12px;color:var(--mute)}
+.chips button.on{background:#c27ddf2e;color:#fff}
+
+.hero{margin:84px var(--pad) 0;height:min(60vh,560px);min-height:420px;border-radius:28px;box-shadow:0 30px 60px -30px #000,inset 0 0 0 1px #ffffff12}
+.hero::after{background:linear-gradient(90deg,#1b1229f2 0%,#1b1229b3 34%,#1b122900 66%),linear-gradient(0deg,#120c1bf0 0%,#120c1b00 50%),linear-gradient(135deg,#7b5aa633,#d77fcf22)}
+.hero+.shelf{margin-top:34px}
+.htxt{left:clamp(20px,3vw,44px);bottom:clamp(26px,5vh,48px);width:min(560px,84%)}
+.np{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:99px;background:#c27ddf38;color:#f3d9ff;font:600 12px Prompt,sans-serif;margin-bottom:12px;box-shadow:inset 0 0 0 1px #c27ddf55}
+.np.lv{background:#ff4d6d2e;color:#ffd0da;box-shadow:inset 0 0 0 1px #ff4d6d55}
+.htxt h1{font-size:clamp(26px,3.2vw,40px);font-weight:600;letter-spacing:-.3px}
+.mt{color:var(--mute);font-size:13.5px;gap:4px 10px}.mt span+span::before{margin-right:10px}
+.htxt p{color:#e6dcf2cc;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.btn{height:50px;border-radius:16px;font-weight:600;font-size:15px}
+.btn.acc{background:var(--grad);box-shadow:0 12px 26px -12px #c27ddf}.btn.acc:hover{filter:brightness(1.08);background:var(--grad)}
+.btn.gr{background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff1f}
+.btn .pc-ic{width:26px;height:26px;border-radius:50%;background:#ffffff33;display:grid;place-items:center}
+.btn .pc-ic svg{width:12px;height:12px}
+.hdots{left:auto;right:clamp(20px,3vw,44px);transform:none;bottom:clamp(30px,5vh,52px)}
+.hdots button.on{background:var(--acc2)}
+
+.sh h2{font-size:18px;font-weight:600;letter-spacing:-.1px}
+.sh a{font-size:13px;color:var(--acc)}
+.arr{background:linear-gradient(90deg,#120c1bcc,#120c1b00);top:30px}
+.arr.r{background:linear-gradient(270deg,#120c1bcc,#120c1b00)}
+.th{border-radius:16px;background:var(--s2)}
+.lc{width:clamp(210px,21vw,290px)}
+.lc b{font-size:14px;margin-top:10px}
+.lc .po{position:absolute;left:50%;top:50%;z-index:1;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#ffffff2e;backdrop-filter:blur(8px);display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff40;transition:.2s}
+.lc .po svg{width:16px;height:16px;margin-left:2px}
+.lc:hover .po{background:var(--grad);box-shadow:none}
+.lc .ttl{display:flex;gap:8px;align-items:flex-start}.lc .ttl>div{flex:1}
+.pb{height:4px;left:10px;right:10px;bottom:8px;border-radius:4px;background:#ffffff33;overflow:hidden}.pb i{background:var(--grad);border-radius:4px}
+.tg{border-radius:99px;padding:2px 8px;background:var(--live)}
+.du{border-radius:8px;background:#120c1bcc;backdrop-filter:blur(6px)}
+.pc .th{border-radius:18px}
+.top10 .n{-webkit-text-stroke:2.5px #4a3a63}
+.plc .th{border-radius:16px}.plc .th::after{border-radius:16px}
+.plc .cnt{background:#1b1229c7;font-size:13px}
+.ch .lg{border-radius:16px;background:radial-gradient(120% 90% at 85% 0%,#5a3a85 0%,#251b35 62%)!important}
+.ch .bar i,.pg.now{border-color:#c27ddf80}.ch .bar i{background:var(--grad)}
+.pg.now{background:#c27ddf22}
+.ftabs button{height:38px;border-radius:12px;background:#ffffff0d;color:var(--mute)}
+.ftabs button.on{background:#c27ddf2e;color:#fff;box-shadow:inset 0 0 0 1px #c27ddf66}
+.more{border-radius:14px;background:#ffffff0d}
+.epg{border-radius:20px;background:var(--s1)}
+.er .cn{background:var(--s1)}
+.page h1{font-weight:600}
+
+/* detail page */
+.modal{background:#0a0610e6;padding:0;align-items:stretch!important;backdrop-filter:blur(6px)}
+.sheet{width:min(980px,100%);min-height:100%;border-radius:0;background:var(--bg);box-shadow:0 0 80px #000}
+@media(min-width:1000px){.modal{padding:28px 16px}.sheet{min-height:0;border-radius:30px;overflow:hidden}}
+.stage{background:#000}
+.stage .poster{position:absolute;inset:0}
+.stage .poster>svg,.stage .poster>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stage .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,#120c1b66 40%,#120c1b33 70%,#120c1b99 100%)}
+.stage>.gplay{inset:auto}
+.gplay{position:absolute;z-index:2;left:50%;top:48%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 14px 36px -10px #d77fcf,0 0 0 10px #c27ddf26;transition:transform .2s}
+.gplay:hover{transform:scale(1.07)}.gplay svg{width:28px;height:28px;margin-left:4px}
+.stage>.trl{inset:auto;right:18px;bottom:22%;width:auto;height:36px}
+.trl{position:absolute;z-index:2;right:18px;bottom:22%;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;background:#ffffff1f;backdrop-filter:blur(10px);font-size:13px;font-weight:500;box-shadow:inset 0 0 0 1px #ffffff26}
+.x{left:16px;right:auto;top:16px;width:42px;height:42px;background:#120c1b99;backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px #ffffff1f}
+.info{padding:0 24px 36px;position:relative;margin-top:-4px}
+.info h3{font-size:clamp(26px,3.4vw,34px);font-weight:600;letter-spacing:-.3px}
+.info .mt{margin-top:8px}
+.bgs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.bgs span{font:700 11px Prompt,sans-serif;padding:3px 8px;border-radius:7px;background:#ffffff14;color:#e9def6;letter-spacing:.3px}
+.bgs span.lv{background:var(--live);color:#fff}
+.info p.ds{color:#ddd1eccc;margin:6px 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:700px}
+.info p.ds.full{-webkit-line-clamp:unset}
+.cred{font-size:13.5px;color:var(--dim);margin:6px 0 0}.cred b{color:var(--mute);font-weight:500;margin-right:6px}
+.acts{display:flex;gap:6px;margin:20px 0 8px;max-width:520px}
+.acts button,.acts a{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;font-size:12.5px;color:var(--mute)}
+.acts button:hover,.acts a:hover{background:#ffffff0a;color:#fff}
+.acts svg{width:24px;height:24px;color:#fff}
+.acts .on svg{color:var(--acc2)}
+.dtabs{display:flex;gap:26px;border-bottom:1px solid var(--line);margin:14px 0 4px;overflow-x:auto;scrollbar-width:none}
+.dtabs button{flex:none;height:46px;font-weight:500;color:var(--dim);position:relative}
+.dtabs button.on{color:#fff}
+.dtabs button.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:3px;background:var(--grad)}
+.sel{display:inline-flex;align-items:center;gap:6px;margin:16px 0 6px;font:600 15px Prompt,sans-serif}
+.ep{grid-template-columns:150px minmax(0,1fr) auto;gap:14px;padding:10px 0;border-radius:0;align-items:center}
+.ep:hover{background:none}.ep:hover b{color:var(--acc2)}
+.ep .th{border-radius:14px}
+.ep .th .po{position:absolute;left:50%;top:50%;z-index:1;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#ffffff33;backdrop-filter:blur(6px);display:grid;place-items:center}
+.ep .th .po svg{width:12px;height:12px;margin-left:2px}
+.ep b{font-weight:600;font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.ep em{font-style:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#cfc3dfaa;font-size:13px;margin-top:2px}
+.ep .mo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
+.ep .mo:hover{background:#ffffff0f}.ep .mo.on{color:var(--acc2)}
+.ep.now b{color:var(--acc2)}
+.dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px 16px;margin-top:18px;font-size:14px}
+.dl dt{color:var(--dim)}.dl dd{margin:0;color:#eee4f7}
+.dl dd .chipl{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:10px;background:#c27ddf22;color:#f0d6ff;font-size:13px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:90;padding:10px 18px;border-radius:14px;background:#2c2140;box-shadow:0 10px 30px #0008;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.plw .ld{border-top-color:var(--acc2)}.sk .fl,.sk .kn{background:var(--acc2)}.plw .big:hover{background:var(--grad)}.cr .vol{accent-color:var(--acc2)}
+@media (max-width:860px){
+ .hero{margin:112px 12px 0;height:62vh;min-height:430px;border-radius:24px}
+ .hero::after{background:linear-gradient(0deg,#1b1229 6%,#1b1229c0 40%,#1b122900 72%),linear-gradient(135deg,#7b5aa633,#d77fcf22)}
+ .htxt{left:18px;right:18px;width:auto;bottom:22px}.hdots{right:18px;bottom:auto;top:16px}
+ .info{padding:0 18px 30px}
+ .ep{grid-template-columns:128px minmax(0,1fr) auto}.ep em{display:none}
+ .tabbar{background:#120c1bf0}.tabbar button.on svg{color:var(--acc2)}
+ .srch-pill{display:none}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="pdk" viewBox="-50 -50 100 100"><g fill="#f2b632"><ellipse cy="-24" rx="15" ry="22"/><ellipse cy="-24" rx="15" ry="22" transform="rotate(72)"/><ellipse cy="-24" rx="15" ry="22" transform="rotate(144)"/><ellipse cy="-24" rx="15" ry="22" transform="rotate(216)"/><ellipse cy="-24" rx="15" ry="22" transform="rotate(288)"/></g><circle r="11" fill="#f37321"/><circle r="5" fill="#fff3c4"/></symbol></defs></svg>
 <header class="top" id="top">
   <div class="tbar">
-    <a class="logo" href="#home">Walailak Channel <i>PLAY</i></a>
+    <a class="logo" href="#home"><b><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></b>Walailak Channel <i>PLAY</i></a>
     <nav class="nav" id="nav"></nav>
     <span class="sp"></span>
-    <button class="ib" data-r="search" aria-label="ค้นหา"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="srch-pill" data-r="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ค้นหารายการ…</button>
+    <button class="ib mob" data-r="search" aria-label="ค้นหา"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="login" data-r="mine">รายการของฉัน</button>
   </div>
   <div class="chips" id="chips"></div>
@@ -269,11 +397,12 @@ main{padding-bottom:30px}
 <nav class="tabbar" id="tabbar"></nav>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="รายละเอียดรายการ">
   <div class="sheet">
-    <button class="x" id="close" aria-label="ปิด"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="x" id="close" aria-label="ย้อนกลับ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
     <div class="stage" id="stage"></div>
     <div class="info" id="info"></div>
   </div>
 </div>
+<div class="toast" id="toast"></div>
 <script>
 {
 const CHURL='https://www.youtube.com/@WalailakChannel';
@@ -359,7 +488,7 @@ function art(seed){
 }
 const pic=(v,q)=>`${art(seedOf(v.id))}<img src="https://i.ytimg.com/vi/${v.id}/${q||'mqdefault'}.jpg" alt="" loading="lazy">`;
 const isLive=v=>v.live||/LIVE/i.test(v.t);
-const lc=(v,p)=>`<button class="lc" data-v="${v.id}"><div class="th">${pic(v)}${isLive(v)?'<span class="tg">LIVE ย้อนหลัง</span>':''}${p?`<span class="pb"><i style="width:${p}%"></i></span>`:''}${v.dur?`<span class="du">${durS(v.dur)}</span>`:''}</div><b>${esc(v.t)}</b><small>${v.hls?'ทดลองระบบสตรีม':esc(SHORT[v.c])}${v.age?' · '+v.age:''}</small></button>`;
+const lc=(v,p)=>`<button class="lc" data-v="${v.id}"><div class="th">${pic(v)}${p?`<span class="po">${PLAY}</span>`:''}${isLive(v)?'<span class="tg">LIVE ย้อนหลัง</span>':''}${p?`<span class="pb"><i style="width:${p}%"></i></span>`:''}${v.dur?`<span class="du">${durS(v.dur)}</span>`:''}</div><b>${esc(v.t)}</b><small>${v.hls?'ทดลองระบบสตรีม':esc(SHORT[v.c])}${v.age?' · '+v.age:''}</small></button>`;
 const pc=v=>`<button class="pc" data-v="${v.id}"><div class="th">${pic(v,'hqdefault')}<span class="tg p">WU</span><b>${esc(v.sh)}</b></div></button>`;
 function nowProg(c){const d=new Date(),h=d.getHours()+d.getMinutes()/60;let i=c.prog.length-1;while(c.prog[i][0]>h)i--;const e=(c.prog[i+1]||[24])[0];return{i,h,pct:(h-c.prog[i][0])/(e-c.prog[i][0])*100,end:e}}
 const chTile=(c,i)=>{const n=nowProg(c);return `<button class="ch" data-c="${i}"><div class="lg" style="background:${c.bg}"><span class="tg">LIVE</span><span>${esc(c.name)}<small>WALAILAK</small></span></div><b>${esc(c.prog[n.i][1])}</b><small>${hhmm(c.prog[n.i][0])} – ${hhmm(n.end)}</small><div class="bar"><i style="width:${n.pct.toFixed(0)}%"></i></div></button>`};
@@ -409,10 +538,11 @@ function render(){
   onScroll();
 }
 function heroTxt(){
-  const t=$('htxt');if(!t)return;const v=byId(HERO[hi]);
+  const t=$('htxt');if(!t)return;const v=byId(HERO[hi]);if(!v)return;
   document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===hi));
-  t.innerHTML=`<div class="badges">${hi===0?'<span class="bd new">ใหม่</span>':''}${isLive(v)?'<span class="bd lv">LIVE ย้อนหลัง</span>':''}<span class="bd p">Walailak Channel</span><span class="bd o">HD</span></div><h1>${esc(v.t)}</h1><div class="mt"><span>${esc(SHORT[v.c])}</span>${v.age?`<span>${v.age}</span>`:''}<span>ภาษาไทย</span></div><p>${esc(v.d)}</p>
-  <div class="cta"><button class="btn acc" data-v="${v.id}">${PLAY} ดูเลย</button><button class="btn gr" data-my="${v.id}">${mine.includes(v.id)?CHECK:PLUS} รายการของฉัน</button></div>`;
+  const yr=v.pub?(+v.pub.slice(0,4)+543):'';
+  t.innerHTML=`${isLive(v)?'<span class="np lv">● LIVE ย้อนหลัง</span>':`<span class="np">${hi===0?'ตอนใหม่':'แนะนำ'}</span>`}<h1>${esc(v.sh||v.t)}</h1><div class="mt"><span>${esc(SHORT[v.c]||'Walailak Channel')}</span>${yr?`<span>${yr}</span>`:''}${v.dur?`<span>${durS(v.dur)}</span>`:''}${v.views?`<span>${views(v.views)}</span>`:''}</div><p>${esc(v.d)}</p>
+  <div class="cta"><button class="btn acc" data-v="${v.id}" data-auto="1"><span class="pc-ic">${PLAY}</span> เล่นเลย</button><button class="btn gr" data-my="${v.id}">${mine.includes(v.id)?CHECK:PLUS} รายการของฉัน</button></div>`;
   $('hdots').innerHTML=HERO.map((_,i)=>`<button data-h="${i}" class="${i===hi?'on':''}" aria-label="ไฮไลต์ที่ ${i+1}"></button>`).join('');
 }
 
@@ -487,7 +617,7 @@ function plAct(a){if(!P||!P.getPlayerState){return}const w=$('plw');
   else if(a==='speed'){const c=P.getPlaybackRate(),n=SPEEDS[(SPEEDS.indexOf(c)+1)%SPEEDS.length];P.setPlaybackRate(n);$('pspd').textContent=n+'x'}
   else if(a==='fs')toggleFs();
   else if(a==='replay'){P.seekTo(0,true);P.playVideo()}
-  else if(a==='next'&&nextV){$('stage').innerHTML='';open(nextV,false)}
+  else if(a==='next'&&nextV){killPlayer();$('stage').innerHTML='';open(nextV,false,true)}
   wake()}
 function toggleFs(){const w=$('plw');if(!w)return;const on=document.fullscreenElement||w.classList.contains('pfs');
   if(on){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});w.classList.remove('pfs')}
@@ -507,37 +637,67 @@ document.addEventListener('change',e=>{if(e.target.id==='pseek'&&P){P.seekTo(P.g
 document.addEventListener('keydown',e=>{if(!P||!M.classList.contains('open')||/INPUT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
   const k=e.key.toLowerCase();if(k===' '||k==='k'){e.preventDefault();plAct('toggle')}else if(k==='arrowleft'||k==='j'){e.preventDefault();seekBy(k==='j'?-10:-5)}else if(k==='arrowright'||k==='l'){e.preventDefault();seekBy(k==='l'?10:5)}else if(k==='m')plAct('mute');else if(k==='f')toggleFs()});
 const M=$('modal');
-function open(item,live){
-  cur=item;
+const IC2={like:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.7 0 2.6 1.3 2.2 3L12.6 9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
+ yt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>',
+ dots:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+ bm:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'};
+let likes=store.get('likes',[]),dtab='ep';
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
+function poster(item){return `<div class="poster">${art(seedOf(item.id)+4)}${item.hls?'':`<img src="https://i.ytimg.com/vi/${item.id}/maxresdefault.jpg" alt="">`}</div>`}
+function startPlay(item){const rel=catList(item.c).filter(v=>v.id!==item.id&&!v.hls);
+  if(EMBED){$('stage').innerHTML=playerHTML(item);mountPlayer(item,rel[0])}else window.open(item.url,'_blank','noopener')}
+function epList(item){const l=catList(item.c).filter(v=>!v.hls).slice(0,60);
+  return `<div class="sel">Playlist: ${esc(CATS[item.c]||'Walailak Channel')} <span style="color:var(--dim);font-weight:400">· ${catList(item.c).length} ตอน</span></div>`+l.map((v,i)=>`<div class="ep${v.id===item.id?' now':''}"><button class="th" data-v="${v.id}" data-auto="1" style="aspect-ratio:16/9;display:block" aria-label="เล่น ${esc(v.t)}">${pic(v)}<span class="po">${PLAY}</span></button><button data-v="${v.id}" style="text-align:left"><b>${i+1}. ${esc(v.sh||v.t)}</b><small>${[v.dur?durS(v.dur):'',v.age].filter(Boolean).join(' · ')}</small><em>${esc(v.d!==v.t?v.d:'')}</em></button><button class="mo${mine.includes(v.id)?' on':''}" data-my2="${v.id}" aria-label="บันทึกไว้ดูภายหลัง">${IC2.bm}</button></div>`).join('');}
+function simList(item){const other=(item.cats||[]).slice(1).flatMap(i=>catList(i));const pool=[...other,...TOP.map(byId),...LATEST].filter(v=>v&&v.id!==item.id&&!v.hls&&v.c!==item.c);
+  const seen=new Set(),out=[];for(const v of pool){if(!seen.has(v.id)){seen.add(v.id);out.push(v)}if(out.length>=12)break}
+  return `<div class="grid" style="margin-top:18px">${out.map(v=>lc(v)).join('')}</div>`}
+function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);
+  return `<p class="ds full" style="margin-top:16px">${esc(item.d)}</p><dl class="dl"><dt>ชื่อเต็ม</dt><dd>${esc(item.t)}</dd>${item.dur?`<dt>ความยาว</dt><dd>${durS(item.dur)}</dd>`:''}${item.views?`<dt>ยอดชม</dt><dd>${item.views.toLocaleString('th-TH')} ครั้ง</dd>`:''}${item.pub?`<dt>เผยแพร่</dt><dd>${new Date(item.pub).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'})}</dd>`:''}
+  <dt>Playlist</dt><dd>${pls.map(i=>`<button class="chipl" data-cat="${i}">${esc(CATS[i])}</button>`).join('')}</dd><dt>ช่อง</dt><dd>Walailak Channel · มหาวิทยาลัยวลัยลักษณ์</dd></dl>`}
+function tabBody(item){return dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
+function open(item,live,auto){
+  cur=item;dtab='ep';
   if(live){
     const n=nowProg(item);
-    $('stage').innerHTML=`<div style="background:${item.bg}"></div><div class="go"><a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} ดูสดบน YouTube</a></div>`;
-    $('info').innerHTML=`<div class="badges" style="margin-top:20px"><span class="bd lv">LIVE</span></div><h3>${esc(item.name)}</h3><p>ตอนนี้: ${esc(item.prog[n.i][1])} (${hhmm(item.prog[n.i][0])} – ${hhmm(n.end)})<br>ถัดไป: ${esc((item.prog[n.i+1]||item.prog[0])[1])}</p><p style="color:var(--dim);font-size:13px">ผังรายการเป็นตัวอย่างสมมติ</p>`;
+    $('stage').innerHTML=`<div class="poster"><div style="position:absolute;inset:0;background:${item.bg}"></div></div><a class="gplay" href="${item.url}" target="_blank" rel="noopener" aria-label="ดูสด">${PLAY}</a>`;
+    $('info').innerHTML=`<span class="np lv">● กำลังออกอากาศ</span><h3>${esc(item.name)}</h3><div class="mt"><span>${hhmm(item.prog[n.i][0])} – ${hhmm(n.end)}</span><span>ช่องของ ม.วลัยลักษณ์</span></div><p class="ds">ตอนนี้: ${esc(item.prog[n.i][1])}<br>ถัดไป: ${esc((item.prog[n.i+1]||item.prog[0])[1])}</p><p class="cred">ผังรายการเป็นตัวอย่างสมมติ</p>`;
   }else{
     recent=[item.id,...recent.filter(x=>x!==item.id)].slice(0,10);store.set('recent',recent);
-    $('stage').innerHTML=EMBED
-     ?playerHTML(item)
-     :`${art(seedOf(item.id)+4)}<img src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg" alt=""><div class="fd"></div><div class="go"><a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} ดูบน YouTube</a></div>`;
-    const rel=catList(item.c).filter(v=>v.id!==item.id&&!v.hls).slice(0,30);
-    if(EMBED)mountPlayer(item,rel[0]);
-    $('info').innerHTML=`<div class="badges">${isLive(item)?'<span class="bd lv">LIVE ย้อนหลัง</span>':''}<span class="bd p">Walailak Channel</span><span class="bd o">HD</span></div><h3>${esc(item.t)}</h3><div class="mt"><span>${esc(item.cat)}</span>${item.age?`<span>${item.age}</span>`:''}</div><p>${esc(item.d)}</p>
-    <div class="cta">${item.url?`<a class="btn acc" href="${item.url}" target="_blank" rel="noopener">${PLAY} เปิดใน YouTube</a>`:''}<button class="btn gr" data-my="${item.id}">${mine.includes(item.id)?CHECK:PLUS} รายการของฉัน</button></div>
-    ${rel.length?`<h4>ตอนอื่นใน ${esc(CATS[item.c])}</h4>${rel.map((v,i)=>`<button class="ep" data-v="${v.id}"><span>${i+1}</span><div class="th">${pic(v)}</div><div><b>${esc(v.t)}</b><small>${v.age||'Walailak Channel'}</small></div></button>`).join('')}`:''}`;
+    $('stage').innerHTML=`${poster(item)}<button class="gplay" data-go="1" aria-label="เล่น">${PLAY}</button>${item.url?`<a class="trl" href="${item.url}" target="_blank" rel="noopener">${IC2.yt.replace('<svg','<svg width="16"')} YouTube</a>`:''}`;
+    const yr=item.pub?(+item.pub.slice(0,4)+543):'',nEp=catList(item.c).length;
+    $('info').innerHTML=`<h3>${esc(item.sh||item.t)}</h3><div class="mt">${yr?`<span>${yr}</span>`:''}<span>${esc(CATS[item.c]||'Walailak Channel')}</span>${nEp>1?`<span>${nEp} ตอน</span>`:''}${item.views?`<span>${views(item.views)}</span>`:''}</div>
+    <div class="bgs"><span>HD</span>${item.dur?`<span>${durS(item.dur)}</span>`:''}${isLive(item)?'<span class="lv">LIVE ย้อนหลัง</span>':''}<span>TH</span></div>
+    <p class="ds" id="dsc">${esc(item.d)}</p><p class="cred"><b>ช่อง</b>Walailak Channel · มหาวิทยาลัยวลัยลักษณ์</p>
+    <div class="acts"><button data-my="${item.id}" class="${mine.includes(item.id)?'on':''}">${mine.includes(item.id)?IC2.check:IC2.plus}รายการของฉัน</button><button data-like="${item.id}" class="${likes.includes(item.id)?'on':''}">${IC2.like}ถูกใจ</button><button data-share="1">${IC2.share}แชร์</button>${item.url?`<a href="${item.url}" target="_blank" rel="noopener">${IC2.yt}YouTube</a>`:''}</div>
+    <div class="dtabs"><button data-dt="ep" class="on">ตอนทั้งหมด</button><button data-dt="sim">ที่คล้ายกัน</button><button data-dt="det">รายละเอียด</button></div><div id="tbody">${tabBody(item)}</div>`;
+    if(auto)startPlay(item);
   }
   M.classList.add('open');M.scrollTop=0;document.body.style.overflow='hidden';$('close').focus();
 }
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go],[data-dt],[data-like],[data-share],[data-my2],#dsc');if(!g||!cur)return;const d=g.dataset;
+  if(d.go){startPlay(cur);return}
+  if(g.id==='dsc'){g.classList.toggle('full');return}
+  if(d.dt){dtab=d.dt;document.querySelectorAll('.dtabs button').forEach(b=>b.classList.toggle('on',b===g));$('tbody').innerHTML=tabBody(cur);return}
+  if(d.like){likes=likes.includes(d.like)?likes.filter(x=>x!==d.like):[...likes,d.like];store.set('likes',likes);g.classList.toggle('on');toast(likes.includes(d.like)?'ถูกใจแล้ว':'ยกเลิกถูกใจ');return}
+  if(d.my2){mine=mine.includes(d.my2)?mine.filter(x=>x!==d.my2):[...mine,d.my2];store.set('mine',mine);g.classList.toggle('on');toast(mine.includes(d.my2)?'เพิ่มในรายการของฉันแล้ว':'นำออกจากรายการของฉัน');return}
+  if(d.share){const url=cur.url||location.href;if(navigator.share){navigator.share({title:cur.t,url}).catch(()=>{})}else{navigator.clipboard.writeText(url).then(()=>toast('คัดลอกลิงก์แล้ว'),()=>toast(url))}}
+});
 function shut(){killPlayer();$('stage').innerHTML='';M.classList.remove('open');document.body.style.overflow='';render()}
 function onScroll(){$('top').classList.toggle('solid',scrollY>30||route()!=='home')}
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 document.addEventListener('load',e=>{const i=e.target;if(i.tagName==='IMG'&&i.naturalWidth<200&&/maxres/.test(i.src))i.src=i.src.replace('maxresdefault','hqdefault')},true);
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-r],[data-v],[data-c],[data-cat],[data-h],[data-my],[data-s],#close');if(!t)return;const d=t.dataset;
-  if(d.my){mine=mine.includes(d.my)?mine.filter(x=>x!==d.my):[...mine,d.my];store.set('mine',mine);t.innerHTML=(mine.includes(d.my)?CHECK:PLUS)+' รายการของฉัน';return}
+  if(d.my){mine=mine.includes(d.my)?mine.filter(x=>x!==d.my):[...mine,d.my];store.set('mine',mine);const on=mine.includes(d.my);if(t.closest('.acts')){t.innerHTML=(on?IC2.check:IC2.plus)+'รายการของฉัน';t.classList.toggle('on',on)}else t.innerHTML=(on?CHECK:PLUS)+' รายการของฉัน';toast(on?'เพิ่มในรายการของฉันแล้ว':'นำออกจากรายการของฉัน');return}
   if(d.s){const row=t.parentElement.querySelector('.row');row.scrollBy({left:row.clientWidth*.85*d.s,behavior:'smooth'});return}
   if(d.r){if(d.r==='browse')cat=-1;if(location.hash==='#'+d.r)render();else location.hash=d.r;scrollTo(0,0);return}
-  if(d.cat!==undefined){e.preventDefault();cat=+d.cat;shown=48;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
+  if(d.cat!==undefined){e.preventDefault();if(M.classList.contains('open'))shut();cat=+d.cat;shown=48;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
   if(d.h){hi=+d.h;clearInterval(heroT);heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);return}
-  if(d.v){if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(byId(d.v),false);return}
+  if(d.v){if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(byId(d.v),false,!!d.auto||M.classList.contains('open'));return}
   if(d.c!==undefined){open(CH[+d.c],true);return}
   if(t.id==='close')shut();
 });

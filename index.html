@@ -254,6 +254,15 @@ main{padding-bottom:30px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+/* fullscreen: video fills the screen, controls float over it and auto-hide */
+.plw.yt:fullscreen,.plw.yt.pfs{display:block}
+.plw.yt:fullscreen .vbox,.plw.yt.pfs .vbox{position:absolute;inset:0;aspect-ratio:auto}
+.plw.yt:fullscreen .shade,.plw.yt.pfs .shade{display:block}
+.plw.yt:fullscreen .ctl,.plw.yt.pfs .ctl{position:absolute;z-index:4;left:0;right:0;bottom:0;background:none;border:0;padding:0 max(24px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));opacity:0;transform:translateY(8px)}
+.plw.yt:fullscreen.show .ctl,.plw.yt:fullscreen.paused .ctl,.plw.yt.pfs.show .ctl,.plw.yt.pfs.paused .ctl{opacity:1;transform:none}
+.plw:fullscreen.idle,.plw.pfs.idle{cursor:none}
+
 /* ===== Streamly-style theme (WU purple) ===== */
 :root{--bg:#120c1b;--s1:#1b1427;--s2:#251b35;--s3:#30244a;--ink:#f6f1fc;--mute:#b6a8ca;--dim:#857899;--acc:#c27ddf;--acc2:#df8fd5;--grad:linear-gradient(135deg,#9a6ae0 0%,#d77fcf 100%);--line:#ffffff10;--live:#ff4d6d;--r:18px}
 body{background:radial-gradient(900px 520px at 50% -120px,#3a2160 0%,#120c1b00 70%),var(--bg);background-repeat:no-repeat}

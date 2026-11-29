@@ -172,5 +172,12 @@
  "site": "",
  "analytics": {
   "goatcounter": ""
+ },
+ "live": {
+  "on": true,
+  "url": "https://www.facebook.com/share/v/1BuFkNX2AK/",
+  "title": "งานกีฬา",
+  "desc": "สนามกีฬา",
+  "until": ""
  }
 }

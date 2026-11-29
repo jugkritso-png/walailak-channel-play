@@ -1,8 +1,8 @@
 {
  "channel": "Walailak Channel",
  "source": "https://www.youtube.com/@WalailakChannel",
- "updated": "2026-11-29 16:31",
- "count": 1717,
+ "updated": "2026-11-29 16:38",
+ "count": 1750,
  "playlists": [
   {
    "id": "PLDCPf4m8RLTPWzVQr9l-jLnid8GqpKewE",
@@ -1852,6 +1852,46 @@
     "MuolMzg_rvQ",
     "xDcjprGSkSc"
    ]
+  },
+  {
+   "id": "PLlFo5u6jkDu5Y2YzuEAZ749OLECWQwzAb",
+   "title": "Good health good doctor",
+   "videos": [
+    "1nThLv54fs8",
+    "8UOssP0df7Q",
+    "gYyDFPgM47g",
+    "hM73flJF_Q4",
+    "hZO4atvCuqM",
+    "3NMwZ7s9hSM",
+    "xz3KF5n_EsM",
+    "SNzqUmbpHjE",
+    "el7G64qBQzM",
+    "gTfDb5C73A0",
+    "XnHfhJGnGEM",
+    "Fk7WUl52OrM",
+    "NrbTX2avygE",
+    "IMqPdfSrkLo",
+    "OMHESMdKMV4",
+    "6L6_f0KkM0s",
+    "gj8W7rkesdo",
+    "etzX1DGwIbs",
+    "YQG1TtABbME",
+    "4KoBco01WG4",
+    "5GOHH-bA4pM",
+    "jukP34T6iG8",
+    "5wVdsIalc64",
+    "iNnliVMDL5A",
+    "uBfdPVEQLAs",
+    "sB5Vtyiytyw",
+    "Vb1_ULZSC4w",
+    "yqRJVFe7hWo",
+    "BUlSp3m8-ho",
+    "jZGOO3cdUIU",
+    "CwtFVwXtjfc",
+    "0oLVe8GzhCE",
+    "i1BIu5qg4f0"
+   ],
+   "src": "playlist"
   }
  ],
  "videos": [
@@ -1860,7 +1900,7 @@
    "title": "การประชุมเครือข่ายมหาวิทยาลัยยั่งยืนแห่งประเทศไทย (SUN Thailand) สัญจร ครั้งที่ 3 ประจำปี 2569",
    "desc": "การประชุมเครือข่ายมหาวิทยาลัยยั่งยืนแห่งประเทศไทย (SUN Thailand) สัญจร ครั้งที่ 3 ประจำปี 2569\n--------------------------------\nวันพฤหัสบดีที่ 26 พฤศจิกายน 2569 \nเวลา 08.30 - 13.00 น.🕒",
    "duration": 13606,
-   "views": 320,
+   "views": 317,
    "published": "2026-11-26",
    "live": true,
    "date_tried": false
@@ -2020,7 +2060,7 @@
    "title": "ขอแสดงความยินดีกับบัณฑิตใหม่มหาวิทยาลัยวลัยลักษณ์ ประจำปีการศึกษา 2568",
    "desc": "",
    "duration": 219,
-   "views": 511,
+   "views": 512,
    "published": "",
    "live": false,
    "date_tried": false
@@ -5200,7 +5240,7 @@
    "title": "Walailak Moving Forward - นโยบายการขับเคลื่อนการบริหาร โรงพยาบาลศูนย์การแพทย์มหาวิทยาลัยวลัยลักษณ์",
    "desc": "",
    "duration": 1817,
-   "views": 268,
+   "views": 269,
    "published": "",
    "live": false,
    "date_tried": false
@@ -5720,7 +5760,7 @@
    "title": "Walailak Research&Innovation  การพัฒนาความปลอดภัยของเรือ โดยใช้ระบบ Tracking ด้วย IOT",
    "desc": "",
    "duration": 707,
-   "views": 460,
+   "views": 461,
    "published": "",
    "live": false,
    "date_tried": false
@@ -15680,7 +15720,7 @@
    "title": "รายการบ่ายนี้มีคำตอบ ตอน จุดแข็งสำนักวิชาวิศวะ สำนักวิชาสารสนเทศศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
    "desc": "",
    "duration": 1853,
-   "views": 302,
+   "views": 303,
    "published": "",
    "live": false,
    "date_tried": false
@@ -18190,7 +18230,7 @@
    "title": "WALAILAK MOVING FORWARD (LIVE)\"กุญแจสู่ความยั่งยืนของมหาวิทยาลัยและภาคอุตสาหกรรม\"",
    "desc": "",
    "duration": 1994,
-   "views": 94,
+   "views": 95,
    "published": "",
    "live": true,
    "date_tried": false
@@ -19024,8 +19064,377 @@
    "published": "",
    "live": true,
    "date_tried": false
+  },
+  {
+   "id": "1nThLv54fs8",
+   "title": "Good health Good doctor ตอนที่ 34 :  เบื้องหลังความปลอดภัยในห้องผ่าตัด กับการดูแลของพยาบาลวิสัญญี",
+   "desc": "",
+   "duration": 295,
+   "views": 57,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "8UOssP0df7Q",
+   "title": "Good health Good doctor ตอนที่ 33 : เบื้องหลังความปลอดภัยในห้องผ่าตัด กับการดูแลของพยาบาลวิสัญญี",
+   "desc": "",
+   "duration": 454,
+   "views": 47,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "gYyDFPgM47g",
+   "title": "Good health Good doctor ตอนที่ 32 : ภาวะน้ำตาลในเลือดต่ำในผู้ป่วยเบาหวาน",
+   "desc": "",
+   "duration": 168,
+   "views": 77,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "hM73flJF_Q4",
+   "title": "Good health Good doctor ตอนที่ 31 : การดูแลผู้ป่วย โรคเบาหวานในเด็ก",
+   "desc": "",
+   "duration": 270,
+   "views": 82,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "hZO4atvCuqM",
+   "title": "Good health Good doctor ตอนที่ 30 : การดูแลผู้สูงวัยอย่างไร? ให้ปลอดภัย",
+   "desc": "",
+   "duration": 303,
+   "views": 56,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "3NMwZ7s9hSM",
+   "title": "Good health Good doctor ตอนที่ 29 : การดูแลผู้ป่วยโรคหลอดเลือดสมอง",
+   "desc": "",
+   "duration": 307,
+   "views": 28,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "xz3KF5n_EsM",
+   "title": "Good health Good doctor ตอนที่ 28 : คลินิกมะเร็ง ใกล้ชิด เข้าใจ ห่วงใยคุณ",
+   "desc": "",
+   "duration": 190,
+   "views": 50,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "SNzqUmbpHjE",
+   "title": "Good health Good doctor ตอนที่ 27 : เพราะทุกนาทีชีวิตของผู้ป่วย คือทุกความใส่ใจของเรา",
+   "desc": "",
+   "duration": 315,
+   "views": 39,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "el7G64qBQzM",
+   "title": "Good health Good doctor ตอนที่ 26 : การดูแลทารกแรกเกิดวิกฤต",
+   "desc": "",
+   "duration": 213,
+   "views": 334,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "gTfDb5C73A0",
+   "title": "Good health Good doctor ตอนที่ 25 : ดูแลด้วยใจ เพื่อคุณภาพชีวิตที่ดีของผู้ป่วยไตเรื้อรัง",
+   "desc": "",
+   "duration": 301,
+   "views": 33,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "XnHfhJGnGEM",
+   "title": "Good health Good doctor ตอนที่ 24 : การดูแลผู้ป่วยทางออร์โธปิดิกส์",
+   "desc": "",
+   "duration": 283,
+   "views": 78,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "Fk7WUl52OrM",
+   "title": "Good health Good doctor ตอนที่ 23 : การดูแลผู้ป่วยทางระบบประสาทที่ได้รับการผ่าตัดสมองและไขสันหลัง",
+   "desc": "",
+   "duration": 169,
+   "views": 36,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "NrbTX2avygE",
+   "title": "Good health Good doctor ตอนที่ 22 : โรคกระดูกสันหลังเสื่อม",
+   "desc": "",
+   "duration": 124,
+   "views": 145,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "IMqPdfSrkLo",
+   "title": "Good health Good doctor ตอนที่ 21 : โรคเนื้องอกในระบบประสาท",
+   "desc": "",
+   "duration": 212,
+   "views": 144,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "OMHESMdKMV4",
+   "title": "Good health Good doctor ตอนที่ 19 : โรคหลอดเลือดสมอง (Stroke)",
+   "desc": "",
+   "duration": 339,
+   "views": 158,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "6L6_f0KkM0s",
+   "title": "Good health Good doctor ตอนที่ 18 : โรคนิ่วในถุงน้ำดี",
+   "desc": "",
+   "duration": 216,
+   "views": 117,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "gj8W7rkesdo",
+   "title": "Good health Good doctor ตอนที่ 17 : โรคเบาหวาน",
+   "desc": "",
+   "duration": 263,
+   "views": 174,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "etzX1DGwIbs",
+   "title": "Good health Good doctor ตอนที่ 16 : โรคต้อเนื้อ",
+   "desc": "",
+   "duration": 291,
+   "views": 85,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "YQG1TtABbME",
+   "title": "Good health Good doctor ตอนที่ 15 : โรคซึมเศร้า",
+   "desc": "",
+   "duration": 199,
+   "views": 117,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "4KoBco01WG4",
+   "title": "Good health Good doctor ตอนที่ 14 : โรคต้อหิน",
+   "desc": "",
+   "duration": 583,
+   "views": 2600,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "5GOHH-bA4pM",
+   "title": "Good health Good doctor ตอนที่ 13 : โรคต้อกระจก",
+   "desc": "",
+   "duration": 281,
+   "views": 2300,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "jukP34T6iG8",
+   "title": "Good health Good doctor ตอนที่ 12 เอ็นไขว้หน้าเข่าบาดเจ็บ",
+   "desc": "",
+   "duration": 329,
+   "views": 497,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "5wVdsIalc64",
+   "title": "Good health Good doctor ตอนที่ 11 โรคช็อกโกแลตซีสต์",
+   "desc": "",
+   "duration": 258,
+   "views": 133,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "iNnliVMDL5A",
+   "title": "Good health Good doctor ตอนที่ 10 ไวรัส RSV",
+   "desc": "",
+   "duration": 170,
+   "views": 167,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "uBfdPVEQLAs",
+   "title": "Good health Good doctor ตอนที่ 9 โรคเบาหวาน",
+   "desc": "",
+   "duration": 244,
+   "views": 104,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "sB5Vtyiytyw",
+   "title": "Good health Good doctor ตอนที่ 8 โรคหลอดเลือดในสมอง",
+   "desc": "",
+   "duration": 281,
+   "views": 232,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "Vb1_ULZSC4w",
+   "title": "Good health Good doctor ตอนที่ 7  โรคภาวะลมรั่วในช่องทรวงอก",
+   "desc": "",
+   "duration": 269,
+   "views": 181,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "yqRJVFe7hWo",
+   "title": "Good Health Good Doctor ตอนที่ 6 โรคต้อหิน",
+   "desc": "",
+   "duration": 301,
+   "views": 414,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "BUlSp3m8-ho",
+   "title": "Good Health Good Doctor ตอนที่ 5 โรคข้อเข่าเสื่อม",
+   "desc": "",
+   "duration": 394,
+   "views": 867,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "jZGOO3cdUIU",
+   "title": "รายการ Good Health Good Doctor : ตอนที่ 4 โรคแพนิค",
+   "desc": "",
+   "duration": 301,
+   "views": 2600,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "CwtFVwXtjfc",
+   "title": "รายการ Good health Good doctor : ตอนที่ 3 โรคตาเหล่",
+   "desc": "",
+   "duration": 374,
+   "views": 614,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "0oLVe8GzhCE",
+   "title": "รายการ Good health Good doctor : ตอนที่ 2 มะเร็งปากมดลูก",
+   "desc": "",
+   "duration": 248,
+   "views": 303,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
+  },
+  {
+   "id": "i1BIu5qg4f0",
+   "title": "รายการ Good health Good Doctor : ตอนที่ 1 โรคนิ้วล็อค",
+   "desc": "",
+   "duration": 421,
+   "views": 2500,
+   "published": "",
+   "live": false,
+   "ch": "WUH_hospital Channel",
+   "date_tried": false
   }
  ],
- "sources_hash": "0b43315d6682",
- "sources_status": {}
+ "sources_hash": "7e75a865ef11",
+ "sources_status": {
+  "https://www.youtube.com/playlist?list=PLlFo5u6jkDu5Y2YzuEAZ749OLECWQwzAb": {
+   "ok": true,
+   "name": "Good health good doctor",
+   "count": 33
+  }
+ }
 }

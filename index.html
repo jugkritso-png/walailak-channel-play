@@ -415,6 +415,18 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 .plw.islive #ptm{color:#fff;font-weight:600}
 .plw.err .end{display:flex}.plw.err .big,.plw.err .ctl{display:none}
 @media(max-width:700px){.livehero{grid-template-columns:minmax(0,1fr)}}
+
+/* bigger touch targets */
+.logo{min-height:44px}
+.hdots{gap:0}.hdots button{position:relative;width:24px;height:24px;background:none!important;display:grid;place-items:center}
+.hdots button::before{content:"";width:8px;height:8px;border-radius:8px;background:#ffffff55;transition:.3s}
+.hdots button.on::before{width:28px;background:var(--acc)}.hdots button.on{width:40px}
+.sh a{display:inline-flex;align-items:center;min-height:40px;padding:0 4px}
+
+/* audit fixes */
+.htxt h1{line-height:1.3;padding-bottom:.12em}
+@media(max-width:860px){.page{padding-top:132px}}
+@media(max-width:400px){.cr [data-pl=back],.cr [data-pl=fwd]{display:none}.cr time{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -583,7 +595,7 @@ function heroTxt(){
   const t=$('htxt');if(!t)return;const v=findAny(HERO[hi]);if(!v)return;
   document.querySelectorAll('.slide').forEach((s,i)=>s.classList.toggle('on',i===hi));
   const yr=v.pub?(+v.pub.slice(0,4)+543):'';
-  t.innerHTML=`${v.liveNow?'<span class="np lv">● กำลังถ่ายทอดสด</span>':isLive(v)?'<span class="np lv">● LIVE ย้อนหลัง</span>':`<span class="np">${hi===0?'ตอนใหม่':'แนะนำ'}</span>`}<h1>${esc(v.sh||v.t)}</h1><div class="mt"><span>${esc(SHORT[v.c]||'Walailak Channel')}</span>${yr?`<span>${yr}</span>`:''}${v.dur?`<span>${durS(v.dur)}</span>`:''}${v.views?`<span>${views(v.views)}</span>`:''}</div><p>${esc(v.d)}</p>
+  t.innerHTML=`${v.liveNow?'<span class="np lv">● กำลังถ่ายทอดสด</span>':isLive(v)?'<span class="np lv">● LIVE ย้อนหลัง</span>':`<span class="np">${hi===0?'ตอนใหม่':'แนะนำ'}</span>`}<h1>${esc((t=>t.length>64?t.slice(0,62).replace(/\s+\S*$/,'')+'…':t)(v.sh||v.t))}</h1><div class="mt"><span>${esc(SHORT[v.c]||'Walailak Channel')}</span>${yr?`<span>${yr}</span>`:''}${v.dur?`<span>${durS(v.dur)}</span>`:''}${v.views?`<span>${views(v.views)}</span>`:''}</div><p>${esc(v.d)}</p>
   <div class="cta"><button class="btn acc" data-v="${v.id}" data-auto="1"><span class="pc-ic">${PLAY}</span> เล่นเลย</button><button class="btn gr" data-my="${v.id}">${mine.includes(v.id)?CHECK:PLUS} รายการของฉัน</button></div>`;
   $('hdots').innerHTML=HERO.map((_,i)=>`<button data-h="${i}" class="${i===hi?'on':''}" aria-label="ไฮไลต์ที่ ${i+1}"></button>`).join('');
 }
@@ -705,7 +717,7 @@ function detList(item){const pls=(item.cats||[item.c]).filter(i=>CATS[i]);
 function tabBody(item){return dtab==='sim'?simList(item):dtab==='det'?detList(item):epList(item)}
 function open(item,live,auto){
   cur=item;dtab='ep';
-  if(!live&&item&&!item.hls){try{history.replaceState(null,'',location.pathname+'?v='+item.id+location.hash)}catch(_){}}
+  try{const u=location.pathname+(!live&&item&&!item.hls?'?v='+item.id:'')+location.hash,st={v:item.id||'live'};(history.state&&history.state.v)?history.replaceState(st,'',u):history.pushState(st,'',u)}catch(_){}
   if(live){
     const n=nowProg(item);
     $('stage').innerHTML=`<div class="poster"><div style="position:absolute;inset:0;background:${item.bg}"></div></div><a class="gplay" href="${item.url}" target="_blank" rel="noopener" aria-label="ดูสด">${PLAY}</a>`;
@@ -732,7 +744,7 @@ document.addEventListener('click',e=>{
   if(d.my2){mine=mine.includes(d.my2)?mine.filter(x=>x!==d.my2):[...mine,d.my2];store.set('mine',mine);g.classList.toggle('on');toast(mine.includes(d.my2)?'เพิ่มในรายการของฉันแล้ว':'นำออกจากรายการของฉัน');return}
   if(d.share){const url=location.origin+location.pathname+'?v='+cur.id;if(navigator.share){navigator.share({title:cur.t,url}).catch(()=>{})}else{navigator.clipboard.writeText(url).then(()=>toast('คัดลอกลิงก์แล้ว'),()=>toast(url))}}
 });
-function shut(){try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}killPlayer();$('stage').innerHTML='';M.classList.remove('open');document.body.style.overflow='';render()}
+function shut(fromPop){if(!fromPop&&history.state&&history.state.v){history.back();return}try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}killPlayer();$('stage').innerHTML='';M.classList.remove('open');document.body.style.overflow='';render()}
 function onScroll(){$('top').classList.toggle('solid',scrollY>30||route()!=='home')}
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
 document.addEventListener('load',e=>{const i=e.target;if(i.tagName==='IMG'&&i.naturalWidth<200&&/maxres/.test(i.src))i.src=i.src.replace('maxresdefault','hqdefault')},true);
@@ -741,7 +753,7 @@ document.addEventListener('click',e=>{
   if(d.my){mine=mine.includes(d.my)?mine.filter(x=>x!==d.my):[...mine,d.my];store.set('mine',mine);const on=mine.includes(d.my);if(t.closest('.acts')){t.innerHTML=(on?IC2.check:IC2.plus)+'รายการของฉัน';t.classList.toggle('on',on)}else t.innerHTML=(on?CHECK:PLUS)+' รายการของฉัน';toast(on?'เพิ่มในรายการของฉันแล้ว':'นำออกจากรายการของฉัน');return}
   if(d.s){const row=t.parentElement.querySelector('.row');row.scrollBy({left:row.clientWidth*.85*d.s,behavior:'smooth'});return}
   if(d.r){if(d.r==='browse')cat=-1;if(location.hash==='#'+d.r)render();else location.hash=d.r;scrollTo(0,0);return}
-  if(d.cat!==undefined){e.preventDefault();if(M.classList.contains('open'))shut();cat=+d.cat;shown=48;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
+  if(d.cat!==undefined){e.preventDefault();if(M.classList.contains('open'))shut(true);cat=+d.cat;shown=48;if(route()==='browse')render();else location.hash='browse';scrollTo(0,0);return}
   if(d.h){hi=+d.h;clearInterval(heroT);heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);return}
   if(d.v){if(M.classList.contains('open')){killPlayer();$('stage').innerHTML=''}open(findAny(d.v),false,!!d.auto||M.classList.contains('open'));return}
   if(d.c!==undefined){open(CH[+d.c],true);return}
@@ -752,6 +764,7 @@ addEventListener('hashchange',()=>{shown=48});
 M.addEventListener('click',e=>{if(e.target===M)shut()});
 document.addEventListener('keydown',e=>{if(M.classList.contains('open')&&e.key==='Escape'){const w=$('plw');if(w&&w.classList.contains('pfs')){w.classList.remove('pfs');return}if(!document.fullscreenElement)shut()}});
 addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('popstate',()=>{const v=history.state&&history.state.v;if(M.classList.contains('open')&&!v)shut(true);else if(v&&v!=='live'&&!M.classList.contains('open')){const it=findAny(v);if(it)open(it,false)}});
 addEventListener('scroll',onScroll,{passive:true});
 render();
 const want=new URLSearchParams(location.search).get('v');

@@ -196,6 +196,7 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
 .steps b{color:#fff;font-weight:600}
 
 .srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--s2)}
+.gtop{display:grid;grid-template-columns:20px 72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.gtop>span{color:var(--mute);font-size:13px}
 .srow.main{background:transparent;padding:4px 0;grid-template-columns:44px minmax(0,1fr) auto}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 17px Prompt;background:linear-gradient(135deg,#ff8a3d,#e2620f)}
 .av.pl{border-radius:12px;background:#ffffff14;color:var(--acc)}
@@ -338,6 +339,22 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
       <div class="list" id="evList"></div>
     </section>
 
+    <!-- analytics -->
+    <section class="pg" id="pg-stat">
+      <div class="ph"><div><h1>สถิติผู้ชม</h1><p>นับจำนวนคนเข้าแอปและคลิปที่ถูกเปิดดูในแอปนี้ ผ่าน GoatCounter ซึ่งใช้ฟรีและไม่เก็บข้อมูลส่วนตัวหรือคุกกี้ของผู้ชม (ยอดวิวบน YouTube แยกต่างหาก)</p></div></div>
+      <div id="gcBody"></div>
+      <div class="card"><h3>ตั้งค่าการนับสถิติ</h3><p class="sub">ใส่ชื่อเว็บไซต์ที่ตั้งไว้ตอนสมัคร GoatCounter แล้วกด "เผยแพร่" แอปจะเริ่มนับภายใน 1–2 นาที เว้นว่าง = ปิดการนับ</p>
+        <label class="f" for="gcIn">ชื่อเว็บไซต์ใน GoatCounter <span class="cnt">เช่น wuplay หรือ wuplay.goatcounter.com</span></label>
+        <input class="inp" id="gcIn" placeholder="wuplay" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="err" id="gcErr"></p></div>
+      <div class="card"><h3>วิธีสมัคร (ทำครั้งเดียว ประมาณ 3 นาที)</h3>
+        <ol class="steps">
+          <li><span>เข้า <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com/signup</a> ช่อง <b>Code</b> ตั้งชื่อสั้นๆ เช่น <b>wuplay</b> แล้วใส่อีเมลและรหัสผ่านของหน่วยงาน</span></li>
+          <li><span>ยืนยันอีเมลที่ GoatCounter ส่งมา</span></li>
+          <li><span>ในหน้า GoatCounter ไปที่ <b>Settings</b> → เปิด <b>Allow adding visitor counts on your website</b> แล้วกด Save (เพื่อให้หลังบ้านนี้แสดงตัวเลขได้)</span></li>
+          <li><span>กลับมาใส่ชื่อในช่องด้านบน แล้วกด <b>เผยแพร่</b></span></li>
+        </ol></div>
+    </section>
+
     <!-- history -->
     <section class="pg" id="pg-hist">
       <div class="ph"><div><h1>ประวัติการเปลี่ยนแปลง</h1><p>ทุกครั้งที่เผยแพร่ ระบบเก็บสำเนาการตั้งค่าไว้ เลือกเวอร์ชันเก่าเพื่อดูในตัวอย่าง แล้วกด "เผยแพร่" ถ้าต้องการกู้คืน</p></div></div>
@@ -389,12 +406,12 @@ const OWNER='jugkritso-png',REPO='walailak-channel-play',PATH='config.json';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',src:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',src:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/>',stat:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ico=(k,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const SV={grip:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'};
-const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['sched','ตารางถ่ายทอดสด'],['hist','ประวัติ'],['conn','การเชื่อมต่อ']];
+const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['sched','ตารางถ่ายทอดสด'],['stat','สถิติผู้ชม'],['hist','ประวัติ'],['conn','การเชื่อมต่อ']];
 
 let SST={},token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],byId={},pos={},cfg=null,orig='',page='home',updated='',pk=null,plFilter='all';
 const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{},sources:{channels:[],playlists:[]},schedule:[]});
@@ -415,7 +432,7 @@ async function load(){
   if(!cfg)cfg=await fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   norm();orig=JSON.stringify(cfg);drawAll();
 }
-function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources);cfg.schedule=Array.isArray(cfg.schedule)?cfg.schedule:[];cfg.site=typeof cfg.site==='string'?cfg.site:''}
+function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources);cfg.schedule=Array.isArray(cfg.schedule)?cfg.schedule:[];cfg.site=typeof cfg.site==='string'?cfg.site:'';cfg.analytics=Object.assign({goatcounter:''},cfg.analytics)}
 const pc=id=>cfg.playlists[id]||{};
 const setPc=(id,patch)=>{const c=Object.assign({},pc(id),patch);for(const k of Object.keys(c))if(c[k]===''||c[k]==null||(k==='hidden'&&!c[k])||(k==='home'&&c[k]===true))delete c[k];if(Object.keys(c).length)cfg.playlists[id]=c;else delete cfg.playlists[id]};
 const fresh=p=>Math.min(...p.videos.map(id=>pos[id]??1e9));
@@ -431,25 +448,26 @@ function changes(){const o=JSON.parse(orig),n=[];
   if(JSON.stringify(o.playlists)!==JSON.stringify(cfg.playlists))n.push('หมวดรายการ');
   if(JSON.stringify(o.sources||{channels:[],playlists:[]})!==JSON.stringify(cfg.sources))n.push('แหล่งวิดีโอ');
   if(JSON.stringify(o.schedule||[])!==JSON.stringify(cfg.schedule))n.push('ตารางถ่ายทอดสด');
-  if((o.site||'')!==cfg.site)n.push('ชื่อเว็บไซต์');return n}
+  if((o.site||'')!==cfg.site)n.push('ชื่อเว็บไซต์');
+  if(((o.analytics||{}).goatcounter||'')!==cfg.analytics.goatcounter)n.push('สถิติผู้ชม');return n}
 function changed(scrollKey){const c=changes();$('bar').classList.toggle('on',c.length>0);$('chg').innerHTML=c.length?(innerWidth<820?`แก้ไข <b>${c.length} ส่วน</b> ยังไม่เผยแพร่`:`แก้ไข <b>${c.join(' · ')}</b> ยังไม่เผยแพร่`):'';$('saveBtn').disabled=!c.length;drawNav();preview(scrollKey)}
 
 /* ---------- navigation ---------- */
-function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):k==='src'?1+cfg.sources.channels.length+cfg.sources.playlists.length:k==='sched'?(cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length||''):''}
-function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ',src:'แหล่งวิดีโอ',sched:'ตารางถ่ายทอดสด'};
+function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):k==='src'?1+cfg.sources.channels.length+cfg.sources.playlists.length:k==='stat'?(cfg.analytics.goatcounter?'เปิด':''):k==='sched'?(cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length||''):''}
+function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ',src:'แหล่งวิดีโอ',sched:'ตารางถ่ายทอดสด',stat:'สถิติผู้ชม'};
   $('side').innerHTML=PAGES.map(([k,t])=>`<button class="nv${k===page?' on':''}" data-go="${k}">${ico(k)}${t}${ch.includes(map[k])?'<span class="dot" title="มีการแก้ไข"></span>':count(k)!==''?`<em>${count(k)}</em>`:''}</button>`).join('')+`<div class="foot">อัปเดตรายการจากช่อง<br>${esc(updated)}</div>`;
   $('mtabs').innerHTML=PAGES.filter(p=>['home','notice','hero','sched','pl'].includes(p[0])).map(([k,t])=>`<button data-go="${k}" class="${k===page?'on':''}">${ico(k,22)}${t}</button>`).join('')}
-function go(k){page=k;if(k==='hist')drawHist();document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl',sched:'sched'}[k])}
+function go(k){page=k;if(k==='hist')drawHist();if(k==='stat')drawGc();document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl',sched:'sched'}[k])}
 
 /* ---------- pages ---------- */
-function drawAll(){drawSite();drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
+function drawAll(){drawGcIn();drawSite();drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
 function drawConn(){const on=!!token;$('cpill').textContent=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('cpill').className='pill '+(on?'ok':'warn');
   $('connBox').innerHTML=on?'':`<div class="conn">${ico('conn',22)}<div><b>ยังไม่ได้เชื่อมต่อ · แก้ไขและดูตัวอย่างได้ แต่ยังเผยแพร่ไม่ได้</b>ใช้เวลา 2 นาที ทำครั้งเดียว</div><button class="btn acc" data-go="conn">เชื่อมต่อ</button></div>`;
   $('connCard').innerHTML=on?`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill ok">เชื่อมต่อแล้ว</span><span style="color:var(--mute);flex:1">พร้อมเผยแพร่การแก้ไขไปยังแอป</span><button class="btn gr" id="outBtn">ออกจากระบบ</button></div>`
    :`<h3>วางโทเค็น GitHub</h3><p class="sub">ยังไม่มีโทเค็น ดูวิธีสร้างด้านล่าง</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" type="password" id="tok" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px"><button class="btn acc" id="conBtn">เชื่อมต่อ</button></div>`}
 function drawStats(){const vis=PL.filter(p=>!pc(p.id).hidden).length,det=V.filter(v=>v.detailed||v.desc).length;
   $('stats').innerHTML=[['คลิปทั้งหมด',V.length.toLocaleString('th-TH'),'จากช่อง Walailak Channel'],['หมวดที่แสดง',vis+' / '+PL.length,'Playlist บน YouTube'],['แบนเนอร์',cfg.hero.length||'อัตโนมัติ',cfg.hero.length?'คลิปที่เลือกเอง':'5 คลิปล่าสุด'],['แหล่งวิดีโอ',1+cfg.sources.channels.length+cfg.sources.playlists.length,'ช่องหลัก + ช่อง/Playlist ที่เพิ่ม']].map(([a,b,c])=>`<div class="st"><small>${a}</small><b>${b}</b><i>${c}</i></div>`).join('');
-  $('tasks').innerHTML=[['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`],['sched','ตารางถ่ายทอดสด','ลงตารางล่วงหน้า แสดงบนหน้าแรกพร้อมนับถอยหลัง',(()=>{const n=cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length;return n?`กำลังจะมาถึง ${n} รายการ`:'ยังไม่มีรายการ'})()],['hist','ประวัติการเปลี่ยนแปลง','ดูว่าแก้อะไรเมื่อไร และกู้คืนเวอร์ชันเก่าได้','เก็บทุกครั้งที่เผยแพร่'],['src','แหล่งวิดีโอ','เพิ่มช่อง YouTube อื่น หรือ Playlist ใดก็ได้',cfg.sources.channels.length+cfg.sources.playlists.length?`เพิ่มแล้ว ${cfg.sources.channels.length} ช่อง · ${cfg.sources.playlists.length} Playlist`:'ใช้ช่องหลักอย่างเดียว']].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
+  $('tasks').innerHTML=[['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`],['sched','ตารางถ่ายทอดสด','ลงตารางล่วงหน้า แสดงบนหน้าแรกพร้อมนับถอยหลัง',(()=>{const n=cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length;return n?`กำลังจะมาถึง ${n} รายการ`:'ยังไม่มีรายการ'})()],['stat','สถิติผู้ชม','จำนวนผู้ชมและคลิปยอดนิยมในแอป',cfg.analytics.goatcounter?'เปิดอยู่ · '+cfg.analytics.goatcounter:'ยังไม่เปิด · ตั้งค่าใน 3 นาที'],['hist','ประวัติการเปลี่ยนแปลง','ดูว่าแก้อะไรเมื่อไร และกู้คืนเวอร์ชันเก่าได้','เก็บทุกครั้งที่เผยแพร่'],['src','แหล่งวิดีโอ','เพิ่มช่อง YouTube อื่น หรือ Playlist ใดก็ได้',cfg.sources.channels.length+cfg.sources.playlists.length?`เพิ่มแล้ว ${cfg.sources.channels.length} ช่อง · ${cfg.sources.playlists.length} Playlist`:'ใช้ช่องหลักอย่างเดียว']].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
 function drawNotice(){$('nOn').checked=!!cfg.notice.on;$('nText').value=cfg.notice.text;$('nUrl').value=cfg.notice.url;$('nCnt').textContent=cfg.notice.text.length+'/140';$('fTitle').value=cfg.featured.title;$('fCnt').textContent=cfg.featured.title.length+'/60'}
 const listOf=k=>k==='hero'?cfg.hero:cfg.featured.ids;
 function drawList(k){const ids=listOf(k),el=$(k==='hero'?'heroList':'featList');
@@ -623,6 +641,27 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-hist
 
 /* ---------- site address for share links ---------- */
 const autoSite=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+/* ---------- analytics ---------- */
+const gcCode=()=>cfg.analytics.goatcounter;
+function drawGcIn(){$('gcIn').value=gcCode()}
+$('gcIn').addEventListener('input',e=>{let v=e.target.value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.goatcounter\.com.*$/,'').replace(/\/.*$/,'');const err=$('gcErr');
+  if(v&&!/^[a-z0-9][a-z0-9-]{1,49}$/.test(v)){err.textContent='ใช้ได้เฉพาะ a–z ตัวเลข และขีด - อย่างน้อย 2 ตัว';return}
+  err.textContent='';cfg.analytics.goatcounter=v;changed();if(page==='stat')drawGc()});
+let gcSeq=0;
+async function gcCount(code,path){const r=await fetch(`https://${code}.goatcounter.com/counter/${encodeURIComponent(path)}.json`);if(r.status===404)return 0;if(!r.ok)throw r.status;const j=await r.json();return +String(j.count||'0').replace(/[^\d]/g,'')}
+async function drawGc(){const el=$('gcBody'),code=gcCode(),live=((JSON.parse(orig).analytics||{}).goatcounter||'')===code,seq=++gcSeq;
+  if(!code){el.innerHTML='<div class="empty"><b>ยังไม่ได้เปิดการนับสถิติ</b>สมัคร GoatCounter ตามขั้นตอนด้านล่าง แล้วใส่ชื่อเว็บไซต์</div>';return}
+  const dash=`https://${code}.goatcounter.com/`;
+  const head=`<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px"><span class="pill ${live?'ok':'warn'}">${live?'กำลังนับ':'ยังไม่เผยแพร่'}</span><span style="color:var(--mute);flex:1;min-width:160px">${esc(code)}.goatcounter.com</span><a class="btn acc" href="${dash}" target="_blank" rel="noopener">เปิดแดชบอร์ดเต็ม ↗</a></div>`;
+  el.innerHTML=head+'<div class="empty">กำลังโหลดตัวเลข…</div>';
+  let total;try{total=await gcCount(code,'TOTAL')}catch(e){if(seq!==gcSeq)return;
+    el.innerHTML=head+`<div class="empty"><b>ยังอ่านตัวเลขไม่ได้</b>ตรวจว่าสะกดชื่อถูก และเปิด <b>Allow adding visitor counts on your website</b> ใน Settings ของ GoatCounter แล้ว · ดูสถิติได้เสมอที่แดชบอร์ดเต็ม</div>`;return}
+  if(seq!==gcSeq)return;
+  const ids=[...new Set([...cfg.hero,...cfg.featured.ids,...V.slice(0,24).map(v=>v.id)])].filter(id=>byId[id]).slice(0,36),cnt={};
+  el.innerHTML=head+`<div class="stats"><div class="st"><small>ผู้ชมทั้งหมด</small><b>${total.toLocaleString('th-TH')}</b><i>นับตั้งแต่เริ่มเปิดใช้</i></div><div class="st"><small>คลิปที่ตรวจ</small><b>${ids.length}</b><i>แบนเนอร์ แถวแนะนำ และคลิปล่าสุด</i></div></div><div class="empty" id="gcTop">กำลังนับยอดรายคลิป…</div>`;
+  for(let i=0;i<ids.length;i+=4){await Promise.all(ids.slice(i,i+4).map(id=>gcCount(code,'/v/'+id).then(n=>cnt[id]=n,()=>cnt[id]=0)));if(seq!==gcSeq)return}
+  const top=ids.filter(id=>cnt[id]>0).sort((a,b)=>cnt[b]-cnt[a]).slice(0,15),mx=Math.max(1,...top.map(id=>cnt[id]));
+  $('gcTop').outerHTML=`<div class="card"><h3>คลิปที่ถูกเปิดดูในแอปมากที่สุด</h3><p class="sub">ตัวเลขอาจช้ากว่าจริงได้ถึง 4 ชั่วโมง · ดูทุกคลิป ช่วงเวลา และช่องทางที่มาได้ในแดชบอร์ดเต็ม</p>${top.length?top.map((id,i)=>`<div class="gtop"><span>${i+1}</span>${thumb(id)}<div style="flex:1;min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(byId[id].title)}</b><div style="height:6px;border-radius:3px;background:var(--s3);margin-top:6px"><div style="height:100%;width:${cnt[id]/mx*100}%;background:var(--acc);border-radius:3px"></div></div></div><b style="min-width:56px;text-align:right">${cnt[id].toLocaleString('th-TH')}</b></div>`).join(''):'<div class="empty">ยังไม่มีการเปิดดูคลิปที่ตรวจ</div>'}</div>`}
 function drawSite(){$('siteIn').value=cfg.site||'';const eff=cfg.site||autoSite();$('siteNow').textContent=eff.replace(/^https?:\/\//,'')+'v/…';$('siteSrc').textContent=cfg.site?'กำหนดเองในหลังบ้าน':'ตรวจอัตโนมัติจากที่อยู่ของเว็บนี้'}
 $('siteIn').addEventListener('input',e=>{const v=e.target.value.trim(),err=$('siteErr');err.textContent='';
   if(v&&!/^(https?:\/\/)?[a-z0-9.-]+\.[a-z]{2,}(\/[\w.\-\/]*)?$/i.test(v)){err.textContent='รูปแบบไม่ถูกต้อง ตัวอย่าง: https://play.wu.ac.th';return}

@@ -803,12 +803,19 @@ function openShare(it){const url=shareUrl(it),t=it.t||it.name||'Walailak Channel
 function closeShare(){$('shs').classList.remove('on')}
 document.addEventListener('click',e=>{const ov=$('shs');if(!ov||!ov.classList.contains('on'))return;
   if(e.target===ov||e.target.closest('[data-shx]')){closeShare();return}
-  if(e.target.closest('[data-shcopy]')){const u=ov._url;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('คัดลอกลิงก์แล้ว'),()=>{const i=ov.querySelector('.shl input');i.select();toast('กดค้างที่ลิงก์เพื่อคัดลอก')});return}
+  if(e.target.closest('[data-shcopy]')){gc('share-copy','แชร์: '+(ov._t||''),true);const u=ov._url;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('คัดลอกลิงก์แล้ว'),()=>{const i=ov.querySelector('.shl input');i.select();toast('กดค้างที่ลิงก์เพื่อคัดลอก')});return}
   if(e.target.closest('[data-shmore]')){navigator.share({title:ov._t,text:ov._t,url:ov._url}).then(closeShare).catch(()=>{});return}
-  if(e.target.closest('.shg a'))setTimeout(closeShare,300)});
+  const sa=e.target.closest('.shg a');if(sa){gc('share-'+(sa.textContent.trim()||'link'),'แชร์: '+(ov._t||''),true);setTimeout(closeShare,300)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('shs')?.classList.contains('on')){e.stopImmediatePropagation();closeShare()}},true);
+/* สถิติผู้ชม (GoatCounter) – เปิดเมื่อหลังบ้านใส่ชื่อเว็บไซต์ไว้ ไม่ใช้คุกกี้ */
+let GCQ=[],GCON=false;
+function gc(path,title,ev){if(!GCON)return;const d={path,title:title||'',event:!!ev};if(window.goatcounter&&goatcounter.count){try{goatcounter.count(d)}catch(_){}}else GCQ.push(d)}
+function gcInit(){const code=String((CFG.analytics&&CFG.analytics.goatcounter)||'').trim().toLowerCase();
+  if(!/^[a-z0-9][a-z0-9-]{1,49}$/.test(code)||location.protocol!=='https:'||/claude/.test(location.hostname))return;
+  GCON=true;window.goatcounter={no_onload:true,allow_local:false};const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://'+code+'.goatcounter.com/count';
+  s.onload=()=>{const q=GCQ;GCQ=[];q.forEach(d=>{try{goatcounter.count(d)}catch(_){}})};document.head.appendChild(s)}
 function open(item,live,auto){
-  cur=item;dtab='ep';
+  cur=item;dtab='ep';gc(live?'/live/'+(item.id||''):'/v/'+item.id,item.t||item.name||'');
   try{const u=location.pathname+(!live&&item&&!item.hls?'?v='+item.id:'')+location.hash,st={v:item.id||'live'};(history.state&&history.state.v)?history.replaceState(st,'',u):history.pushState(st,'',u)}catch(_){}
   if(live){
     const n=nowProg(item);
@@ -861,7 +868,7 @@ document.addEventListener('click',e=>{if(e.target.id==='more'){const y=scrollY;s
 addEventListener('hashchange',()=>{shown=48});
 M.addEventListener('click',e=>{if(e.target===M)shut()});
 document.addEventListener('keydown',e=>{if(M.classList.contains('open')&&e.key==='Escape'){const w=$('plw');if(w&&w.classList.contains('pfs')){w.classList.remove('pfs');return}if(!document.fullscreenElement)shut()}});
-addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{render();scrollTo(0,0);gc('/'+(route()==='home'?'':route()),document.title)});
 addEventListener('popstate',()=>{const v=history.state&&history.state.v;if(M.classList.contains('open')&&!v)shut(true);else if(v&&v!=='live'&&!M.classList.contains('open')){const it=findAny(v);if(it)open(it,false)}});
 addEventListener('scroll',onScroll,{passive:true});
 render();
@@ -871,7 +878,7 @@ Promise.all([
  fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),
  fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([j,l,c])=>{
-  CFG=c||{};
+  CFG=c||{};gcInit();if(!want)gc('/'+(route()==='home'?'':route()),document.title);
   if(j&&j.videos&&j.videos.length)applyData(j);
   if(l&&l.items){LIVE=l.items;if(liveNow().length)HERO=[...liveNow().map(v=>v.id),...HERO].slice(0,6)}
   hi=0;if(!M.classList.contains('open'))render();

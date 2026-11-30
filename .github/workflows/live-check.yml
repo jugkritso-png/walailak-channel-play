@@ -13,9 +13,11 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write
 
+# คิวแยกจากการดึงคลิป: GitHub เก็บงานรอได้คิวละ 1 งาน ถ้าใช้คิวเดียวกัน งานดึงคลิปที่รออยู่จะถูกยกเลิก
 concurrency:
-  group: sync-videos
+  group: live-check
   cancel-in-progress: false
 
 jobs:
@@ -49,3 +51,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: Backup trigger for the hourly clip sync
+        # GitHub ข้ามรอบตามเวลาได้เมื่อคิวแน่น: ถ้าคลิปไม่ได้อัปเดตเกิน 75 นาที ให้สั่งดึงคลิปเลย
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          AGE=$(python3 -c "import json,datetime as d;u=d.datetime.strptime(json.load(open('videos.json'))['updated'],'%Y-%m-%d %H:%M').replace(tzinfo=d.timezone(d.timedelta(hours=7)));print(int((d.datetime.now(d.timezone.utc)-u).total_seconds()//60))" 2>/dev/null || echo 0)
+          echo "videos.json age: ${AGE} min"
+          if [ "$AGE" -gt 75 ]; then
+            RUNNING=$(gh api "repos/${{ github.repository }}/actions/workflows/sync-videos.yml/runs?per_page=5" --jq '[.workflow_runs[]|select(.status!="completed")]|length' || echo 0)
+            if [ "$RUNNING" = "0" ]; then gh api -X POST "repos/${{ github.repository }}/actions/workflows/sync-videos.yml/dispatches" -f ref=main && echo "dispatched clip sync"; else echo "clip sync already running"; fi
+          fi

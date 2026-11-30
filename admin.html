@@ -503,7 +503,7 @@ function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แ
 function go(k){page=k;if(k==='hist')drawHist();if(k==='stat')drawGc();document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl',sched:'sched',live:'live'}[k])}
 
 /* ---------- pages ---------- */
-function drawAll(){drawAlerts();drawSys();drawLive();drawGcIn();drawSite();drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
+function drawAll(){drawAlerts();drawSys();setTimeout(autoSync,0);drawLive();drawGcIn();drawSite();drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
 function drawConn(){const on=!!token;$('cpill').textContent=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('cpill').className='pill '+(on?'ok':'warn');
   $('connBox').innerHTML=on?'':`<div class="conn">${ico('conn',22)}<div><b>ยังไม่ได้เชื่อมต่อ · แก้ไขและดูตัวอย่างได้ แต่ยังเผยแพร่ไม่ได้</b>ใช้เวลา 2 นาที ทำครั้งเดียว</div><button class="btn acc" data-go="conn">เชื่อมต่อ</button></div>`;
   $('connCard').innerHTML=on?`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill ok">เชื่อมต่อแล้ว</span><span style="color:var(--mute);flex:1">พร้อมเผยแพร่การแก้ไขไปยังแอป</span><button class="btn gr" id="outBtn">ออกจากระบบ</button></div>`
@@ -774,7 +774,13 @@ async function pollSync(){clearTimeout(SYNCT);if(!SYNC)return;await loadRuns();
   if(Date.now()-SYNC.t0>12*6e4){SYNC=null;toast('ยังไม่เห็นผลการซิงก์ ลองกดตรวจใหม่ภายหลัง','bad')}else SYNCT=setTimeout(pollSync,8000);drawSys()}
 $('sysRef').addEventListener('click',async()=>{const b=$('sysRef');b.disabled=true;b.textContent='กำลังตรวจ…';
   LIVEJ=await fetch('live.json',{cache:'no-cache'}).then(r=>r.ok?r.json():LIVEJ).catch(()=>LIVEJ);await loadRuns();drawSys();drawAlerts();b.disabled=false;b.textContent='ตรวจใหม่'});
-loadRuns().then(()=>{drawSys();const r=lastRun('sync-videos');if(r&&r.status!=='completed'&&!SYNC){SYNC={t0:new Date(r.created_at).getTime(),msg:'กำลังซิงก์…'};pollSync()}});
+/* ซ่อมเอง: เปิดหลังบ้านแล้วพบว่าคลิปไม่ได้อัปเดตเกิน 90 นาที (GitHub ข้ามรอบ) → สั่งซิงก์ให้อัตโนมัติ ไม่เกินครั้งละ 30 นาที */
+let AUTOD=false;
+async function autoSync(){if(AUTOD||!cfg||!updated)return;AUTOD=true;if(RUNS===null)await loadRuns();drawSys();
+  const r=lastRun('sync-videos');if(r&&r.status!=='completed'){if(!SYNC){SYNC={t0:new Date(r.created_at).getTime(),msg:'กำลังซิงก์…'};pollSync()}return}
+  const up=tparse(updated),last=+(ls.get('wuadmin-autosync')||0);
+  if(token&&up&&Date.now()-up.getTime()>90*6e4&&Date.now()-last>30*6e4&&!SYNC){ls.set('wuadmin-autosync',String(Date.now()));toast('คลิปไม่ได้อัปเดตมานาน กำลังดึงคลิปล่าสุดให้อัตโนมัติ');syncNow()}}
+loadRuns().then(()=>{drawSys();autoSync()});
 setInterval(()=>{if(page==='home'&&!SYNC&&!document.hidden)loadRuns().then(drawSys)},120000);
 
 /* ---------- analytics ---------- */

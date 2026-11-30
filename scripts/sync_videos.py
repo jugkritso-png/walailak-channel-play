@@ -33,13 +33,14 @@ def details(vid):
 
 
 API_STATE = {"state": "unused" if API_KEY else "none", "error": ""}
+API_GONE = set()  # คลิปที่ API บอกว่าเป็นส่วนตัว หรือไม่พบแล้ว (ถูกลบ/ปิด)
 
 
 def api_details(ids):
     """รายละเอียดผ่าน YouTube Data API (ถ้าตั้ง YOUTUBE_API_KEY ไว้) ครั้งละ 50 คลิป"""
     out = {}
     for i in range(0, len(ids), 50):
-        q = urllib.parse.urlencode({"part": "snippet,statistics,contentDetails", "id": ",".join(ids[i:i + 50]), "key": API_KEY})
+        q = urllib.parse.urlencode({"part": "snippet,statistics,contentDetails,status", "id": ",".join(ids[i:i + 50]), "key": API_KEY})
         try:
             data = json.loads(urllib.request.urlopen(f"https://www.googleapis.com/youtube/v3/videos?{q}", timeout=30).read())
         except Exception as e:  # noqa: BLE001
@@ -52,7 +53,12 @@ def api_details(ids):
             API_STATE.update(state="error", error=msg[:200])
             break
         API_STATE.update(state="ok", error="")
+        got = {it["id"] for it in data.get("items", [])}
+        API_GONE.update(x for x in ids[i:i + 50] if x not in got)
         for it in data.get("items", []):
+            if (it.get("status") or {}).get("privacyStatus") == "private":
+                API_GONE.add(it["id"])
+                continue
             sn, st = it.get("snippet", {}), it.get("statistics", {})
             out[it["id"]] = {"description": sn.get("description", ""), "upload_date": (sn.get("publishedAt") or "")[:10].replace("-", ""),
                              "like_count": int(st.get("likeCount", 0) or 0), "view_count": int(st.get("viewCount", 0) or 0),
@@ -174,6 +180,15 @@ def live_main():
     print(f"live.json: {len(items)} live item(s), {len(ended)} ended")
 
 
+UNAVAILABLE = {"private", "needs_auth", "subscriber_only", "premium_only"}
+HIDDEN_TITLE = re.compile(r"^\[(private|deleted|unavailable) video\]$", re.I)
+
+
+def usable(e):
+    """ไม่เอาคลิปส่วนตัว/ถูกลบ/ต้องเป็นสมาชิก (yt-dlp บอกผ่าน availability หรือชื่อแบบ [Private video])"""
+    return e.get("availability") not in UNAVAILABLE and not HIDDEN_TITLE.match((e.get("title") or "").strip())
+
+
 def flat_full(url, limit=None):
     """อ่านรายการแบบ flat จาก URL ใดๆ คืน (ข้อมูลหัวรายการ, entries) หรือ (None, []) ถ้าไม่สำเร็จ"""
     cmd = ["yt-dlp", "--flat-playlist", "-J", "--no-warnings"] + (["--playlist-end", str(limit)] if limit else []) + [url]
@@ -183,7 +198,7 @@ def flat_full(url, limit=None):
             print(f"[{url}] yt-dlp failed: {r.stderr[-400:]}", file=sys.stderr)
             return None, []
         j = json.loads(r.stdout)
-        return j, [e for e in j.get("entries") or [] if e and e.get("id")]
+        return j, [e for e in j.get("entries") or [] if e and e.get("id") and usable(e)]
     except Exception as e:  # noqa: BLE001
         print(f"[{url}] error: {e}", file=sys.stderr)
         return None, []
@@ -397,6 +412,11 @@ def main():
     for p in pls:
         p["videos"] = [i for i in p["videos"] if i in known]
     pls = [p for p in pls if p["videos"]]
+    if API_GONE:  # ตัดคลิปส่วนตัว/ถูกลบที่ API ตรวจพบ ออกจากทุกรายการ
+        print(f"hidden (private or removed): {len(API_GONE)}")
+        result = [v for v in result if v["id"] not in API_GONE]
+        for p in pls:
+            p["videos"] = [x for x in p.get("videos", []) if x not in API_GONE]
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime("%Y-%m-%d %H:%M")
     added = [v["id"] for v in result if old and v["id"] not in old]
     recent = [{"id": i, "at": now} for i in added] + [x for x in (old_raw.get("recent_added") or []) if x.get("id") in known and x.get("id") not in added]

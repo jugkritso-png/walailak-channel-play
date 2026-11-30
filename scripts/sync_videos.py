@@ -56,7 +56,8 @@ def api_details(ids):
             sn, st = it.get("snippet", {}), it.get("statistics", {})
             out[it["id"]] = {"description": sn.get("description", ""), "upload_date": (sn.get("publishedAt") or "")[:10].replace("-", ""),
                              "like_count": int(st.get("likeCount", 0) or 0), "view_count": int(st.get("viewCount", 0) or 0),
-                             "tags": sn.get("tags") or [], "chapters": None}
+                             "tags": sn.get("tags") or [], "chapters": None,
+                             "lang": (sn.get("defaultAudioLanguage") or sn.get("defaultLanguage") or "").split("-")[0].lower()}
     return out
 
 
@@ -73,6 +74,8 @@ def apply_details(v, d):
         v["likes"] = int(d.get("like_count") or 0)
     if d.get("view_count"):
         v["views"] = int(d["view_count"])
+    if d.get("lang"):
+        v["lang"] = d["lang"]  # ภาษาเสียงจาก YouTube (th, en, …) ใช้แสดงป้ายภาษาเฉพาะเมื่อรู้จริง
     tags = [t for t in (d.get("tags") or []) if t][:12]
     if tags:
         v["tags"] = tags
@@ -295,7 +298,7 @@ def main():
                 "published": f.get("published") or prev.get("published") or "",
                 "live": e["id"] in live_ids or prev.get("live", False),
                 "date_tried": prev.get("date_tried", False),
-                **{k: prev[k] for k in ("likes", "tags", "chapters", "detailed") if k in prev},
+                **{k: prev[k] for k in ("likes", "tags", "chapters", "detailed", "lang") if k in prev},
             })
     else:
         # ดึงรายการเต็มไม่ได้: ใช้ของเดิม + เพิ่มคลิปใหม่จาก RSS
@@ -321,7 +324,7 @@ def main():
                        "views": int(e.get("view_count") or prev.get("views") or 0),
                        "published": f.get("published") or prev.get("published") or "",
                        "live": prev.get("live", False), "ch": ch_name, "date_tried": prev.get("date_tried", False),
-                       **{k: prev[k] for k in ("likes", "tags", "chapters", "detailed") if k in prev}})
+                       **{k: prev[k] for k in ("likes", "tags", "chapters", "detailed", "lang") if k in prev}})
         ids_now.add(e["id"])
     xchs, xpls = load_sources()
     for c in xchs:

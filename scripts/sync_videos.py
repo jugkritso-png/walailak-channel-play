@@ -205,23 +205,27 @@ def check_playable(result, old_raw, limit=2500):
     """ตรวจคลิปที่ยังไม่เคยตรวจหรือตรวจนานกว่า 7 วัน (ครั้งละไม่เกิน limit) คืน (ชุดที่ต้องซ่อน, บันทึกการตรวจ)"""
     today = datetime.date.today()
     checked = dict(old_raw.get("checked") or {})       # id -> วันที่ตรวจแล้วดูได้
-    blocked = dict(old_raw.get("blocked") or {})       # id -> [รหัส, วันที่ตรวจ]
+    blocked = dict(old_raw.get("blocked") or {})       # id -> [รหัส, วันที่ตรวจ, ชื่อคลิป]
+    for vid, b in blocked.items():                     # ข้อมูลเก่ายังไม่มีชื่อ: เติมจากรายการรอบนี้
+        if len(b) < 3:
+            blocked[vid] = [*b[:2], next((v.get("title", "") for v in result if v["id"] == vid), "")[:200]]
     def due(vid):
         d = checked.get(vid) or (blocked.get(vid) or [0, ""])[1]
-        try:
-            return (today - datetime.date.fromisoformat(d)).days >= 7
+        try:  # คลิปที่ซ่อนอยู่ตรวจซ้ำทุกวัน (แก้ที่ YouTube แล้วกลับมาเร็ว) คลิปปกติตรวจซ้ำทุก 7 วัน
+            return (today - datetime.date.fromisoformat(d)).days >= (1 if vid in blocked else 7)
         except Exception:  # noqa: BLE001
             return True
     todo = [v["id"] for v in result if due(v["id"])][:limit]
     with ThreadPoolExecutor(12) as ex:
         codes = dict(zip(todo, ex.map(oembed_code, todo)))
     bad_now = 0
+    titles = {v["id"]: v.get("title", "") for v in result}
     for vid, c in codes.items():
         if c == 200:
             checked[vid] = today.isoformat()
             blocked.pop(vid, None)
         elif c in (401, 403, 404):
-            blocked[vid] = [c, today.isoformat()]
+            blocked[vid] = [c, today.isoformat(), titles.get(vid, "")[:200]]
             checked.pop(vid, None)
             bad_now += 1
     known = {v["id"] for v in result}

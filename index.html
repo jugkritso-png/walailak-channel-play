@@ -847,6 +847,25 @@ const SHORTS=()=>{const s=V.filter(v=>v.short&&!v.hls);return s.length?s:V.filte
 const route=()=>ROUTES[location.hash.slice(1)]?location.hash.slice(1):'home';
 const TABI={shorts:'<path d="M14.5 3.3 7.8 7a4 4 0 0 0 .4 7.2l.9.4-.9.5a4 4 0 0 0 3.9 7l6.7-3.7a4 4 0 0 0-.4-7.2l-.9-.4.9-.5a4 4 0 0 0-3.9-7z"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>',home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',live:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>',browse:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',mine:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
 const srcF=()=>`<p class="src">วิดีโอจากช่อง YouTube <a href="${CHURL}" target="_blank" rel="noopener">Walailak Channel</a> ${UPDATED?` · อัปเดตรายการล่าสุด ${esc(UPDATED)}`:''}</p><footer class="foot"><b>Walailak Channel PLAY</b><span>ส่วนสื่อสารองค์กร มหาวิทยาลัยวลัยลักษณ์</span><span>222 ต.ไทยบุรี อ.ท่าศาลา จ.นครศรีธรรมราช 80160</span></footer>`;
+/* แถวบนหน้าแรก: ลำดับและการเปิด/ปิดตั้งได้ในหลังบ้าน (config.home) */
+const HOME_ROWS={
+  live:()=>(liveNow().length>1?`<section class="shelf"><div class="sh"><h2><span class="ldot"></span> กำลังถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="row">${liveNow().map(v=>lc(v)).join('')}</div></section>`:''),
+  shorts:()=>(SHORTS().length?shelf('Shorts',SHORTS().slice(0,16).map(v=>`<button class="sc" data-short="${v.id}" aria-label="${esc(v.t)}"><div class="th">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy"><b>${esc(v.t)}</b><small>${v.views?views(v.views):fmt(v.dur)}</small></div></button>`).join(''),'<a href="#shorts">ดูทั้งหมด ›</a>'):''),
+  cw:()=>(()=>{const cw=cwList();if(cw.length)return shelf('ดูต่อจากที่ค้าง',cw.map(cwc).join(''),`<small style="color:var(--dim)">${cw.length} คลิป</small>`);const done=rec.filter(v=>!v.hls).slice(0,10);return done.length?shelf('ดูล่าสุด',done.map(v=>lc(v)).join(''),'<a href="#mine">ทั้งหมด ›</a>'):''})(),
+  because:()=>becauseRows(),
+  sched:()=>(()=>{const sc=SCHED().filter(e=>e.t0-Date.now()<14*864e5).slice(0,3);return sc.length?`<section class="shelf"><div class="sh"><h2>ตารางถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="evs">${sc.map(evCard).join('')}</div></section>`:''})(),
+  feat:()=>(FEAT?shelf(esc(FEAT.title),FEAT.ids.map(id=>lc(byId(id))).join(''),''):''),
+  latest:()=>(LATEST.length?shelf('ล่าสุดจาก Walailak Channel',LATEST.map(v=>lc(v)).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):''),
+  top10:()=>shelf('Top 10 ใน Walailak Channel',TOP.map((id,i)=>`<div class="top10"><span class="n">${i+1}</span>${pc(byId(id))}</div>`).join('')),
+  picks:()=>shelf('รายการแนะนำ',PICK.map(id=>pc(byId(id))).join('')),
+  cats:()=>(window.__USED||CATS.map((_,i)=>i)).filter(i=>catList(i).length>=2&&!NOHOME.has(i)).slice(0,6).map(i=>shelf(esc(CATS[i]),catList(i).slice(0,20).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join(''),
+  allcats:()=>((window.__USED||[]).length>4?shelf('หมวดรายการทั้งหมด',(window.__USED).map(i=>{const l=catList(i);return `<button class="plc" data-cat="${i}"><div class="th">${pic(l[0])}${plBand(i,l.length)}</div><b>${esc(CATS[i])}</b></button>`}).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):'')
+};
+const HOME_NAMES={live:'กำลังถ่ายทอดสด (เมื่อมีหลายไลฟ์)',shorts:'Shorts',cw:'ดูต่อจากที่ค้าง',because:'เพราะคุณดู…',sched:'ตารางถ่ายทอดสด',feat:'แถวแนะนำพิเศษ',latest:'ล่าสุดจากช่อง',top10:'Top 10',picks:'รายการแนะนำ',cats:'หมวดรายการ (6 หมวด)',allcats:'หมวดรายการทั้งหมด'};
+function homeRows(){const order=Array.isArray(CFG.home)&&CFG.home.length?CFG.home:[];const seen=new Set(),out=[];
+  order.forEach(x=>{if(x&&HOME_ROWS[x.k]&&!seen.has(x.k)){seen.add(x.k);if(x.on!==false)out.push(x.k)}});
+  Object.keys(HOME_ROWS).forEach(k=>{if(!seen.has(k))out.push(k)});  // แถวใหม่ที่ยังไม่อยู่ในการตั้งค่า: แสดงต่อท้าย
+  return out.map(k=>{try{return HOME_ROWS[k]()}catch(e){return ''}}).join('')}
 function render(){
   const r=route(),el=$('view');clearInterval(heroT);
   $('nav').innerHTML=['home','live','shorts','browse'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}">${ROUTES[k]}</button>`).join('');
@@ -855,17 +874,7 @@ function render(){
   if(r==='home'){
     const rec=recent.map(byId).filter(Boolean);
     el.innerHTML=(CFG.notice&&CFG.notice.on&&CFG.notice.text&&inWin(CFG.notice)?`<div class="notice">${CFG.notice.url?`<a href="${esc(CFG.notice.url)}" target="_blank" rel="noopener">`:'<span>'}<b>ประกาศ</b> ${esc(CFG.notice.text)}${CFG.notice.url?' ›</a>':'</span>'}</div>`:'')+`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
-     +(liveNow().length>1?`<section class="shelf"><div class="sh"><h2><span class="ldot"></span> กำลังถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="row">${liveNow().map(v=>lc(v)).join('')}</div></section>`:'')
-     +(SHORTS().length?shelf('Shorts',SHORTS().slice(0,16).map(v=>`<button class="sc" data-short="${v.id}" aria-label="${esc(v.t)}"><div class="th">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy"><b>${esc(v.t)}</b><small>${v.views?views(v.views):fmt(v.dur)}</small></div></button>`).join(''),'<a href="#shorts">ดูทั้งหมด ›</a>'):'')
-     +(()=>{const cw=cwList();if(cw.length)return shelf('ดูต่อจากที่ค้าง',cw.map(cwc).join(''),`<small style="color:var(--dim)">${cw.length} คลิป</small>`);const done=rec.filter(v=>!v.hls).slice(0,10);return done.length?shelf('ดูล่าสุด',done.map(v=>lc(v)).join(''),'<a href="#mine">ทั้งหมด ›</a>'):''})()
-     +becauseRows()
-     +(()=>{const sc=SCHED().filter(e=>e.t0-Date.now()<14*864e5).slice(0,3);return sc.length?`<section class="shelf"><div class="sh"><h2>ตารางถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="evs">${sc.map(evCard).join('')}</div></section>`:''})()
-     +(FEAT?shelf(esc(FEAT.title),FEAT.ids.map(id=>lc(byId(id))).join(''),''):'')
-     +(LATEST.length?shelf('ล่าสุดจาก Walailak Channel',LATEST.map(v=>lc(v)).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):'')
-     +shelf('Top 10 ใน Walailak Channel',TOP.map((id,i)=>`<div class="top10"><span class="n">${i+1}</span>${pc(byId(id))}</div>`).join(''))
-     +shelf('รายการแนะนำ',PICK.map(id=>pc(byId(id))).join(''))
-     +(window.__USED||CATS.map((_,i)=>i)).filter(i=>catList(i).length>=2&&!NOHOME.has(i)).slice(0,6).map(i=>shelf(esc(CATS[i]),catList(i).slice(0,20).map(v=>lc(v)).join(''),`<a href="#browse" data-cat="${i}">ดูทั้งหมด ›</a>`)).join('')
-     +((window.__USED||[]).length>4?shelf('หมวดรายการทั้งหมด',(window.__USED).map(i=>{const l=catList(i);return `<button class="plc" data-cat="${i}"><div class="th">${pic(l[0])}${plBand(i,l.length)}</div><b>${esc(CATS[i])}</b></button>`}).join(''),'<a href="#browse" data-cat="-1">ดูทั้งหมด ›</a>'):'')
+     +homeRows()
      +srcF();
     heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);
   }else if(r==='live'){

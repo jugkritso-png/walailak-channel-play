@@ -4,7 +4,7 @@
 แล้วเสริมวันที่เผยแพร่จาก RSS ของช่อง (มีเฉพาะ 15 คลิปล่าสุด)
 รายการเดิมใน videos.json จะถูกรวมไว้ เพื่อไม่ให้ข้อมูลหายถ้ารอบไหนดึงไม่สำเร็จ
 """
-import hashlib, json, os, re, subprocess, sys, urllib.parse, urllib.request, xml.etree.ElementTree as ET, datetime, pathlib
+import hashlib, json, os, re, subprocess, sys, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET, datetime, pathlib
 from concurrent.futures import ThreadPoolExecutor
 
 CHANNEL = "https://www.youtube.com/@WalailakChannel"
@@ -187,6 +187,48 @@ HIDDEN_TITLE = re.compile(r"^\[(private|deleted|unavailable) video\]$", re.I)
 def usable(e):
     """ไม่เอาคลิปส่วนตัว/ถูกลบ/ต้องเป็นสมาชิก (yt-dlp บอกผ่าน availability หรือชื่อแบบ [Private video])"""
     return e.get("availability") not in UNAVAILABLE and not HIDDEN_TITLE.match((e.get("title") or "").strip())
+
+
+def oembed_code(vid):
+    """ถามระบบฝังวิดีโอของ YouTube: 200 = ดูได้, 401/403 = ส่วนตัวหรือปิดการฝัง, 404 = ถูกลบ, None = ตรวจไม่ได้"""
+    u = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}", safe="")
+    try:
+        urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=15).read()
+        return 200
+    except urllib.error.HTTPError as e:
+        return e.code
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def check_playable(result, old_raw, limit=2500):
+    """ตรวจคลิปที่ยังไม่เคยตรวจหรือตรวจนานกว่า 7 วัน (ครั้งละไม่เกิน limit) คืน (ชุดที่ต้องซ่อน, บันทึกการตรวจ)"""
+    today = datetime.date.today()
+    checked = dict(old_raw.get("checked") or {})       # id -> วันที่ตรวจแล้วดูได้
+    blocked = dict(old_raw.get("blocked") or {})       # id -> [รหัส, วันที่ตรวจ]
+    def due(vid):
+        d = checked.get(vid) or (blocked.get(vid) or [0, ""])[1]
+        try:
+            return (today - datetime.date.fromisoformat(d)).days >= 7
+        except Exception:  # noqa: BLE001
+            return True
+    todo = [v["id"] for v in result if due(v["id"])][:limit]
+    with ThreadPoolExecutor(12) as ex:
+        codes = dict(zip(todo, ex.map(oembed_code, todo)))
+    bad_now = 0
+    for vid, c in codes.items():
+        if c == 200:
+            checked[vid] = today.isoformat()
+            blocked.pop(vid, None)
+        elif c in (401, 403, 404):
+            blocked[vid] = [c, today.isoformat()]
+            checked.pop(vid, None)
+            bad_now += 1
+    known = {v["id"] for v in result}
+    checked = {k: d for k, d in checked.items() if k in known}
+    blocked = {k: b for k, b in blocked.items() if k in known}
+    print(f"playable check: {len(todo)} checked, {bad_now} not playable · hidden total {len(blocked)}")
+    return set(blocked), {"checked": checked, "blocked": blocked}
 
 
 def flat_full(url, limit=None):
@@ -412,6 +454,9 @@ def main():
     for p in pls:
         p["videos"] = [i for i in p["videos"] if i in known]
     pls = [p for p in pls if p["videos"]]
+    # คลิปที่เปิดดูไม่ได้ (ส่วนตัว / ถูกลบ / ปิดการฝัง) → ซ่อนจากแอป
+    blocked_ids, chk = check_playable(result, old_raw)
+    API_GONE.update(blocked_ids)
     if API_GONE:  # ตัดคลิปส่วนตัว/ถูกลบที่ API ตรวจพบ ออกจากทุกรายการ
         print(f"hidden (private or removed): {len(API_GONE)}")
         result = [v for v in result if v["id"] not in API_GONE]
@@ -424,7 +469,7 @@ def main():
     data = {"channel": "Walailak Channel", "source": CHANNEL,
             "updated": now, "added_last": len(added), "recent_added": recent[:30], "api": API_STATE,
             "count": len(result), "playlists": pls, "videos": result,
-            "sources_hash": sources_hash(), "sources_status": status}
+            "sources_hash": sources_hash(), "sources_status": status, **chk}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
     try:
         from share_pages import write_share_pages

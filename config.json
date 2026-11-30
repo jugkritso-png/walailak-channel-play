@@ -168,7 +168,15 @@
    }
   ]
  },
- "schedule": [],
+ "schedule": [
+  {
+   "title": "ทดสอบ",
+   "start": "2026-12-01T06:00:00.000Z",
+   "dur": 120,
+   "url": "https://www.youtube.com/live/rY4h5pR1vOo?si=Yu8WnhWFNGr0cFt_",
+   "desc": "ทดสอด"
+  }
+ ],
  "site": "",
  "analytics": {
   "goatcounter": ""

@@ -68,7 +68,13 @@ def write_share_pages(videos):
     site, out = site_url(), ROOT / "v"
     out.mkdir(exist_ok=True)
     keep = set()
+    try:  # ชื่อคลิปที่แก้ไว้ในหลังบ้าน (config.json → clips) ใช้กับลิงก์แชร์ด้วย
+        clips = json.loads((ROOT / "config.json").read_text("utf-8")).get("clips") or {}
+    except Exception:  # noqa: BLE001
+        clips = {}
     for v in videos:
+        if (clips.get(v.get("id")) or {}).get("title"):
+            v = {**v, "title": clips[v["id"]]["title"]}
         vid = v.get("id") or ""
         if not re.fullmatch(r"[\w-]{11}", vid):
             continue

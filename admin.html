@@ -196,6 +196,18 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:14px 0 6px;font-we
 .steps b{color:#fff;font-weight:600}
 
 .srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--s2)}
+.schw{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.card#sw-hero .schw{margin:0;padding:0;border:0}
+.schh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.schh b{font-size:14.5px}.schh small{color:var(--dim);font-size:12.5px}
+.schg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.schg.one{grid-template-columns:minmax(0,320px)}.schg label span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+.schg .inp{color-scheme:dark}.schs{margin-top:10px;font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.schs:empty{display:none}
+.lnk{color:var(--acc2);font-size:13px;padding:2px 4px;text-decoration:underline;text-underline-offset:3px}
+.cll{display:flex;flex-direction:column;gap:8px}
+.clr{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px;border-radius:14px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line)}
+.clr .th{width:120px;aspect-ratio:16/9;border-radius:10px;background-size:cover;background-position:center}.clr.hid .th,.clr.hid .clt{opacity:.45}
+.clm{min-width:0}.clm .clt{height:42px;font-weight:600}.clm small{display:block;color:var(--dim);font-size:12.5px;margin-top:6px;line-height:1.6}
+.cla{display:flex;gap:6px}.clb{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px;padding:8px 6px;border-radius:12px;color:var(--mute);font-size:11.5px;background:#ffffff08}
+.clb:hover{background:#ffffff14;color:#fff}.clb.on{background:#f3732122;color:var(--acc2)}.clb.on.bad{background:#ff5a5a1c;color:var(--bad)}
+@media(max-width:820px){.schg{grid-template-columns:1fr}.clr{grid-template-columns:96px minmax(0,1fr)}.clr .th{width:96px}.cla{grid-column:1/-1;justify-content:flex-end}.clb{flex-direction:row;min-width:0;padding:8px 12px;font-size:12.5px}}
 .lvk{margin-top:8px;font-size:13.5px;color:var(--mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.lvk:empty{display:none}
 .lvend,.lvok{width:100%;margin-top:6px;padding:10px 12px;border-radius:12px;background:#f373211a;color:#ffd6bd;font-size:13.5px;line-height:1.55}.lvend .btn{margin-left:6px}.lvok{background:#ffffff0d;color:var(--mute)}
 .lvs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.lvs small{color:var(--dim);font-size:13px;width:100%}.btn.sm{padding:8px 12px;font-size:13px;min-height:0}
@@ -298,6 +310,7 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
         <input class="inp" id="nText" maxlength="140" placeholder="เช่น ถ่ายทอดสดพิธีพระราชทานปริญญาบัตร 12 ธ.ค. 2569 เวลา 13:00 น.">
         <label class="f" for="nUrl">ลิงก์เมื่อแตะประกาศ <span class="cnt">ไม่บังคับ</span></label>
         <input class="inp" id="nUrl" type="url" placeholder="https://…">
+        <div id="sw-notice"></div>
       </div>
       <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>เขียนให้สั้น ไม่เกิน 1–2 บรรทัดบนมือถือ และปิดประกาศเมื่อหมดเวลา เพื่อให้ผู้ชมเห็นเนื้อหาได้มากขึ้น</span></div>
     </section>
@@ -306,6 +319,7 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
     <section class="pg" id="pg-hero">
       <div class="ph"><div><h1>แบนเนอร์หน้าแรก</h1><p>คลิปที่ขึ้นเป็นภาพใหญ่บนสุดของแอปและเลื่อนเปลี่ยนเอง เรียงลำดับได้ด้วยการลากที่ ⠿ คลิปแรกคือคลิปที่ผู้ชมเห็นก่อน</p></div></div>
       <div class="note" id="heroAuto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><span><b style="color:#fff">ตอนนี้ใช้อัตโนมัติ</b> · แสดง 5 คลิปล่าสุดของช่อง เพิ่มคลิปเพื่อเลือกเอง</span></div>
+      <div class="card" id="sw-hero" style="padding:16px 20px"></div>
       <div class="list" id="heroList"></div>
       <button class="add" data-pick="hero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มคลิปขึ้นแบนเนอร์ <span style="font-weight:400;color:var(--dim)">(สูงสุด 8)</span></button>
     </section>
@@ -313,7 +327,7 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
     <!-- featured -->
     <section class="pg" id="pg-feat">
       <div class="ph"><div><h1>แถวแนะนำพิเศษ</h1><p>แถวคลิปที่ทีมงานคัดเอง แสดงเป็นแถวแรกต่อจากแบนเนอร์ เหมาะกับคลิปประจำสัปดาห์ หรือคลิปตามวาระ ถ้าไม่มีคลิป แถวนี้จะไม่แสดง</p></div></div>
-      <div class="card"><label class="f" for="fTitle" style="margin-top:0">ชื่อแถว <span class="cnt" id="fCnt">0/60</span></label><input class="inp" id="fTitle" maxlength="60" placeholder="แนะนำโดยทีมงาน"></div>
+      <div class="card"><label class="f" for="fTitle" style="margin-top:0">ชื่อแถว <span class="cnt" id="fCnt">0/60</span></label><input class="inp" id="fTitle" maxlength="60" placeholder="แนะนำโดยทีมงาน"><div id="sw-feat"></div></div>
       <div class="list" id="featList"></div>
       <button class="add" data-pick="feat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>เพิ่มคลิปในแถวแนะนำ</button>
     </section>
@@ -345,6 +359,14 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
     </section>
 
     <!-- schedule -->
+    <section class="pg" id="pg-clips">
+      <div class="ph"><div><h1>จัดการคลิป</h1><p>ปักหมุดคลิปสำคัญให้ขึ้นบนสุดของหมวด ซ่อนคลิปที่ไม่ต้องการให้แสดงในแอป หรือแก้ชื่อที่แสดงให้อ่านง่าย การแก้ที่นี่ไม่กระทบคลิปบน YouTube</p></div></div>
+      <div class="tools"><input class="inp" id="clQ" type="search" placeholder="ค้นหาชื่อคลิป…" aria-label="ค้นหาคลิป" style="flex:1;min-width:200px"><select class="inp" id="clPl" aria-label="เลือกหมวด" style="width:auto;max-width:100%"></select></div>
+      <div class="tools"><div class="seg" id="clSeg"><button data-f="all" class="on">ทั้งหมด</button><button data-f="pin">ปักหมุด</button><button data-f="hid">ซ่อน</button><button data-f="ren">แก้ชื่อ</button></div><small id="clCount" style="color:var(--dim)"></small></div>
+      <div class="cll" id="clList"></div>
+      <button class="add" id="clMore" hidden>ดูเพิ่ม</button>
+    </section>
+
     <section class="pg" id="pg-live">
       <div class="ph"><div><h1>ถ่ายทอดสดตอนนี้</h1><p>วางลิงก์ถ่ายทอดสดแล้วกด "เผยแพร่" แอปจะขึ้นแบนเนอร์ "กำลังถ่ายทอดสด" บนหน้าแรกและหน้าถ่ายทอดสดภายใน 1–2 นาที · เมนูถ่ายทอดสดในแอปจะแสดงเฉพาะไลฟ์ที่ตั้งไว้ที่นี่ และตารางถ่ายทอดสดเท่านั้น</p></div></div>
       <div class="card">
@@ -356,6 +378,7 @@ input[type=date].inp,input[type=time].inp{color-scheme:dark}
         <label class="f" for="lvDesc">รายละเอียดสั้นๆ <span class="cnt">ไม่บังคับ</span></label><input class="inp" id="lvDesc" maxlength="200" placeholder="เช่น ถ่ายทอดสดจากอาคารไทยบุรี">
         <label class="f" for="lvUntil">ปิดอัตโนมัติ</label><select class="inp" id="lvUntil"><option value="0">ไม่ปิดเอง (ปิดด้วยสวิตช์)</option><option value="1">หลัง 1 ชั่วโมง</option><option value="2">หลัง 2 ชั่วโมง</option><option value="3">หลัง 3 ชั่วโมง</option><option value="4">หลัง 4 ชั่วโมง</option><option value="6">หลัง 6 ชั่วโมง</option><option value="12">หลัง 12 ชั่วโมง</option><option value="keep" hidden></option></select>
         <p class="sub" id="lvUntilTxt" style="margin:8px 0 0"></p>
+        <div id="sw-live"></div>
       </div>
       <div class="card"><h3>ลิงก์ที่ใช้ได้</h3>
         <ol class="steps">
@@ -447,12 +470,12 @@ const OWNER='jugkritso-png',REPO='walailak-channel-play',PATH='config.json';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
-const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',src:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/>',live:'<circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',stat:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
+const I={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',notice:'<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',hero:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',feat:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pl:'<rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/>',src:'<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',sched:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/>',live:'<circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',clips:'<rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/>',pin:'<path d="M9 4h6l-1 6 4 3H6l4-3z"/><path d="M12 16v5"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3 3.9M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',stat:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',conn:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'};
 const ico=(k,w=20)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
 const SV={grip:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>',down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',check:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="m5 12 5 5 9-10"/></svg>'};
-const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['live','ถ่ายทอดสดตอนนี้'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['sched','ตารางถ่ายทอดสด'],['stat','สถิติผู้ชม'],['hist','ประวัติ'],['conn','การเชื่อมต่อ']];
+const PAGES=[['home','ภาพรวม'],['notice','ประกาศ'],['hero','แบนเนอร์'],['feat','แถวแนะนำ'],['live','ถ่ายทอดสดตอนนี้'],['clips','จัดการคลิป'],['pl','หมวดรายการ'],['src','แหล่งวิดีโอ'],['sched','ตารางถ่ายทอดสด'],['stat','สถิติผู้ชม'],['hist','ประวัติ'],['conn','การเชื่อมต่อ']];
 
 let VJ=null,LIVEJ={},SST={},token=ls.get('wuadmin-token')||'',sha=null,V=[],PL=[],byId={},pos={},cfg=null,orig='',page='home',updated='',pk=null,plFilter='all';
 const blank=()=>({hero:[],featured:{title:'แนะนำโดยทีมงาน',ids:[]},notice:{on:false,text:'',url:''},playlists:{},sources:{channels:[],playlists:[]},schedule:[]});
@@ -474,7 +497,7 @@ async function load(){
   if(!cfg)cfg=await fetch('config.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
   norm();orig=JSON.stringify(cfg);drawAll();
 }
-function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources);cfg.schedule=Array.isArray(cfg.schedule)?cfg.schedule:[];cfg.site=typeof cfg.site==='string'?cfg.site:'';cfg.analytics=Object.assign({goatcounter:''},cfg.analytics);cfg.live=Object.assign({on:false,url:'',title:'',desc:'',until:'',since:''},cfg.live)}
+function norm(){cfg=Object.assign(blank(),cfg||{});cfg.featured=Object.assign({title:'แนะนำโดยทีมงาน',ids:[]},cfg.featured);cfg.notice=Object.assign({on:false,text:'',url:''},cfg.notice);cfg.playlists=cfg.playlists||{};cfg.sources=Object.assign({channels:[],playlists:[]},cfg.sources);cfg.schedule=Array.isArray(cfg.schedule)?cfg.schedule:[];cfg.site=typeof cfg.site==='string'?cfg.site:'';cfg.analytics=Object.assign({goatcounter:''},cfg.analytics);cfg.live=Object.assign({on:false,url:'',title:'',desc:'',until:'',since:''},cfg.live);cfg.clips=cfg.clips&&typeof cfg.clips==='object'&&!Array.isArray(cfg.clips)?cfg.clips:{};cfg.heroWin=Object.assign({},cfg.heroWin)}
 const pc=id=>cfg.playlists[id]||{};
 const setPc=(id,patch)=>{const c=Object.assign({},pc(id),patch);for(const k of Object.keys(c))if(c[k]===''||c[k]==null||(k==='hidden'&&!c[k])||(k==='home'&&c[k]===true))delete c[k];if(Object.keys(c).length)cfg.playlists[id]=c;else delete cfg.playlists[id]};
 const fresh=p=>Math.min(...p.videos.map(id=>pos[id]??1e9));
@@ -485,7 +508,8 @@ const plName=p=>pc(p.id).name||p.title;
 /* ---------- change tracking ---------- */
 function changes(){const o=JSON.parse(orig),n=[];
   if(JSON.stringify(o.notice)!==JSON.stringify(cfg.notice))n.push('ประกาศ');
-  if(JSON.stringify(o.hero)!==JSON.stringify(cfg.hero))n.push('แบนเนอร์');
+  if(JSON.stringify(o.hero)!==JSON.stringify(cfg.hero)||JSON.stringify(o.heroWin||{})!==JSON.stringify(cfg.heroWin))n.push('แบนเนอร์');
+  if(JSON.stringify(o.clips||{})!==JSON.stringify(cfg.clips))n.push('จัดการคลิป');
   if(JSON.stringify(o.featured)!==JSON.stringify(cfg.featured))n.push('แถวแนะนำ');
   if(JSON.stringify(o.playlists)!==JSON.stringify(cfg.playlists))n.push('หมวดรายการ');
   if(JSON.stringify(o.sources||{channels:[],playlists:[]})!==JSON.stringify(cfg.sources))n.push('แหล่งวิดีโอ');
@@ -496,21 +520,21 @@ function changes(){const o=JSON.parse(orig),n=[];
 function changed(scrollKey){const c=changes();$('bar').classList.toggle('on',c.length>0);$('chg').innerHTML=c.length?(innerWidth<820?`แก้ไข <b>${c.length} ส่วน</b> ยังไม่เผยแพร่`:`แก้ไข <b>${c.join(' · ')}</b> ยังไม่เผยแพร่`):'';$('saveBtn').disabled=!c.length;drawNav();preview(scrollKey)}
 
 /* ---------- navigation ---------- */
-function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):k==='src'?1+cfg.sources.channels.length+cfg.sources.playlists.length:k==='stat'?(cfg.analytics.goatcounter?'เปิด':''):k==='live'?(liveActive()?'สด':''):k==='sched'?(cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length||''):''}
-function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ',src:'แหล่งวิดีโอ',sched:'ตารางถ่ายทอดสด',stat:'สถิติผู้ชม',live:'ถ่ายทอดสดตอนนี้'};
+function count(k){return k==='hero'?cfg.hero.length||'อัตโนมัติ':k==='feat'?cfg.featured.ids.length||'':k==='pl'?PL.filter(p=>!pc(p.id).hidden).length+'/'+PL.length:k==='notice'?(cfg.notice.on&&cfg.notice.text?'เปิด':''):k==='src'?1+cfg.sources.channels.length+cfg.sources.playlists.length:k==='stat'?(cfg.analytics.goatcounter?'เปิด':''):k==='live'?(liveActive()?'สด':''):k==='clips'?(Object.keys(cfg.clips).length||''):k==='sched'?(cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length||''):''}
+function drawNav(){const ch=changes(),map={notice:'ประกาศ',hero:'แบนเนอร์',feat:'แถวแนะนำ',pl:'หมวดรายการ',src:'แหล่งวิดีโอ',sched:'ตารางถ่ายทอดสด',stat:'สถิติผู้ชม',live:'ถ่ายทอดสดตอนนี้',clips:'จัดการคลิป'};
   $('side').innerHTML=PAGES.map(([k,t])=>`<button class="nv${k===page?' on':''}" data-go="${k}">${ico(k)}${t}${ch.includes(map[k])?'<span class="dot" title="มีการแก้ไข"></span>':count(k)!==''?`<em>${count(k)}</em>`:''}</button>`).join('')+`<div class="foot">อัปเดตรายการจากช่อง<br>${esc(updated)}</div>`;
   $('mtabs').innerHTML=PAGES.filter(p=>['home','notice','live','sched','pl'].includes(p[0])).map(([k,t])=>`<button data-go="${k}" class="${k===page?'on':''}">${ico(k,22)}${{live:'สดตอนนี้',sched:'ตารางสด',pl:'หมวด'}[k]||t}</button>`).join('')}
-function go(k){page=k;if(k==='hist')drawHist();if(k==='stat')drawGc();document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl',sched:'sched',live:'live'}[k])}
+function go(k){page=k;if(k==='hist')drawHist();if(k==='clips')drawClips();if(k==='stat')drawGc();document.querySelectorAll('.pg').forEach(s=>s.classList.toggle('on',s.id==='pg-'+k));drawNav();scrollTo(0,0);preview({hero:'hero',feat:'feat',notice:'notice',pl:'pl',sched:'sched',live:'live'}[k])}
 
 /* ---------- pages ---------- */
-function drawAll(){drawAlerts();drawSys();setTimeout(autoSync,0);drawLive();drawGcIn();drawSite();drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
+function drawAll(){drawSW();drawClips();drawAlerts();drawSys();setTimeout(autoSync,0);drawLive();drawGcIn();drawSite();drawConn();drawStats();drawNotice();drawList('hero');drawList('feat');drawPl();drawSrc();drawSched();changed();go(page)}
 function drawConn(){const on=!!token;$('cpill').textContent=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('cpill').className='pill '+(on?'ok':'warn');
   $('connBox').innerHTML=on?'':`<div class="conn">${ico('conn',22)}<div><b>ยังไม่ได้เชื่อมต่อ · แก้ไขและดูตัวอย่างได้ แต่ยังเผยแพร่ไม่ได้</b>ใช้เวลา 2 นาที ทำครั้งเดียว</div><button class="btn acc" data-go="conn">เชื่อมต่อ</button></div>`;
   $('connCard').innerHTML=on?`<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="pill ok">เชื่อมต่อแล้ว</span><span style="color:var(--mute);flex:1">พร้อมเผยแพร่การแก้ไขไปยังแอป</span><button class="btn gr" id="outBtn">ออกจากระบบ</button></div>`
    :`<h3>วางโทเค็น GitHub</h3><p class="sub">ยังไม่มีโทเค็น ดูวิธีสร้างด้านล่าง</p><div style="display:flex;gap:10px;flex-wrap:wrap"><input class="inp" type="password" id="tok" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px"><button class="btn acc" id="conBtn">เชื่อมต่อ</button></div>`}
 function drawStats(){drawAlerts();const vis=PL.filter(p=>!pc(p.id).hidden).length,det=V.filter(v=>v.detailed||v.desc).length;
   $('stats').innerHTML=[['คลิปทั้งหมด',V.length.toLocaleString('th-TH'),'จากช่อง Walailak Channel'],['หมวดที่แสดง',vis+' / '+PL.length,'Playlist บน YouTube'],['แบนเนอร์',cfg.hero.length||'อัตโนมัติ',cfg.hero.length?'คลิปที่เลือกเอง':'5 คลิปล่าสุด'],['แหล่งวิดีโอ',1+cfg.sources.channels.length+cfg.sources.playlists.length,'ช่องหลัก + ช่อง/Playlist ที่เพิ่ม']].map(([a,b,c])=>`<div class="st"><small>${a}</small><b>${b}</b><i>${c}</i></div>`).join('');
-  $('tasks').innerHTML=[['live','ถ่ายทอดสดตอนนี้','วางลิงก์ แล้วแอปขึ้น "กำลังถ่ายทอดสด" ทันที',liveActive()?'กำลังแสดง: '+(cfg.live.title||'ถ่ายทอดสด'):'ปิดอยู่'],['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`],['sched','ตารางถ่ายทอดสด','ลงตารางล่วงหน้า แสดงบนหน้าแรกพร้อมนับถอยหลัง',(()=>{const n=cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length;return n?`กำลังจะมาถึง ${n} รายการ`:'ยังไม่มีรายการ'})()],['stat','สถิติผู้ชม','จำนวนผู้ชมและคลิปยอดนิยมในแอป',cfg.analytics.goatcounter?'เปิดอยู่ · '+cfg.analytics.goatcounter:'ยังไม่เปิด · ตั้งค่าใน 3 นาที'],['hist','ประวัติการเปลี่ยนแปลง','ดูว่าแก้อะไรเมื่อไร และกู้คืนเวอร์ชันเก่าได้','เก็บทุกครั้งที่เผยแพร่'],['src','แหล่งวิดีโอ','เพิ่มช่อง YouTube อื่น หรือ Playlist ใดก็ได้',cfg.sources.channels.length+cfg.sources.playlists.length?`เพิ่มแล้ว ${cfg.sources.channels.length} ช่อง · ${cfg.sources.playlists.length} Playlist`:'ใช้ช่องหลักอย่างเดียว']].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
+  $('tasks').innerHTML=[['clips','จัดการคลิป','ปักหมุดคลิปสำคัญ ซ่อนคลิป หรือแก้ชื่อที่แสดงในแอป',(()=>{const c=Object.values(cfg.clips);const a=c.filter(x=>x.pin).length,b=c.filter(x=>x.hidden).length,d=c.filter(x=>x.title).length;return a+b+d?[a&&'ปักหมุด '+a,b&&'ซ่อน '+b,d&&'แก้ชื่อ '+d].filter(Boolean).join(' · '):'ยังไม่ได้ตั้งค่า'})()],['live','ถ่ายทอดสดตอนนี้','วางลิงก์ แล้วแอปขึ้น "กำลังถ่ายทอดสด" ทันที',liveActive()?'กำลังแสดง: '+(cfg.live.title||'ถ่ายทอดสด'):'ปิดอยู่'],['notice','ประกาศ','แจ้งข่าวสำคัญบนสุดของหน้าแรก',cfg.notice.on&&cfg.notice.text?'กำลังแสดง: '+cfg.notice.text:'ปิดอยู่'],['hero','แบนเนอร์หน้าแรก','เลือกคลิปที่จะเด่นที่สุดในแอป',cfg.hero.length?cfg.hero.length+' คลิปที่เลือกเอง':'อัตโนมัติ · 5 คลิปล่าสุด'],['feat','แถวแนะนำพิเศษ','คัดคลิปเป็นแถวแรกถัดจากแบนเนอร์',cfg.featured.ids.length?`"${cfg.featured.title}" · ${cfg.featured.ids.length} คลิป`:'ยังไม่มีคลิป · ไม่แสดง'],['pl','หมวดรายการ','ซ่อน เปลี่ยนชื่อ และจัดลำดับหมวด',`แสดง ${vis} จาก ${PL.length} หมวด`],['sched','ตารางถ่ายทอดสด','ลงตารางล่วงหน้า แสดงบนหน้าแรกพร้อมนับถอยหลัง',(()=>{const n=cfg.schedule.filter(e=>new Date(e.start).getTime()+(e.dur||120)*6e4>Date.now()).length;return n?`กำลังจะมาถึง ${n} รายการ`:'ยังไม่มีรายการ'})()],['stat','สถิติผู้ชม','จำนวนผู้ชมและคลิปยอดนิยมในแอป',cfg.analytics.goatcounter?'เปิดอยู่ · '+cfg.analytics.goatcounter:'ยังไม่เปิด · ตั้งค่าใน 3 นาที'],['hist','ประวัติการเปลี่ยนแปลง','ดูว่าแก้อะไรเมื่อไร และกู้คืนเวอร์ชันเก่าได้','เก็บทุกครั้งที่เผยแพร่'],['src','แหล่งวิดีโอ','เพิ่มช่อง YouTube อื่น หรือ Playlist ใดก็ได้',cfg.sources.channels.length+cfg.sources.playlists.length?`เพิ่มแล้ว ${cfg.sources.channels.length} ช่อง · ${cfg.sources.playlists.length} Playlist`:'ใช้ช่องหลักอย่างเดียว']].map(([k,t,d,s])=>`<button class="task" data-go="${k}"><span class="ic">${ico(k,22)}</span><span><b>${t}</b><small>${d}</small><span class="state">${esc(s)}</span></span></button>`).join('')}
 function drawNotice(){$('nOn').checked=!!cfg.notice.on;$('nText').value=cfg.notice.text;$('nUrl').value=cfg.notice.url;$('nCnt').textContent=cfg.notice.text.length+'/140';$('fTitle').value=cfg.featured.title;$('fCnt').textContent=cfg.featured.title.length+'/60'}
 const listOf=k=>k==='hero'?cfg.hero:cfg.featured.ids;
 function drawList(k){const ids=listOf(k),el=$(k==='hero'?'heroList':'featList');
@@ -685,11 +709,56 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-hist
 
 /* ---------- site address for share links ---------- */
 const autoSite=()=>location.origin+location.pathname.replace(/[^/]*$/,'');
+/* ---------- ช่วงเวลาแสดง (ตั้งเวลาล่วงหน้า) ---------- */
+const SWO={notice:()=>cfg.notice,feat:()=>cfg.featured,hero:()=>cfg.heroWin,live:()=>cfg.live};
+const SWP={notice:'notice',feat:'feat',hero:'hero',live:'live'};
+const toLocal=iso=>{if(!iso)return '';const d=new Date(iso);if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`};
+const thDT=iso=>new Date(iso).toLocaleString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' น.';
+function drawSW(){if(!cfg)return;for(const k in SWO){const el=$('sw-'+k);if(!el)continue;const o=SWO[k](),so=k==='live';
+  if(!el.dataset.built){el.dataset.built=1;el.innerHTML=`<div class="schw"><div class="schh"><b>${so?'ตั้งเวลาเริ่มแสดง':'ช่วงเวลาแสดง'}</b><small>${so?'ไม่บังคับ · เว้นว่าง = แสดงทันทีเมื่อเผยแพร่':'ไม่บังคับ · เว้นว่าง = แสดงทันทีและไม่หยุดเอง'}</small></div>
+    <div class="schg${so?' one':''}"><label><span>เริ่มแสดง</span><input class="inp" type="datetime-local" data-sw="${k}" data-sf="start"></label>${so?'':`<label><span>หยุดแสดง</span><input class="inp" type="datetime-local" data-sw="${k}" data-sf="end"></label>`}</div>
+    <div class="schs" id="sws-${k}"></div></div>`}
+  el.querySelectorAll('[data-sf]').forEach(i=>{if(document.activeElement!==i)i.value=toLocal(o[i.dataset.sf])});
+  const now=Date.now(),st=o.start&&new Date(o.start).getTime(),en=o.end&&new Date(o.end).getTime();let t='',c='';
+  if(st&&en&&en<=st){t='เวลาหยุดต้องอยู่หลังเวลาเริ่ม';c='bad'}
+  else if(st&&now<st){t='ตั้งเวลาไว้ · จะเริ่มแสดง '+thDT(o.start)+(en?' และหยุด '+thDT(o.end):'');c='warn'}
+  else if(en&&now>=en){t='หมดเวลาแล้ว · ไม่แสดงในแอป';c='bad'}
+  else if(st||en){t='อยู่ในช่วงเวลาแสดง'+(en?' · จะหยุดแสดง '+thDT(o.end):'');c='ok'}
+  $('sws-'+k).innerHTML=t?`<span class="pill ${c}">${c==='ok'?'แสดงอยู่':c==='warn'?'ตั้งเวลาไว้':'ไม่แสดง'}</span> ${t}<button class="lnk" data-swclr="${k}">ล้างเวลา</button>`:''}}
+document.addEventListener('change',e=>{const i=e.target.closest('[data-sw]');if(!i)return;const k=i.dataset.sw,f=i.dataset.sf,o=SWO[k]();
+  if(i.value)o[f]=new Date(i.value).toISOString();else delete o[f];drawSW();changed(SWP[k]);if(k==='live')drawLive()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-swclr]');if(!b)return;const k=b.dataset.swclr,o=SWO[k]();delete o.start;delete o.end;drawSW();changed(SWP[k]);if(k==='live')drawLive()});
+
+/* ---------- จัดการคลิป ---------- */
+let clF='all',clShown=40,clMemb=null;
+const clOf=id=>cfg.clips[id]||{};
+function setClip(id,patch){const c=Object.assign({},clOf(id),patch);for(const k of Object.keys(c))if(!c[k])delete c[k];if(Object.keys(c).length)cfg.clips[id]=c;else delete cfg.clips[id];changed('clips');drawClips()}
+function drawClips(){if(!cfg||!$('clList'))return;if(!clMemb){clMemb={};PL.forEach(p=>(p.videos||[]).forEach(id=>(clMemb[id]=clMemb[id]||[]).push(pc(p.id).name||p.title)))}
+  const sel=$('clPl');if(!sel.options.length)sel.innerHTML='<option value="">ทุกหมวด</option>'+PL.map(p=>`<option value="${esc(p.id)}">${esc(pc(p.id).name||p.title)} (${(p.videos||[]).length})</option>`).join('');
+  const q=$('clQ').value.trim().toLowerCase(),plId=sel.value,inPl=plId?new Set((PL.find(p=>p.id===plId)||{}).videos||[]):null;
+  let list=V.filter(v=>{const c=clOf(v.id);if(clF==='pin'&&!c.pin)return false;if(clF==='hid'&&!c.hidden)return false;if(clF==='ren'&&!c.title)return false;if(inPl&&!inPl.has(v.id))return false;return !q||(v.title+' '+(c.title||'')).toLowerCase().includes(q)});
+  if(inPl){const order=(PL.find(p=>p.id===plId)||{}).videos||[],ix=Object.fromEntries(order.map((id,i)=>[id,i]));list.sort((a,b)=>(+(clOf(b.id).pin||0))-(+(clOf(a.id).pin||0))||ix[a.id]-ix[b.id])}
+  const tot=Object.values(cfg.clips);$('clCount').textContent=`${list.length.toLocaleString('th-TH')} คลิป · ปักหมุด ${tot.filter(x=>x.pin).length} · ซ่อน ${tot.filter(x=>x.hidden).length} · แก้ชื่อ ${tot.filter(x=>x.title).length}`;
+  $('clList').innerHTML=list.length?list.slice(0,clShown).map(v=>{const c=clOf(v.id),cats=(clMemb[v.id]||['รายการอื่นๆ']).slice(0,2).join(' · ');
+    return `<div class="clr${c.hidden?' hid':''}">${thumb(v.id)}<div class="clm"><input class="inp clt" value="${esc(c.title||v.title)}" data-clt="${v.id}" maxlength="150" aria-label="ชื่อที่แสดงในแอป" title="แก้ชื่อที่แสดงในแอป"><small>${c.title?`<span class="pill warn">แก้ชื่อแล้ว</span> ชื่อเดิม: ${esc(v.title)} · <button class="lnk" data-clreset="${v.id}">คืนชื่อเดิม</button>`:esc(cats)}${c.hidden?' · <b style="color:var(--bad)">ซ่อนจากแอป</b>':''}${c.pin?' · <b style="color:var(--acc2)">ปักหมุดบนสุดของหมวด</b>':''}</small></div>
+      <div class="cla"><button class="clb${c.pin?' on':''}" data-clpin="${v.id}" aria-pressed="${!!c.pin}" title="${c.pin?'เลิกปักหมุด':'ปักหมุดบนสุดของหมวด'}">${ico('pin',18)}<span>${c.pin?'ปักแล้ว':'ปักหมุด'}</span></button><button class="clb${c.hidden?' on bad':''}" data-clhide="${v.id}" aria-pressed="${!!c.hidden}" title="${c.hidden?'แสดงในแอป':'ซ่อนจากแอป'}">${ico(c.hidden?'eyeoff':'eye',18)}<span>${c.hidden?'ซ่อนอยู่':'ซ่อน'}</span></button></div></div>`}).join('')
+    :`<div class="empty"><b>${clF==='all'?'ไม่พบคลิป':'ยังไม่มีคลิปในกลุ่มนี้'}</b>${q?'ลองคำค้นอื่น':''}</div>`;
+  $('clMore').hidden=list.length<=clShown;$('clMore').textContent=`ดูเพิ่มอีก ${Math.min(40,list.length-clShown)} คลิป`}
+$('clQ').addEventListener('input',()=>{clShown=40;drawClips()});$('clPl').addEventListener('change',()=>{clShown=40;drawClips()});
+$('clSeg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;clF=b.dataset.f;clShown=40;$('clSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawClips()});
+$('clMore').addEventListener('click',()=>{clShown+=40;drawClips()});
+$('clList').addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-clpin]')){const id=b.dataset.clpin,on=!clOf(id).pin;setClip(id,{pin:on?Date.now():0});toast(on?'ปักหมุดแล้ว คลิปจะขึ้นบนสุดของหมวด':'เลิกปักหมุดแล้ว');return}
+  if(b=e.target.closest('[data-clhide]')){const id=b.dataset.clhide,on=!clOf(id).hidden;setClip(id,{hidden:on});toast(on?'ซ่อนแล้ว คลิปนี้จะไม่แสดงในแอป':'แสดงคลิปนี้ในแอปแล้ว');return}
+  if(b=e.target.closest('[data-clreset]')){setClip(b.dataset.clreset,{title:''});toast('คืนชื่อเดิมแล้ว')}});
+$('clList').addEventListener('change',e=>{const i=e.target.closest('[data-clt]');if(!i)return;const id=i.dataset.clt,v=i.value.trim().replace(/\s+/g,' '),o=(byId[id]||{}).title||'';setClip(id,{title:v&&v!==o?v:''});if(!v)i.value=o});
+$('clList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('[data-clt]'))e.target.blur()});
+
 /* ---------- live now ---------- */
 const lvKind=u=>{u=(u||'').trim();if(!u)return '';const yt=u.match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);if(yt)return 'yt';if(!/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(u))return 'bad';if(/\.m3u8(\?|#|$)/i.test(u))return 'hls';return /facebook\.com|fb\.watch/i.test(u)?'fb':'ext'};
 const lvYt=u=>{const m=String(u||'').trim().match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);return m?m[1]:''};
 const lvEnded=()=>{const id=lvYt(cfg.live.url);return !!(id&&(LIVEJ.ended||[]).includes(id))};
-function liveActive(){const L=cfg.live;return !!(L.on&&L.url&&lvKind(L.url)!=='bad'&&!lvEnded()&&(!L.until||new Date(L.until).getTime()>Date.now()))}
+function liveActive(){const L=cfg.live;return !!(L.on&&L.url&&lvKind(L.url)!=='bad'&&!lvEnded()&&(!L.start||new Date(L.start).getTime()<=Date.now())&&(!L.until||new Date(L.until).getTime()>Date.now()))}
 function drawLive(){const L=cfg.live,k=lvKind(L.url);$('lvOn').checked=L.on;if(document.activeElement!==$('lvUrl'))$('lvUrl').value=L.url;if(document.activeElement!==$('lvTitle'))$('lvTitle').value=L.title;if(document.activeElement!==$('lvDesc'))$('lvDesc').value=L.desc;$('lvTCnt').textContent=L.title.length+'/100';
   const K={yt:['ok','YouTube Live · เล่นในแอปด้วยเครื่องเล่นของเรา'],hls:['ok','สตรีม .m3u8 · เล่นในแอปโดยไม่ผ่าน YouTube'],fb:['warn','Facebook Live · กดดูแล้วจะเปิดใน Facebook (ฝังในแอปไม่ได้)'],ext:['warn','ลิงก์ภายนอก · กดดูแล้วจะเปิดในแท็บใหม่'],bad:['bad','ลิงก์ไม่ถูกต้อง ต้องขึ้นต้นด้วย https://']}[k];
   $('lvKind').innerHTML=K?`<span class="pill ${K[0]}">${K[0]==='bad'?'ใช้ไม่ได้':'ตรวจแล้ว'}</span> ${K[1]}`:'';

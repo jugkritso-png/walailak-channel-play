@@ -622,7 +622,7 @@ const durS=x=>{if(!x)return '';const h=x/3600|0,m=(x%3600)/60|0,s=String(x%60).p
 let PLV=null,LIVE=[],ENDED=new Set();
 function liveItem(x){const v=byId(x.id);const o=v?{...v}:{id:x.id,t:x.title,c:-1,cats:[],cat:'ถ่ายทอดสด',age:'',d:x.title,sh:shortT(x.title),url:'https://www.youtube.com/watch?v='+x.id,dur:0,views:0,pub:'',live:true};o.liveNow=x.status==='is_live';o.upcoming=x.status==='is_upcoming';o.t=x.title||o.t;o.sh=shortT(o.t);return o}
 /* ลิงก์ถ่ายทอดสดที่ผู้ดูแลวางเองในหลังบ้าน: YouTube = เล่นในแอป, .m3u8 = เล่นด้วยเครื่องเล่นของแอป, ลิงก์อื่น (Facebook ฯลฯ) = เปิดแท็บใหม่ */
-function manualLive(){const L=CFG.live;if(!L||!L.on||!L.url)return null;if(L.until&&Date.now()>new Date(L.until).getTime())return null;
+function manualLive(){const L=CFG.live;if(!L||!L.on||!L.url)return null;if(L.start&&Date.now()<new Date(L.start).getTime())return null;if(L.until&&Date.now()>new Date(L.until).getTime())return null;
   const url=String(L.url).trim(),id=ytId(url),title=String(L.title||'').trim()||'ถ่ายทอดสด Walailak Channel',desc=String(L.desc||'').trim();
   if(id){if(ENDED.has(id))return null;const o=liveItem({id,title,status:'is_live'});o.manual=true;if(desc){o.d=desc;o.full=desc}return o}
   if(!/^https?:\/\//i.test(url))return null;
@@ -638,10 +638,15 @@ function evCard(e){const live=Date.now()>=e.t0,soon=e.t0-Date.now()<15*60000;
   return `<div class="ev${live?' on':''}"><div class="evd"><b>${e.t0.getDate()}</b><small>${e.t0.toLocaleDateString('th-TH',{month:'short'})}</small></div><div class="evb"><span class="evc">${untilTxt(e)}</span><h3>${esc(e.title)}</h3><p>${e.t0.toLocaleDateString('th-TH',{weekday:'long'})} · ${e.t0.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})}–${e.t1.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})} น.</p>${e.desc?`<p class="evx">${esc(e.desc)}</p>`:''}</div><div class="eva">${(live||soon)&&e.vid?`<button class="btn acc" data-ev="${e.vid}" data-evt="${esc(e.title)}">${PLAY} ดูสด</button>`:''}<a class="btn gr" href="${gcal(e)}" target="_blank" rel="noopener">+ ปฏิทิน</a></div></div>`}
 const pastLive=()=>V.filter(v=>v.live&&!v.hls);
 const inCat=(v,i)=>v.cats?v.cats.includes(i):v.c===i;
-function catList(i){if(PLV&&PLV[i])return PLV[i].map(byId).filter(Boolean);return V.filter(v=>inCat(v,i)&&!v.hls)}
+/* ช่วงเวลาแสดงที่ตั้งในหลังบ้าน (start/end เป็นเวลา ISO) */
+const inWin=o=>!o||((!o.start||Date.now()>=new Date(o.start).getTime())&&(!o.end||Date.now()<new Date(o.end).getTime()));
+/* คลิปที่ปักหมุดขึ้นก่อนในหมวด (ปักล่าสุดอยู่บนสุด) */
+const pinOf=id=>{const c=(CFG.clips||{})[id];return c&&c.pin?+c.pin||1:0};
+const pinSort=a=>a.some(v=>pinOf(v.id))?a.map((v,k)=>[v,k]).sort((x,y)=>pinOf(y[0].id)-pinOf(x[0].id)||x[1]-y[1]).map(x=>x[0]):a;
+function catList(i){if(PLV&&PLV[i])return pinSort(PLV[i].map(byId).filter(Boolean));return pinSort(V.filter(v=>inCat(v,i)&&!v.hls))}
 let CFG={},FEAT=null,NOHOME=new Set();
 function applyData(j){
-  const raw=j.videos.filter(v=>v.id&&v.title&&!/\[(private|deleted)/i.test(v.title));if(!raw.length)return;
+  const CL=CFG.clips||{};const raw=j.videos.filter(v=>v.id&&v.title&&!/\[(private|deleted)/i.test(v.title)&&!(CL[v.id]&&CL[v.id].hidden)).map(v=>CL[v.id]&&CL[v.id].title?{...v,title:CL[v.id].title,ytTitle:v.title}:v);if(!raw.length)return;
   const pls=(j.playlists||[]).filter(p=>p.videos&&p.videos.length);
   const memb={};pls.forEach((p,i)=>p.videos.forEach(id=>(memb[id]=memb[id]||[]).push(i)));
   const pc=CFG.playlists||{},hid=new Set(pls.map((p,i)=>pc[p.id]&&pc[p.id].hidden?i:-1).filter(i=>i>=0));
@@ -655,8 +660,8 @@ function applyData(j){
   const ord=i=>i<pls.length&&pc[pls[i].id]&&pc[pls[i].id].order!=null?pc[pls[i].id].order:1e6;
   window.__USED=CATS.map((_,i)=>i).filter(i=>cnt(i)>0&&!hid.has(i)).sort((a,b)=>(a===OTHER)-(b===OTHER)||ord(a)-ord(b)||fresh(a)-fresh(b));
   NOHOME=new Set(pls.map((p,i)=>pc[p.id]&&pc[p.id].home===false?i:-1).filter(i=>i>=0));
-  const ok=id=>list.some(v=>v.id===id);HERO=(CFG.hero||[]).filter(ok);if(!HERO.length)HERO=list.slice(0,5).map(v=>v.id);
-  FEAT=CFG.featured&&CFG.featured.ids&&CFG.featured.ids.filter(ok).length?{title:CFG.featured.title||'แนะนำโดยทีมงาน',ids:CFG.featured.ids.filter(ok)}:null;
+  const ok=id=>list.some(v=>v.id===id);HERO=inWin(CFG.heroWin)?(CFG.hero||[]).filter(ok):[];if(!HERO.length)HERO=list.slice(0,5).map(v=>v.id);
+  FEAT=CFG.featured&&inWin(CFG.featured)&&CFG.featured.ids&&CFG.featured.ids.filter(ok).length?{title:CFG.featured.title||'แนะนำโดยทีมงาน',ids:CFG.featured.ids.filter(ok)}:null;
   const byViews=[...list].sort((a,b)=>b.views-a.views);
   TOP=(byViews[0]&&byViews[0].views?byViews:list).slice(0,10).map(v=>v.id);
   PICK=byViews.slice(10,22).map(v=>v.id);if(PICK.length<6)PICK=list.slice(5,17).map(v=>v.id);
@@ -742,7 +747,7 @@ function render(){
   $('tabbar').innerHTML=['home','live','browse','search','mine'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${TABI[k]}</svg>${k==='browse'?'รายการ':k==='mine'?'ของฉัน':ROUTES[k]}</button>`).join('');
   if(r==='home'){
     const rec=recent.map(byId).filter(Boolean);
-    el.innerHTML=(CFG.notice&&CFG.notice.on&&CFG.notice.text?`<div class="notice">${CFG.notice.url?`<a href="${esc(CFG.notice.url)}" target="_blank" rel="noopener">`:'<span>'}<b>ประกาศ</b> ${esc(CFG.notice.text)}${CFG.notice.url?' ›</a>':'</span>'}</div>`:'')+`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
+    el.innerHTML=(CFG.notice&&CFG.notice.on&&CFG.notice.text&&inWin(CFG.notice)?`<div class="notice">${CFG.notice.url?`<a href="${esc(CFG.notice.url)}" target="_blank" rel="noopener">`:'<span>'}<b>ประกาศ</b> ${esc(CFG.notice.text)}${CFG.notice.url?' ›</a>':'</span>'}</div>`:'')+`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
      +(liveNow().length?`<section class="shelf"><div class="sh"><h2><span class="ldot"></span> กำลังถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="row">${liveNow().map(v=>lc(v)).join('')}</div></section>`:'')
      +(()=>{const cw=cwList();if(cw.length)return shelf('ดูต่อจากที่ค้าง',cw.map(cwc).join(''),`<small style="color:var(--dim)">${cw.length} คลิป</small>`);const done=rec.filter(v=>!v.hls).slice(0,10);return done.length?shelf('ดูล่าสุด',done.map(v=>lc(v)).join(''),'<a href="#mine">ทั้งหมด ›</a>'):''})()
      +(()=>{const sc=SCHED().filter(e=>e.t0-Date.now()<14*864e5).slice(0,3);return sc.length?`<section class="shelf"><div class="sh"><h2>ตารางถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="evs">${sc.map(evCard).join('')}</div></section>`:''})()

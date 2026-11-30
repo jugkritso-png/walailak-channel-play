@@ -570,6 +570,37 @@ body:not(.kbd) :focus-visible{outline:none!important}
 @media (hover:hover) and (pointer:fine){.sc:hover{transform:scale(1.05)}.sc:hover .th{box-shadow:0 0 0 3px var(--acc),0 18px 40px -8px #000e}}
 .sc:focus-visible{transform:scale(1.05)}.sc:focus-visible .th{box-shadow:0 0 0 3px var(--acc)}
 @media(max-width:600px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+/* ===== Shorts viewer ===== */
+.sv{position:fixed;inset:0;z-index:80;background:#000}.sv[hidden]{display:none}
+.svl{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}.svl::-webkit-scrollbar{display:none}
+.ss{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center}
+.sfr{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#111}
+.sbg,.sph,.sph iframe,.stap{position:absolute;inset:0;width:100%;height:100%}
+.sbg>svg,.sbg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sbg svg text{display:none}
+.sph{z-index:1;pointer-events:none}.sph iframe{border:0}.ss:not(.act) .sph{display:none}
+.ss.act:not(.ld) .sbg{opacity:0;transition:opacity .4s}
+.stap{z-index:2;cursor:pointer}
+.sfr::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,#000c 0%,#0000 38%),linear-gradient(180deg,#0008 0%,#0000 18%)}
+.spi{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);color:#fff;opacity:0;pointer-events:none;transition:.2s;filter:drop-shadow(0 4px 14px #000a)}
+.ss.pz .spi{opacity:.92;transform:translate(-50%,-50%) scale(1)}
+.ss.ld .sfr::before{content:"";position:absolute;z-index:4;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;border:3px solid #ffffff40;border-top-color:var(--acc);animation:spn .8s linear infinite}
+.sinfo{position:absolute;z-index:3;left:16px;right:84px;bottom:28px;pointer-events:none}
+.sinfo .sch{display:inline-block;font-size:12.5px;font-weight:600;color:#fff;background:var(--acc);border-radius:8px;padding:3px 9px;margin-bottom:10px}
+.sinfo b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:600 16px/1.45 Prompt,sans-serif;text-shadow:0 1px 8px #000}
+.sinfo small{display:block;margin-top:6px;color:#ffffffcc;font-size:13px}
+.sact{position:absolute;z-index:3;right:8px;bottom:24px;display:flex;flex-direction:column;gap:14px}
+.sact button,.sact a{display:flex;flex-direction:column;align-items:center;gap:5px;width:64px;color:#fff;font-size:12px;text-shadow:0 1px 6px #000}
+.sact svg{box-sizing:content-box;padding:11px;border-radius:50%;background:#0000004d;backdrop-filter:blur(8px)}
+.sact .on svg{color:var(--acc2)}.sact [data-svlike].on svg{fill:var(--acc2)}
+.sprog{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:#ffffff2e}.sprog i{display:block;height:100%;width:0;background:var(--acc)}
+.svx,.svm{position:absolute;z-index:5;top:max(14px,env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#00000059;backdrop-filter:blur(8px)}
+.svx{left:14px}.svm{right:14px}
+.svt{position:absolute;z-index:5;top:max(24px,calc(env(safe-area-inset-top) + 10px));left:68px;font:600 17px Prompt,sans-serif;text-shadow:0 1px 8px #000;pointer-events:none}
+.svn{position:absolute;z-index:5;right:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.svn button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#ffffff1a}.svn button:hover{background:var(--acc)}
+@media(max-width:700px){.svn{display:none}.sfr{aspect-ratio:auto;width:100%}}
+@media(min-width:701px){.sact{right:-76px}.sfr{overflow:visible}.ss{padding:16px 0}.sfr{border-radius:18px}.sfr>.sbg,.sfr>.sph{border-radius:18px;overflow:hidden}.sfr::after{border-radius:18px}.svt{left:70px}}
+.row .sc{flex:none;width:150px}@media(min-width:861px){.row .sc{width:180px}}
 </style>
 </head>
 <body>
@@ -587,6 +618,13 @@ body:not(.kbd) :focus-visible{outline:none!important}
 </header>
 <main id="view"></main>
 <nav class="tabbar" id="tabbar"></nav>
+<div class="sv" id="sv" hidden role="dialog" aria-modal="true" aria-label="Shorts">
+  <div class="svl" id="svl"></div>
+  <button class="svx" id="svx" aria-label="ปิด Shorts"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <div class="svt">Shorts</div>
+  <button class="svm" id="svm" aria-label="เปิด/ปิดเสียง"></button>
+  <div class="svn"><button data-svgo="-1" aria-label="คลิปก่อนหน้า"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button><button data-svgo="1" aria-label="คลิปถัดไป"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="รายละเอียดรายการ">
   <div class="sheet">
     <button class="x" id="close" aria-label="ย้อนกลับ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -775,6 +813,7 @@ function render(){
     const rec=recent.map(byId).filter(Boolean);
     el.innerHTML=(CFG.notice&&CFG.notice.on&&CFG.notice.text&&inWin(CFG.notice)?`<div class="notice">${CFG.notice.url?`<a href="${esc(CFG.notice.url)}" target="_blank" rel="noopener">`:'<span>'}<b>ประกาศ</b> ${esc(CFG.notice.text)}${CFG.notice.url?' ›</a>':'</span>'}</div>`:'')+`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
      +(liveNow().length>1?`<section class="shelf"><div class="sh"><h2><span class="ldot"></span> กำลังถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="row">${liveNow().map(v=>lc(v)).join('')}</div></section>`:'')
+     +(SHORTS().length?shelf('Shorts',SHORTS().slice(0,16).map(v=>`<button class="sc" data-short="${v.id}" aria-label="${esc(v.t)}"><div class="th">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><b>${esc(v.t)}</b><small>${v.views?views(v.views):fmt(v.dur)}</small></div></button>`).join(''),'<a href="#shorts">ดูทั้งหมด ›</a>'):'')
      +(()=>{const cw=cwList();if(cw.length)return shelf('ดูต่อจากที่ค้าง',cw.map(cwc).join(''),`<small style="color:var(--dim)">${cw.length} คลิป</small>`);const done=rec.filter(v=>!v.hls).slice(0,10);return done.length?shelf('ดูล่าสุด',done.map(v=>lc(v)).join(''),'<a href="#mine">ทั้งหมด ›</a>'):''})()
      +(()=>{const sc=SCHED().filter(e=>e.t0-Date.now()<14*864e5).slice(0,3);return sc.length?`<section class="shelf"><div class="sh"><h2>ตารางถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="evs">${sc.map(evCard).join('')}</div></section>`:''})()
      +(FEAT?shelf(esc(FEAT.title),FEAT.ids.map(id=>lc(byId(id))).join(''),''):'')
@@ -797,7 +836,7 @@ function render(){
   }else if(r==='shorts'){
     const list=SHORTS();
     el.innerHTML=`<section class="page"><h1>Shorts</h1><p style="color:var(--dim);margin:-8px 0 18px">คลิปสั้นไม่เกิน 1 นาที · ${list.length} คลิป</p>
-    ${list.length?`<div class="sgrid">${list.slice(0,shown).map(v=>`<button class="sc" data-v="${v.id}" data-auto="1" aria-label="${esc(v.t)}"><div class="th">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><b>${esc(v.t)}</b><small>${v.views?views(v.views):fmt(v.dur)}</small></div></button>`).join('')}</div>${list.length>shown?'<button class="more" id="more">ดูเพิ่ม</button>':''}`
+    ${list.length?`<div class="sgrid">${list.slice(0,shown).map(v=>`<button class="sc" data-short="${v.id}" aria-label="${esc(v.t)}"><div class="th">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><b>${esc(v.t)}</b><small>${v.views?views(v.views):fmt(v.dur)}</small></div></button>`).join('')}</div>${list.length>shown?'<button class="more" id="more">ดูเพิ่ม</button>':''}`
       :'<p class="empty">ยังไม่มีคลิปสั้น</p>'}</section>`+srcF();
   }else if(r==='search'){
     el.innerHTML=`<section class="page"><h1>ค้นหา</h1><label style="display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:10px;background:var(--s2);margin-bottom:24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหารายการ คณะ หรือหัวข้อ" aria-label="ค้นหา" style="flex:1;background:none;border:0;outline:0;color:#fff;font:16px 'Noto Sans Thai',sans-serif"></label><div id="sug" class="sug"></div><div id="res"></div></section>`;
@@ -827,6 +866,47 @@ const IP={cast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  re:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>'};
 let YTP=null,P=null,pTick=null,hideT=null,lastSave=0,nextV=null,lastTap=0;
 const SPEEDS=[0.75,1,1.25,1.5,2];
+/* ===== Shorts: ดูแบบแนวตั้งเต็มจอ ปัดขึ้น/ลงเพื่อเปลี่ยนคลิป ===== */
+const SV={list:[],i:-1,p:null,muted:false,tm:null,io:null};
+const SVI={vol:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',mute:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  play:'<svg width="56" height="56" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',like:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 10v10H4V10zM7 10l4-7c1.5 0 2.5 1 2.5 2.5V9H19a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.8 20H7"/></svg>',
+  save:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',share:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
+  yt:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>'};
+function svSlide(v,i){const liked=(store.get('liked',[])||[]).includes(v.id),saved=mine.includes(v.id);
+  return `<section class="ss" data-i="${i}"><div class="sfr"><div class="sbg">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"></div><div class="sph" id="svp${i}"></div><div class="stap" data-svtap></div><span class="spi">${SVI.play}</span>
+    <div class="sinfo"><span class="sch">${esc(SHORT[v.c]||'Walailak Channel')}</span><b>${esc(v.t)}</b><small>${[v.views?views(v.views):'',v.dur?fmt(v.dur):''].filter(Boolean).join(' · ')}</small></div>
+    <div class="sact"><button data-svlike="${v.id}" class="${liked?'on':''}" aria-pressed="${liked}">${SVI.like}<span>ถูกใจ</span></button><button data-svsave="${v.id}" class="${saved?'on':''}" aria-pressed="${saved}">${SVI.save}<span>${saved?'บันทึกแล้ว':'บันทึก'}</span></button><button data-svshare="${v.id}">${SVI.share}<span>แชร์</span></button><a href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener">${SVI.yt}<span>YouTube</span></a></div>
+    <div class="sprog"><i></i></div></div></section>`}
+function openShorts(id){const list=SHORTS();if(!list.length)return;SV.list=list;const start=Math.max(0,list.findIndex(v=>v.id===id));
+  const sv=$('sv'),l=$('svl');l.innerHTML=list.map(svSlide).join('');sv.hidden=false;document.body.style.overflow='hidden';svMuteIcon();
+  try{history.pushState({sv:1},'',location.href)}catch(_){}
+  SV.io&&SV.io.disconnect();SV.io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)svActivate(+e.target.dataset.i)})},{root:l,threshold:[.6]});
+  l.querySelectorAll('.ss').forEach(x=>SV.io.observe(x));l.scrollTop=start*l.clientHeight;SV.i=-1;setTimeout(()=>svActivate(start),60);sv.focus&&sv.focus()}
+function svStop(){clearInterval(SV.tm);if(SV.p){try{SV.p.destroy()}catch(_){}SV.p=null}document.querySelectorAll('.ss.act').forEach(x=>x.classList.remove('act','pz','ld'))}
+async function svActivate(i){if(i===SV.i||$('sv').hidden)return;svStop();SV.i=i;const v=SV.list[i],sl=$('svl').querySelector(`.ss[data-i="${i}"]`);if(!v||!sl)return;
+  sl.classList.add('act','ld');gc('/shorts/'+v.id,v.t);recent=[v.id,...recent.filter(x=>x!==v.id)].slice(0,30);store.set('recent',recent);
+  if(!EMBED){sl.classList.remove('ld');return}
+  await loadYT();if(SV.i!==i||$('sv').hidden)return;
+  SV.p=new YT.Player('svp'+i,{videoId:v.id,host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{autoplay:1,controls:0,playsinline:1,rel:0,loop:1,playlist:v.id,modestbranding:1,iv_load_policy:3,fs:0,disablekb:1,mute:SV.muted?1:0},
+    events:{onReady:e=>{try{SV.muted?e.target.mute():e.target.unMute();e.target.playVideo()}catch(_){}
+        setTimeout(()=>{if(SV.i!==i||!SV.p)return;const st=SV.p.getPlayerState&&SV.p.getPlayerState();if(st!==1&&st!==3&&!SV.muted){SV.muted=true;svMuteIcon();try{SV.p.mute();SV.p.playVideo()}catch(_){}toast('แตะไอคอนลำโพงเพื่อเปิดเสียง')}},1500)},
+      onStateChange:e=>{sl.classList.toggle('pz',e.data===2);if(e.data===1)sl.classList.remove('ld')},
+      onError:()=>{sl.classList.remove('ld');toast('คลิปนี้เล่นในแอปไม่ได้ · เปิดใน YouTube แทน')}}});
+  SV.tm=setInterval(()=>{try{const d=SV.p.getDuration(),t=SV.p.getCurrentTime();if(d)sl.querySelector('.sprog i').style.width=(t/d*100)+'%'}catch(_){}},250)}
+function svMuteIcon(){$('svm').innerHTML=SV.muted?SVI.mute:SVI.vol;$('svm').setAttribute('aria-pressed',String(SV.muted))}
+function closeShorts(fromPop){svStop();SV.io&&SV.io.disconnect();$('sv').hidden=true;$('svl').innerHTML='';SV.i=-1;document.body.style.overflow='';if(!fromPop&&history.state&&history.state.sv)history.back()}
+function svGo(d){const l=$('svl'),n=Math.min(SV.list.length-1,Math.max(0,SV.i+d));l.scrollTo({top:n*l.clientHeight,behavior:'smooth'})}
+$('svx').addEventListener('click',()=>closeShorts());
+$('svm').addEventListener('click',()=>{SV.muted=!SV.muted;svMuteIcon();try{SV.muted?SV.p.mute():SV.p.unMute()}catch(_){}});
+$('sv').addEventListener('click',e=>{let b;
+  if(b=e.target.closest('[data-svgo]')){svGo(+b.dataset.svgo);return}
+  if(e.target.closest('[data-svtap]')){if(!SV.p||!SV.p.getPlayerState)return;SV.p.getPlayerState()===1?SV.p.pauseVideo():SV.p.playVideo();return}
+  if(b=e.target.closest('[data-svlike]')){const id=b.dataset.svlike;let L=store.get('liked',[])||[];const on=!L.includes(id);L=on?[...L,id]:L.filter(x=>x!==id);store.set('liked',L);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);return}
+  if(b=e.target.closest('[data-svsave]')){const id=b.dataset.svsave,on=!mine.includes(id);mine=on?[...mine,id]:mine.filter(x=>x!==id);store.set('mine',mine);b.classList.toggle('on',on);b.querySelector('span').textContent=on?'บันทึกแล้ว':'บันทึก';toast(on?'บันทึกไว้ใน “ของฉัน” แล้ว':'นำออกจาก “ของฉัน” แล้ว');return}
+  if(b=e.target.closest('[data-svshare]')){const v=byId(b.dataset.svshare);if(v)openShare(v);return}});
+addEventListener('keydown',e=>{if($('sv').hidden)return;if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();svGo(1)}else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();svGo(-1)}else if(e.key==='Escape')closeShorts();else if(e.key===' '||e.key==='k'){e.preventDefault();$('svl').querySelector('.ss.act [data-svtap]')?.click()}else if(e.key==='m')$('svm').click()});
+addEventListener('popstate',()=>{if(!$('sv').hidden)closeShorts(true)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-short]');if(b){e.preventDefault();e.stopPropagation();openShorts(b.dataset.short)}},true);
 function loadYT(){if(YTP)return YTP;YTP=new Promise(res=>{if(window.YT&&YT.Player)return res();window.onYouTubeIframeAPIReady=res;const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)});return YTP}
 const fmt=x=>{x=Math.max(0,Math.floor(x||0));const h=x/3600|0,m=(x%3600)/60|0,s=String(x%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
 function playerHTML(item){

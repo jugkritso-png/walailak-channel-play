@@ -240,8 +240,25 @@ def write_app_json(data):
         if v.get("short"):
             o["short"] = 1
         return o
-    app = {"updated": data["updated"], "source": data.get("source"), "playlists": data["playlists"], "videos": [slim(v) for v in data["videos"]]}
+    app = {"updated": data["updated"], "source": data.get("source"), "channel": data.get("channel_card"), "channels": data.get("channel_cards") or {},
+           "playlists": data["playlists"], "videos": [slim(v) for v in data["videos"]]}
     (OUT.parent / "app.json").write_text(json.dumps(app, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+def channel_card(head, url=""):
+    """ข้อมูลช่องจากหัวรายการของ yt-dlp: ชื่อ, รูปไอคอนช่อง (avatar), ผู้ติดตาม, ลิงก์"""
+    if not head:
+        return None
+    thumbs = head.get("thumbnails") or []
+    av = [t for t in thumbs if "avatar" in str(t.get("id", ""))] or [t for t in thumbs if "yt3." in str(t.get("url", "")) and (t.get("width") or 0) == (t.get("height") or 0)]
+    av.sort(key=lambda t: (str(t.get("id")) == "avatar_uncropped", t.get("width") or 0), reverse=True)
+    avatar = av[0]["url"] if av else ""
+    if avatar.startswith("//"):
+        avatar = "https:" + avatar
+    avatar = re.sub(r"=s0(?=$|-)", "=s176", avatar)  # ขนาดพอดีไอคอน ไม่ต้องโหลดภาพเต็ม
+    return {"name": head.get("channel") or head.get("uploader") or "", "avatar": avatar,
+            "subs": int(head.get("channel_follower_count") or 0),
+            "url": head.get("channel_url") or head.get("uploader_url") or url}
 
 
 def flat_full(url, limit=None):
@@ -259,8 +276,15 @@ def flat_full(url, limit=None):
         return None, []
 
 
+CHANNEL_HEADS = {}
+EXTRA_CARDS = {}  # ชื่อช่องเพิ่มเติม -> ข้อมูลช่อง
+
+
 def flat(tab):
-    return flat_full(f"{CHANNEL}/{tab}")[1]
+    head, ents = flat_full(f"{CHANNEL}/{tab}")
+    if head:
+        CHANNEL_HEADS[tab] = head
+    return ents
 
 
 def load_sources():
@@ -411,6 +435,9 @@ def main():
             continue
         name = (c.get("name") or "").strip() or (head or {}).get("channel") or (head or {}).get("uploader") or re.sub(r"\s*-\s*Videos$", "", (head or {}).get("title") or "ช่องเพิ่มเติม")
         cid = (head or {}).get("channel_id") or ""
+        card = channel_card(head, url)
+        if card:
+            EXTRA_CARDS[name] = {**card, "name": name}
         fx = {f["id"]: f for f in rss(cid)} if cid.startswith("UC") else {}
         for e in ents:
             add_video(e, name, fx)
@@ -482,7 +509,9 @@ def main():
     data = {"channel": "Walailak Channel", "source": CHANNEL,
             "updated": now, "added_last": len(added), "recent_added": recent[:30], "api": API_STATE,
             "count": len(result), "playlists": pls, "videos": result,
-            "sources_hash": sources_hash(), "sources_status": status, **chk}
+            "sources_hash": sources_hash(), "sources_status": status, **chk,
+            "channel_card": channel_card(CHANNEL_HEADS.get("videos") or CHANNEL_HEADS.get("shorts"), CHANNEL) or old_raw.get("channel_card"),
+            "channel_cards": {**(old_raw.get("channel_cards") or {}), **EXTRA_CARDS}}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
     write_app_json(data)
     try:

@@ -705,7 +705,7 @@ const inWin=o=>!o||((!o.start||Date.now()>=new Date(o.start).getTime())&&(!o.end
 /* คลิปที่ปักหมุดขึ้นก่อนในหมวด (ปักล่าสุดอยู่บนสุด) */
 const pinOf=id=>{const c=(CFG.clips||{})[id];return c&&c.pin?+c.pin||1:0};
 const pinSort=a=>a.some(v=>pinOf(v.id))?a.map((v,k)=>[v,k]).sort((x,y)=>pinOf(y[0].id)-pinOf(x[0].id)||x[1]-y[1]).map(x=>x[0]):a;
-function catList(i){if(PLV&&PLV[i])return pinSort(PLV[i].map(byId).filter(Boolean));return pinSort(V.filter(v=>inCat(v,i)&&!v.hls))}
+function catList(i){if(PLV&&PLV[i])return pinSort(PLV[i].map(byId).filter(Boolean));return pinSort(V.filter(v=>inCat(v,i)&&!v.hls&&!v.short))}
 let CFG={},FEAT=null,NOHOME=new Set();
 function applyData(j){
   const CL=CFG.clips||{};const raw=j.videos.filter(v=>v.id&&v.title&&!/\[(private|deleted)/i.test(v.title)&&!(CL[v.id]&&CL[v.id].hidden)).map(v=>CL[v.id]&&CL[v.id].title?{...v,title:CL[v.id].title,ytTitle:v.title}:v);if(!raw.length)return;
@@ -715,14 +715,14 @@ function applyData(j){
   if(pls.length){CATS=[...pls.map(p=>(pc[p.id]&&pc[p.id].name)||p.title),'รายการอื่นๆ'];SHORT=CATS.map(t=>t.length>26?t.slice(0,25)+'…':t)}else{CATS=CAT2;SHORT=SHORT2}
   const OTHER=pls.length;
   const list=raw.map(v=>{let cats=pls.length?(memb[v.id]||[OTHER]).filter(i=>!hid.has(i)):[catOf(v.title)];if(!cats.length)cats=[OTHER];return{id:v.id,t:v.title,c:cats[0],cats,cat:CATS[cats[0]],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim()&&!/^https?:/.test(x.trim()))||v.title,full:v.desc||'',likes:v.likes||0,ch:v.ch||'',tags:v.tags||[],lang:v.lang||'',short:!!v.short,chapters:v.chapters||[],sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
-  V=[DEMO,...list];LATEST=list.slice(0,24);
+  V=[DEMO,...list];LATEST=list.filter(v=>!v.short).slice(0,24);
   PLV=pls.length?pls.map(p=>p.videos):null;
   const cnt=i=>catList(i).length;
   const pos={};list.forEach((v,k)=>pos[v.id]=k);const fresh=i=>Math.min(...catList(i).map(v=>pos[v.id]??1e9));
   const ord=i=>i<pls.length&&pc[pls[i].id]&&pc[pls[i].id].order!=null?pc[pls[i].id].order:1e6;
   window.__USED=CATS.map((_,i)=>i).filter(i=>cnt(i)>0&&!hid.has(i)).sort((a,b)=>(a===OTHER)-(b===OTHER)||ord(a)-ord(b)||fresh(a)-fresh(b));
   NOHOME=new Set(pls.map((p,i)=>pc[p.id]&&pc[p.id].home===false?i:-1).filter(i=>i>=0));
-  const ok=id=>list.some(v=>v.id===id);HERO=inWin(CFG.heroWin)?(CFG.hero||[]).filter(ok):[];if(!HERO.length)HERO=list.slice(0,5).map(v=>v.id);
+  const ok=id=>list.some(v=>v.id===id);HERO=inWin(CFG.heroWin)?(CFG.hero||[]).filter(ok):[];if(!HERO.length)HERO=list.filter(v=>!v.short).slice(0,5).map(v=>v.id);
   FEAT=CFG.featured&&inWin(CFG.featured)&&CFG.featured.ids&&CFG.featured.ids.filter(ok).length?{title:CFG.featured.title||'แนะนำโดยทีมงาน',ids:CFG.featured.ids.filter(ok)}:null;
   const byViews=[...list].sort((a,b)=>b.views-a.views);
   TOP=(byViews[0]&&byViews[0].views?byViews:list).slice(0,10).map(v=>v.id);
@@ -832,7 +832,7 @@ function render(){
       :`<div class="livenone"><span class="ldot off"></span><div><b>ขณะนี้ยังไม่มีการถ่ายทอดสด</b><p>เมื่อมีการถ่ายทอดสด จะแสดงที่นี่และบนหน้าแรก${sch.length?' · ดูกำหนดการด้านล่าง':''}</p></div></div>`}
     ${sch.length?`<div class="sh" style="margin-top:30px"><h2>ตารางถ่ายทอดสด</h2><small style="color:var(--dim)">${sch.length} รายการ</small></div><div class="evs">${sch.map(evCard).join('')}</div>`:''}</section>`+srcF();
   }else if(r==='browse'){
-    const list=(cat<0?V:catList(cat)).filter(v=>!v.hls),idx=window.__USED||CATS.map((_,i)=>i);
+    const list=(cat<0?V.filter(v=>!v.short):catList(cat)).filter(v=>!v.hls),idx=window.__USED||CATS.map((_,i)=>i);
     el.innerHTML=`<section class="page"><h1>${cat<0?'รายการทีวี':esc(CATS[cat])}</h1><p style="color:var(--dim);margin:-8px 0 18px">${list.length} รายการ${UPDATED?` · อัปเดตจากช่องล่าสุด ${esc(UPDATED)}`:''}</p><div class="ftabs"><button data-cat="-1" class="${cat<0?'on':''}">ทั้งหมด</button>${idx.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${esc(SHORT[i])} <span style="opacity:.6">${catList(i).length}</span></button>`).join('')}</div><div class="grid">${list.slice(0,shown).map(v=>lc(v)).join('')}</div>${list.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,list.length-shown)} รายการ</button>`:''}</section>`+srcF();
   }else if(r==='shorts'){
     const list=SHORTS();

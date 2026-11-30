@@ -46,12 +46,12 @@ jobs:
       - name: Commit videos.json
         id: commit
         run: |
-          if [ -z "$(git status --porcelain -- videos.json v)" ]; then
+          if [ -z "$(git status --porcelain -- videos.json app.json v)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json v
+          git add videos.json app.json v
           git commit -m "Update videos.json from Walailak Channel"
           git pull --rebase origin main
           git push

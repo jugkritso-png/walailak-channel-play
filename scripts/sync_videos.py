@@ -231,6 +231,19 @@ def check_playable(result, old_raw, limit=2500):
     return set(blocked), {"checked": checked, "blocked": blocked}
 
 
+def write_app_json(data):
+    """ไฟล์ย่อสำหรับแอป (app.json): ตัดข้อมูลที่แอปไม่ใช้และช่องว่าง ให้โหลดเร็วบนเน็ตมือถือ"""
+    def slim(v):
+        o = {k: v[k] for k in ("id", "title", "duration", "views", "published", "desc", "likes", "ch", "tags", "chapters", "lang") if v.get(k)}
+        if v.get("live"):
+            o["live"] = 1
+        if v.get("short"):
+            o["short"] = 1
+        return o
+    app = {"updated": data["updated"], "source": data.get("source"), "playlists": data["playlists"], "videos": [slim(v) for v in data["videos"]]}
+    (OUT.parent / "app.json").write_text(json.dumps(app, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
 def flat_full(url, limit=None):
     """อ่านรายการแบบ flat จาก URL ใดๆ คืน (ข้อมูลหัวรายการ, entries) หรือ (None, []) ถ้าไม่สำเร็จ"""
     cmd = ["yt-dlp", "--flat-playlist", "-J", "--no-warnings"] + (["--playlist-end", str(limit)] if limit else []) + [url]
@@ -471,6 +484,7 @@ def main():
             "count": len(result), "playlists": pls, "videos": result,
             "sources_hash": sources_hash(), "sources_status": status, **chk}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+    write_app_json(data)
     try:
         from share_pages import write_share_pages
         print(f"share pages: {write_share_pages(result)}")

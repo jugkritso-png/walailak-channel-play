@@ -628,7 +628,8 @@ function manualLive(){const L=CFG.live;if(!L||!L.on||!L.url)return null;if(L.unt
   if(!/^https?:\/\//i.test(url))return null;
   const base={id:'live-now',t:title,sh:title,c:-1,cats:[],cat:'ถ่ายทอดสด',age:'',d:desc||title,full:desc,dur:0,views:0,pub:'',live:true,liveNow:true,manual:true,tags:[],chapters:[]};
   return /\.m3u8(\?|#|$)/i.test(url)?{...base,hls:url,url:''}:{...base,ext:url,url}}
-const liveNow=()=>{const m=manualLive();return [...(m?[m]:[]),...LIVE.filter(x=>x.status==='is_live'&&(!m||x.id!==m.id)).map(liveItem)]},liveSoon=()=>LIVE.filter(x=>x.status==='is_upcoming').map(liveItem);
+/* แสดงเฉพาะไลฟ์ที่ผู้ดูแลตั้งค่าไว้ในหลังบ้าน (ไลฟ์ที่ระบบตรวจพบเองจากช่องไม่แสดง) */
+const liveNow=()=>{const m=manualLive();return m?[m]:[]};
 const ytId=u=>{const m=String(u||'').match(/(?:v=|youtu\.be\/|\/live\/|\/embed\/|^)([\w-]{11})(?:[?&#]|$)/);return m?m[1]:''};
 const SCHED=()=>(CFG.schedule||[]).map(e=>{const t0=new Date(e.start);return{...e,t0,t1:new Date(t0.getTime()+(+e.dur||120)*60000),vid:ytId(e.url)}}).filter(e=>!isNaN(e.t0)&&e.t1>Date.now()).sort((a,b)=>a.t0-b.t0);
 function untilTxt(e){const now=Date.now();if(now>=e.t0)return '● กำลังถ่ายทอดสด';const m=Math.round((e.t0-now)/60000);if(m<60)return `เริ่มในอีก ${m} นาที`;const h=Math.floor(m/60);if(h<24)return `เริ่มในอีก ${h} ชม. ${m%60} นาที`;const d=Math.floor(h/24);return d===1?'พรุ่งนี้':`อีก ${d} วัน`}
@@ -743,7 +744,6 @@ function render(){
     const rec=recent.map(byId).filter(Boolean);
     el.innerHTML=(CFG.notice&&CFG.notice.on&&CFG.notice.text?`<div class="notice">${CFG.notice.url?`<a href="${esc(CFG.notice.url)}" target="_blank" rel="noopener">`:'<span>'}<b>ประกาศ</b> ${esc(CFG.notice.text)}${CFG.notice.url?' ›</a>':'</span>'}</div>`:'')+`<section class="hero" id="hero">${HERO.map((id,i)=>{const v=byId(id);return `<div class="slide${i===hi?' on':''}">${art(seedOf(id)+9)}<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt=""></div>`}).join('')}<div class="htxt" id="htxt"></div><div class="hdots" id="hdots"></div></section>`
      +(liveNow().length?`<section class="shelf"><div class="sh"><h2><span class="ldot"></span> กำลังถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="row">${liveNow().map(v=>lc(v)).join('')}</div></section>`:'')
-     +(liveSoon().length?shelf('ถ่ายทอดสดเร็วๆ นี้',liveSoon().map(v=>lc(v)).join(''),'<a href="#live">ดูทั้งหมด ›</a>'):'')
      +(()=>{const cw=cwList();if(cw.length)return shelf('ดูต่อจากที่ค้าง',cw.map(cwc).join(''),`<small style="color:var(--dim)">${cw.length} คลิป</small>`);const done=rec.filter(v=>!v.hls).slice(0,10);return done.length?shelf('ดูล่าสุด',done.map(v=>lc(v)).join(''),'<a href="#mine">ทั้งหมด ›</a>'):''})()
      +(()=>{const sc=SCHED().filter(e=>e.t0-Date.now()<14*864e5).slice(0,3);return sc.length?`<section class="shelf"><div class="sh"><h2>ตารางถ่ายทอดสด</h2><a href="#live">ดูทั้งหมด ›</a></div><div class="evs">${sc.map(evCard).join('')}</div></section>`:''})()
      +(FEAT?shelf(esc(FEAT.title),FEAT.ids.map(id=>lc(byId(id))).join(''),''):'')
@@ -756,15 +756,11 @@ function render(){
      +shelf('ทดลองระบบสตรีมของ ม. (ไม่ผ่าน YouTube)',lc(DEMO),'')+srcF();
     heroTxt();heroT=setInterval(()=>{hi=(hi+1)%HERO.length;heroTxt()},7000);
   }else if(r==='live'){
-    const now=liveNow(),soon=liveSoon(),past=pastLive();
-    const sch=SCHED();
+    const now=liveNow(),sch=SCHED();
     el.innerHTML=`<section class="page"><h1>ถ่ายทอดสด</h1>
-    ${now.length?now.map(v=>`<button class="livehero" data-v="${v.id}" data-auto="1"><div class="th">${pic(v,'hqdefault')}<span class="po big2">${PLAY}</span></div><div><span class="np lv">● กำลังถ่ายทอดสด</span><h2>${esc(v.t)}</h2><p>Walailak Channel · แตะเพื่อดูสด</p></div></button>`).join('')
-      :`<div class="livenone"><span class="ldot off"></span><div><b>ขณะนี้ยังไม่มีการถ่ายทอดสด</b><p>ระบบตรวจสอบช่อง Walailak Channel ทุก 15 นาที เมื่อเริ่มถ่ายทอดสดจะแสดงที่นี่และบนหน้าแรกโดยอัตโนมัติ</p></div><a class="btn gr" href="${CHURL}/streams" target="_blank" rel="noopener">ดูบน YouTube</a></div>`}
-    ${sch.length?`<div class="sh" style="margin-top:30px"><h2>ตารางถ่ายทอดสด</h2><small style="color:var(--dim)">${sch.length} รายการ</small></div><div class="evs">${sch.map(evCard).join('')}</div>`:''}
-    ${soon.length?`<div class="sh" style="margin-top:30px"><h2>เร็วๆ นี้</h2></div><div class="grid">${soon.map(v=>lc(v)).join('')}</div>`:''}
-    <div class="sh" style="margin-top:34px"><h2>ถ่ายทอดสดย้อนหลัง</h2><small style="color:var(--dim)">${past.length} รายการ</small></div>
-    <div class="grid">${past.slice(0,shown).map(v=>lc(v)).join('')}</div>${past.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,past.length-shown)} รายการ</button>`:''}</section>`+srcF();
+    ${now.length?now.map(v=>`<button class="livehero" data-v="${v.id}" data-auto="1"><div class="th">${pic(v,'hqdefault')}<span class="po big2">${PLAY}</span></div><div><span class="np lv">● กำลังถ่ายทอดสด</span><h2>${esc(v.t)}</h2><p>${v.ext?'แตะเพื่อเปิดดูสด':'Walailak Channel · แตะเพื่อดูสด'}</p></div></button>`).join('')
+      :`<div class="livenone"><span class="ldot off"></span><div><b>ขณะนี้ยังไม่มีการถ่ายทอดสด</b><p>เมื่อมีการถ่ายทอดสด จะแสดงที่นี่และบนหน้าแรก${sch.length?' · ดูกำหนดการด้านล่าง':''}</p></div></div>`}
+    ${sch.length?`<div class="sh" style="margin-top:30px"><h2>ตารางถ่ายทอดสด</h2><small style="color:var(--dim)">${sch.length} รายการ</small></div><div class="evs">${sch.map(evCard).join('')}</div>`:''}</section>`+srcF();
   }else if(r==='browse'){
     const list=(cat<0?V:catList(cat)).filter(v=>!v.hls),idx=window.__USED||CATS.map((_,i)=>i);
     el.innerHTML=`<section class="page"><h1>${cat<0?'รายการทั้งหมด':esc(CATS[cat])}</h1><p style="color:var(--dim);margin:-8px 0 18px">${list.length} รายการ${UPDATED?` · อัปเดตจากช่องล่าสุด ${esc(UPDATED)}`:''}</p><div class="ftabs"><button data-cat="-1" class="${cat<0?'on':''}">ทั้งหมด</button>${idx.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${esc(SHORT[i])} <span style="opacity:.6">${catList(i).length}</span></button>`).join('')}</div><div class="grid">${list.slice(0,shown).map(v=>lc(v)).join('')}</div>${list.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,list.length-shown)} รายการ</button>`:''}</section>`+srcF();

@@ -714,7 +714,7 @@ function applyData(j){
   const pc=CFG.playlists||{},hid=new Set(pls.map((p,i)=>pc[p.id]&&pc[p.id].hidden?i:-1).filter(i=>i>=0));
   if(pls.length){CATS=[...pls.map(p=>(pc[p.id]&&pc[p.id].name)||p.title),'รายการอื่นๆ'];SHORT=CATS.map(t=>t.length>26?t.slice(0,25)+'…':t)}else{CATS=CAT2;SHORT=SHORT2}
   const OTHER=pls.length;
-  const list=raw.map(v=>{let cats=pls.length?(memb[v.id]||[OTHER]).filter(i=>!hid.has(i)):[catOf(v.title)];if(!cats.length)cats=[OTHER];return{id:v.id,t:v.title,c:cats[0],cats,cat:CATS[cats[0]],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim()&&!/^https?:/.test(x.trim()))||v.title,full:v.desc||'',likes:v.likes||0,ch:v.ch||'',tags:v.tags||[],lang:v.lang||'',chapters:v.chapters||[],sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
+  const list=raw.map(v=>{let cats=pls.length?(memb[v.id]||[OTHER]).filter(i=>!hid.has(i)):[catOf(v.title)];if(!cats.length)cats=[OTHER];return{id:v.id,t:v.title,c:cats[0],cats,cat:CATS[cats[0]],age:ago(v.published)||views(v.views),d:(v.desc||'').split('\n').find(x=>x.trim()&&!/^https?:/.test(x.trim()))||v.title,full:v.desc||'',likes:v.likes||0,ch:v.ch||'',tags:v.tags||[],lang:v.lang||'',short:!!v.short,chapters:v.chapters||[],sh:shortT(v.title),url:'https://www.youtube.com/watch?v='+v.id,dur:v.duration||0,views:v.views||0,pub:v.published||'',live:!!v.live}});
   V=[DEMO,...list];LATEST=list.slice(0,24);
   PLV=pls.length?pls.map(p=>p.videos):null;
   const cnt=i=>catList(i).length;
@@ -800,7 +800,8 @@ const cwc=({v,r})=>`<div class="cwc"><button class="lc" data-v="${v.id}" data-au
 const shelf=(t,items,link)=>`<section class="shelf"><div class="sh"><h2>${t}</h2>${link||''}</div><button class="arr l" data-s="-1" aria-label="เลื่อนซ้าย">${AL}</button><div class="row">${items}</div><button class="arr r" data-s="1" aria-label="เลื่อนขวา">${AR}</button></section>`;
 const ROUTES={home:'ช่องทีวี',live:'ถ่ายทอดสด',shorts:'Shorts',browse:'รายการทีวี',mine:'รายการของฉัน',search:'ค้นหา'};
 /* Shorts: คลิปสั้นไม่เกิน 60 วินาที */
-const SHORTS=()=>V.filter(v=>v.dur>0&&v.dur<=60&&!v.hls&&!v.liveNow);
+/* Shorts จากแท็บ Shorts ของช่อง YouTube (ถ้ายังไม่มีข้อมูล ใช้คลิปที่ยาวไม่เกิน 60 วินาทีแทน) */
+const SHORTS=()=>{const s=V.filter(v=>v.short&&!v.hls);return s.length?s:V.filter(v=>v.dur>0&&v.dur<=60&&!v.hls&&!v.liveNow)};
 const route=()=>ROUTES[location.hash.slice(1)]?location.hash.slice(1):'home';
 const TABI={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',live:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>',browse:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',mine:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
 const srcF=()=>`<p class="src">วิดีโอจากช่อง YouTube <a href="${CHURL}" target="_blank" rel="noopener">Walailak Channel</a> ${UPDATED?` · อัปเดตรายการล่าสุด ${esc(UPDATED)}`:''}</p><footer class="foot"><b>Walailak Channel PLAY</b><span>ส่วนสื่อสารองค์กร มหาวิทยาลัยวลัยลักษณ์</span><span>222 ต.ไทยบุรี อ.ท่าศาลา จ.นครศรีธรรมราช 80160</span></footer>`;
@@ -835,7 +836,7 @@ function render(){
     el.innerHTML=`<section class="page"><h1>${cat<0?'รายการทีวี':esc(CATS[cat])}</h1><p style="color:var(--dim);margin:-8px 0 18px">${list.length} รายการ${UPDATED?` · อัปเดตจากช่องล่าสุด ${esc(UPDATED)}`:''}</p><div class="ftabs"><button data-cat="-1" class="${cat<0?'on':''}">ทั้งหมด</button>${idx.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${esc(SHORT[i])} <span style="opacity:.6">${catList(i).length}</span></button>`).join('')}</div><div class="grid">${list.slice(0,shown).map(v=>lc(v)).join('')}</div>${list.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,list.length-shown)} รายการ</button>`:''}</section>`+srcF();
   }else if(r==='shorts'){
     const list=SHORTS();
-    el.innerHTML=`<section class="page"><h1>Shorts</h1><p style="color:var(--dim);margin:-8px 0 18px">คลิปสั้นไม่เกิน 1 นาที · ${list.length} คลิป</p>
+    el.innerHTML=`<section class="page"><h1>Shorts</h1><p style="color:var(--dim);margin:-8px 0 18px">${list.some(v=>v.short)?'คลิปแนวตั้งจากช่อง YouTube':'คลิปสั้นไม่เกิน 1 นาที'} · ${list.length} คลิป</p>
     ${list.length?`<div class="sgrid">${list.slice(0,shown).map(v=>`<button class="sc" data-short="${v.id}" aria-label="${esc(v.t)}"><div class="th">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><b>${esc(v.t)}</b><small>${v.views?views(v.views):fmt(v.dur)}</small></div></button>`).join('')}</div>${list.length>shown?'<button class="more" id="more">ดูเพิ่ม</button>':''}`
       :'<p class="empty">ยังไม่มีคลิปสั้น</p>'}</section>`+srcF();
   }else if(r==='search'){

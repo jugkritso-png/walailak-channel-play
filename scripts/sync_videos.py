@@ -273,13 +273,15 @@ def main():
             old = {v["id"]: v for v in old_raw["videos"]}
         except Exception:  # noqa: BLE001
             old, old_raw = {}, {}
-    vids, streams, feed = flat("videos"), flat("streams"), rss()
+    vids, streams, shorts, feed = flat("videos"), flat("streams"), flat("shorts"), rss()
     live_ids = {e["id"] for e in streams}
+    short_ids = {e["id"] for e in shorts}  # แท็บ Shorts ของช่อง (คลิปแนวตั้ง)
+    print(f"tabs: videos {len(vids)} · streams {len(streams)} · shorts {len(shorts)}")
     feed_by = {f["id"]: f for f in feed}
     listing = []
     seen = set()
     # รวมแท็บ videos + streams ตามลำดับ (ใหม่ก่อน) โดยสลับกันตามวันที่ที่รู้ ถ้าไม่รู้ใช้ลำดับเดิม
-    for e in vids + streams:
+    for e in vids + streams + shorts:
         if e["id"] in seen:
             continue
         seen.add(e["id"])
@@ -297,6 +299,7 @@ def main():
                 "views": int(e.get("view_count") or prev.get("views") or 0),
                 "published": f.get("published") or prev.get("published") or "",
                 "live": e["id"] in live_ids or prev.get("live", False),
+                **({"short": True} if e["id"] in short_ids or prev.get("short") else {}),
                 "date_tried": prev.get("date_tried", False),
                 **{k: prev[k] for k in ("likes", "tags", "chapters", "detailed", "lang") if k in prev},
             })

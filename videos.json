@@ -1,7 +1,7 @@
 {
  "channel": "Walailak Channel",
  "source": "https://www.youtube.com/@WalailakChannel",
- "updated": "2026-11-30 21:37",
+ "updated": "2026-11-30 21:45",
  "added_last": 0,
  "recent_added": [
   {
@@ -20936,7 +20936,7 @@
    "date_tried": false
   }
  ],
- "sources_hash": "3e396ad6f440",
+ "sources_hash": "350b257b31f5",
  "sources_status": {
   "https://www.youtube.com/playlist?list=PLlFo5u6jkDu5Y2YzuEAZ749OLECWQwzAb": {
    "ok": true,
@@ -22820,5 +22820,12 @@
    401,
    "2026-11-30"
   ]
- }
+ },
+ "channel_card": {
+  "name": "Walailak Channel",
+  "avatar": "https://yt3.googleusercontent.com/seUym18pTS6eE31OaGplmeMuI2ory4cHXGM1o58tsuKJPdNKYy4srnKoVcOV4M6nFZcwNQY0=s176",
+  "subs": 8020,
+  "url": "https://www.youtube.com/channel/UCM5BsQ-Ant4d1FjPnPm2FRw"
+ },
+ "channel_cards": {}
 }

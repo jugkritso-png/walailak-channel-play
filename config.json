@@ -174,10 +174,11 @@
   "goatcounter": ""
  },
  "live": {
-  "on": false,
-  "url": "",
-  "title": "",
-  "desc": "",
-  "until": ""
+  "on": true,
+  "url": "https://www.youtube.com/live/rY4h5pR1vOo?si=Yu8WnhWFNGr0cFt_",
+  "title": "Thai pbs",
+  "desc": "รายการสด",
+  "until": "2026-11-30T12:19:05.017Z",
+  "since": "2026-11-30T11:18:38.037Z"
  }
 }

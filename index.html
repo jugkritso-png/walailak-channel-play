@@ -50,8 +50,8 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;paddin
 .login{height:36px;padding:0 16px;border-radius:6px;border:1px solid #ffffff66;font-weight:500;font-size:14px;white-space:nowrap}
 .login:hover{background:#ffffff14}
 .chips{display:none}
-.ib.mob{display:none}
-@media(max-width:860px){.ib.mob{display:grid}}
+.ib.mob{display:none}.ib.dsk:hover{background:#ffffff14}
+@media(max-width:860px){.ib.mob{display:grid}.ib.dsk{display:none}}
 
 /* hero */
 .hero{position:relative;height:min(86vh,760px);min-height:480px;overflow:hidden;background:var(--s1)}
@@ -559,6 +559,17 @@ body{background:radial-gradient(900px 520px at 50% -120px,#2a1405 0%,#00000000 7
 body:not(.kbd) :focus-visible{outline:none!important}
 @media (min-width:600px) and (max-width:860px){.htxt .cta .btn{flex:none;min-width:160px}}
 .pc svg text,.livehero svg text,.poster svg text,.slide svg text{display:none}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.sc{display:block;text-align:left;transition:transform .28s cubic-bezier(.2,.8,.25,1.15)}
+.sc .th{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--s2)}
+.sc .th>svg,.sc .th>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc .th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d 0%,#0000 45%)}
+.sc b{position:absolute;z-index:1;left:12px;right:12px;bottom:32px;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px #000}
+.sc small{position:absolute;z-index:1;left:12px;bottom:11px;font-size:12px;color:#ffffffcc}
+.sc svg text{display:none}
+@media (hover:hover) and (pointer:fine){.sc:hover{transform:scale(1.05)}.sc:hover .th{box-shadow:0 0 0 3px var(--acc),0 18px 40px -8px #000e}}
+.sc:focus-visible{transform:scale(1.05)}.sc:focus-visible .th{box-shadow:0 0 0 3px var(--acc)}
+@media(max-width:600px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 </style>
 </head>
 <body>
@@ -568,6 +579,7 @@ body:not(.kbd) :focus-visible{outline:none!important}
     <a class="logo" href="#home"><b><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></b>Walailak Channel <i>PLAY</i></a>
     <nav class="nav" id="nav"></nav>
     <span class="sp"></span>
+    <button class="ib dsk" data-r="mine" aria-label="รายการของฉัน" title="รายการของฉัน"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
     <button class="srch-pill" data-r="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ค้นหารายการ…</button>
     <button class="ib mob" data-r="search" aria-label="ค้นหา"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
   </div>
@@ -748,14 +760,16 @@ function cwList(){return Object.entries(resume).map(([id,r])=>({v:byId(id),r})).
 const remS=s=>{s=Math.max(0,Math.round(s));return s>=3600?`เหลือ ${Math.floor(s/3600)} ชม. ${Math.round(s%3600/60)} นาที`:s>=60?`เหลือ ${Math.round(s/60)} นาที`:'ใกล้จบแล้ว'};
 const cwc=({v,r})=>`<div class="cwc"><button class="lc" data-v="${v.id}" data-auto="1" aria-label="ดูต่อ ${esc(v.t)}"><div class="th">${pic(v)}<span class="pb"><i style="width:${Math.min(100,Math.max(3,Math.round(r.t/r.d*100)))}%"></i></span></div><b>${esc(v.t)}</b><small><span style="color:var(--acc2)">${remS(r.d-r.t)}</span> · ${fmt(r.t)} / ${fmt(r.d)}</small></button><button class="cwx" data-rmres="${v.id}" aria-label="นำออกจากดูต่อ" title="นำออก"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`;
 const shelf=(t,items,link)=>`<section class="shelf"><div class="sh"><h2>${t}</h2>${link||''}</div><button class="arr l" data-s="-1" aria-label="เลื่อนซ้าย">${AL}</button><div class="row">${items}</div><button class="arr r" data-s="1" aria-label="เลื่อนขวา">${AR}</button></section>`;
-const ROUTES={home:'หน้าแรก',live:'ถ่ายทอดสด',browse:'รายการทั้งหมด',mine:'รายการของฉัน',search:'ค้นหา'};
+const ROUTES={home:'ช่องทีวี',live:'ถ่ายทอดสด',shorts:'Shorts',browse:'รายการทีวี',mine:'รายการของฉัน',search:'ค้นหา'};
+/* Shorts: คลิปสั้นไม่เกิน 60 วินาที */
+const SHORTS=()=>V.filter(v=>v.dur>0&&v.dur<=60&&!v.hls&&!v.liveNow);
 const route=()=>ROUTES[location.hash.slice(1)]?location.hash.slice(1):'home';
 const TABI={home:'<path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/>',live:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="m8 2 4 4 4-4"/>',browse:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',mine:'<path d="M6 3h12v18l-6-4-6 4z"/>'};
 const srcF=()=>`<p class="src">วิดีโอจากช่อง YouTube <a href="${CHURL}" target="_blank" rel="noopener">Walailak Channel</a> ${UPDATED?` · อัปเดตรายการล่าสุด ${esc(UPDATED)}`:''}</p><footer class="foot"><b>Walailak Channel PLAY</b><span>ส่วนสื่อสารองค์กร มหาวิทยาลัยวลัยลักษณ์</span><span>222 ต.ไทยบุรี อ.ท่าศาลา จ.นครศรีธรรมราช 80160</span></footer>`;
 function render(){
   const r=route(),el=$('view');clearInterval(heroT);
-  $('nav').innerHTML=['home','live','browse','mine'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}">${ROUTES[k]}</button>`).join('');
-  $('chips').innerHTML=['home','live','browse'].map(k=>`<button data-r="${k}" class="${k===r&&!(r==='browse'&&cat>-1)?'on':''}">${ROUTES[k]}</button>`).join('')+(window.__USED||CATS.map((_,i)=>i)).slice(0,10).map(i=>`<button data-cat="${i}" class="${r==='browse'&&cat===i?'on':''}">${esc(SHORT[i])}</button>`).join('');
+  $('nav').innerHTML=['home','live','shorts','browse'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}">${ROUTES[k]}</button>`).join('');
+  $('chips').innerHTML=['home','live','shorts','browse'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}">${ROUTES[k]}</button>`).join('');
   $('tabbar').innerHTML=['home','live','browse','search','mine'].map(k=>`<button data-r="${k}" class="${k===r?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${TABI[k]}</svg>${k==='browse'?'รายการ':k==='mine'?'ของฉัน':ROUTES[k]}</button>`).join('');
   if(r==='home'){
     const rec=recent.map(byId).filter(Boolean);
@@ -779,7 +793,12 @@ function render(){
     ${sch.length?`<div class="sh" style="margin-top:30px"><h2>ตารางถ่ายทอดสด</h2><small style="color:var(--dim)">${sch.length} รายการ</small></div><div class="evs">${sch.map(evCard).join('')}</div>`:''}</section>`+srcF();
   }else if(r==='browse'){
     const list=(cat<0?V:catList(cat)).filter(v=>!v.hls),idx=window.__USED||CATS.map((_,i)=>i);
-    el.innerHTML=`<section class="page"><h1>${cat<0?'รายการทั้งหมด':esc(CATS[cat])}</h1><p style="color:var(--dim);margin:-8px 0 18px">${list.length} รายการ${UPDATED?` · อัปเดตจากช่องล่าสุด ${esc(UPDATED)}`:''}</p><div class="ftabs"><button data-cat="-1" class="${cat<0?'on':''}">ทั้งหมด</button>${idx.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${esc(SHORT[i])} <span style="opacity:.6">${catList(i).length}</span></button>`).join('')}</div><div class="grid">${list.slice(0,shown).map(v=>lc(v)).join('')}</div>${list.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,list.length-shown)} รายการ</button>`:''}</section>`+srcF();
+    el.innerHTML=`<section class="page"><h1>${cat<0?'รายการทีวี':esc(CATS[cat])}</h1><p style="color:var(--dim);margin:-8px 0 18px">${list.length} รายการ${UPDATED?` · อัปเดตจากช่องล่าสุด ${esc(UPDATED)}`:''}</p><div class="ftabs"><button data-cat="-1" class="${cat<0?'on':''}">ทั้งหมด</button>${idx.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${esc(SHORT[i])} <span style="opacity:.6">${catList(i).length}</span></button>`).join('')}</div><div class="grid">${list.slice(0,shown).map(v=>lc(v)).join('')}</div>${list.length>shown?`<button class="more" id="more">ดูเพิ่มอีก ${Math.min(48,list.length-shown)} รายการ</button>`:''}</section>`+srcF();
+  }else if(r==='shorts'){
+    const list=SHORTS();
+    el.innerHTML=`<section class="page"><h1>Shorts</h1><p style="color:var(--dim);margin:-8px 0 18px">คลิปสั้นไม่เกิน 1 นาที · ${list.length} คลิป</p>
+    ${list.length?`<div class="sgrid">${list.slice(0,shown).map(v=>`<button class="sc" data-v="${v.id}" data-auto="1" aria-label="${esc(v.t)}"><div class="th">${art(seedOf(v.id),v.c>=0?v.c*3+1:undefined,'')}<img src="https://i.ytimg.com/vi/${v.id}/oardefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"><b>${esc(v.t)}</b><small>${v.views?views(v.views):fmt(v.dur)}</small></div></button>`).join('')}</div>${list.length>shown?'<button class="more" id="more">ดูเพิ่ม</button>':''}`
+      :'<p class="empty">ยังไม่มีคลิปสั้น</p>'}</section>`+srcF();
   }else if(r==='search'){
     el.innerHTML=`<section class="page"><h1>ค้นหา</h1><label style="display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:10px;background:var(--s2);margin-bottom:24px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="ค้นหารายการ คณะ หรือหัวข้อ" aria-label="ค้นหา" style="flex:1;background:none;border:0;outline:0;color:#fff;font:16px 'Noto Sans Thai',sans-serif"></label><div id="sug" class="sug"></div><div id="res"></div></section>`;
     searchUI();

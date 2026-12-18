@@ -1,7 +1,7 @@
 {
  "channel": "Walailak Channel",
  "source": "https://www.youtube.com/@WalailakChannel",
- "updated": "2026-12-18 06:57",
+ "updated": "2026-12-18 08:33",
  "added_last": 0,
  "recent_added": [
   {
@@ -2104,7 +2104,7 @@
    "views": 79,
    "published": "2026-12-15",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "aReC-kleCXc",
@@ -2115,7 +2115,7 @@
    "published": "2026-12-11",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "e4ZWtqCK6t8",
@@ -2165,7 +2165,7 @@
    "views": 359,
    "published": "2026-11-26",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "GIzTCDAfbYM",
@@ -2186,7 +2186,7 @@
    "published": "2026-11-18",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "k0D6WIw7Jro",
@@ -2206,7 +2206,7 @@
    "views": 138,
    "published": "2026-11-17",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "7URyWCmUymo",
@@ -2217,7 +2217,7 @@
    "published": "2026-11-13",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "eCtu_ozKAtc",
@@ -2257,7 +2257,7 @@
    "views": 2800,
    "published": "2026-10-16",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Gh4kanEyG5k",
@@ -2268,7 +2268,7 @@
    "published": "2026-10-16",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "TwqEOdHe7XM",
@@ -2279,7 +2279,7 @@
    "published": "2026-10-15",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "uK4reN1S2BI",
@@ -2300,7 +2300,7 @@
    "published": "2026-10-09",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WlIw_6srm7U",
@@ -2310,7 +2310,7 @@
    "views": 310,
    "published": "2026-10-08",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Oc39bBnaRLM",
@@ -2321,6 +2321,27 @@
    "published": "2025-05-07",
    "live": false,
    "date_tried": true,
+   "detailed": true
+  },
+  {
+   "id": "JwJtlJRtkFs",
+   "title": "Talk with The President (LIVE) ตอน ม.วลัยลักษณ์สู่ Green University  มหาวิทยาลัยสีเขียว",
+   "desc": "Talk with The President (LIVE) ตอน ม.วลัยลักษณ์สู่ Green University  มหาวิทยาลัยสีเขียว\n\nผู้ร่วมสนทนา\n1.ศาสตราจารย์ ดร.สมบัติ ธำรงธัญวงศ์ \nอธิการบดีมหาวิทยาลัยวลัยลักษณ์\nในวันอังคารที่ 11 กุมภาพันธ์  พ.ศ.2568\nเวลา 10.30 น.🕒\n------------------------------------------\nช่องทางการติดต่อ \nwebsite : https://www.wu.ac.th/th",
+   "duration": 1930,
+   "views": 283,
+   "published": "2025-02-11",
+   "live": true,
+   "date_tried": true,
+   "likes": 5,
+   "tags": [
+    "walailakchannel",
+    "walailakuniversity",
+    "wordranking",
+    "asiaranking",
+    "อันดับโลก",
+    "มหาวิทยาลัย",
+    "โรงพยายาลศูนย์การแทพย์"
+   ],
    "detailed": true
   },
   {
@@ -17276,7 +17297,7 @@
    "views": 1800,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "9_h9qtXH_qI",
@@ -17286,7 +17307,7 @@
    "views": 226,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "dwgL2Hg5-qQ",
@@ -17296,7 +17317,7 @@
    "views": 590,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ns4PbKtv5w8",
@@ -17306,7 +17327,7 @@
    "views": 902,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "7ZGh1CQHlsw",
@@ -17316,7 +17337,7 @@
    "views": 963,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "bz0HdLsaS3M",
@@ -17326,7 +17347,7 @@
    "views": 475,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "IDqayqtGDr4",
@@ -17336,7 +17357,7 @@
    "views": 1200,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "SgTo94Os1is",
@@ -17346,7 +17367,7 @@
    "views": 800,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_PVooMrKMRM",
@@ -17356,7 +17377,7 @@
    "views": 489,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "il6XVvjur8w",
@@ -17366,7 +17387,7 @@
    "views": 443,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Bt2aCqDcgow",
@@ -17376,7 +17397,7 @@
    "views": 351,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "JVpo4e0ZTHc",
@@ -17386,7 +17407,7 @@
    "views": 3300,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "64WKyWLlqbI",
@@ -17396,7 +17417,7 @@
    "views": 2600,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "zRGPsOHNbh8",
@@ -17406,7 +17427,7 @@
    "views": 408,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "a9nqRFPDjmg",
@@ -17416,7 +17437,7 @@
    "views": 2200,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "rUy5k_74Zeg",
@@ -17426,7 +17447,7 @@
    "views": 203,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "AOFrbebA04I",
@@ -17436,7 +17457,7 @@
    "views": 157,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "hwAtfS2WTZM",
@@ -17446,7 +17467,7 @@
    "views": 323,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ZXx94Dmopq4",
@@ -17456,7 +17477,7 @@
    "views": 1700,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gk-rakga_pU",
@@ -17466,7 +17487,7 @@
    "views": 758,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WyiIIclU9xg",
@@ -17476,7 +17497,7 @@
    "views": 638,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "1FYAf4hgtoM",
@@ -17486,7 +17507,7 @@
    "views": 327,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "1fjVZU9W7tY",
@@ -17496,7 +17517,7 @@
    "views": 1400,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "kg6iMyroWUs",
@@ -17506,7 +17527,7 @@
    "views": 661,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "m_y4THc-pSc",
@@ -17516,7 +17537,7 @@
    "views": 767,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ak4iZ0T2hIw",
@@ -17526,7 +17547,7 @@
    "views": 3600,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "KfdQ18gpyp0",
@@ -17536,7 +17557,7 @@
    "views": 1300,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ivzHGgOXc2M",
@@ -17546,7 +17567,7 @@
    "views": 4000,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "B883YUxfNf0",
@@ -17556,7 +17577,7 @@
    "views": 704,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "1RbzhQYtorA",
@@ -17566,7 +17587,7 @@
    "views": 47000,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WcRvDWakJ-o",
@@ -17576,7 +17597,7 @@
    "views": 373,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jIt5h_6hErs",
@@ -17586,7 +17607,7 @@
    "views": 234,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "z5WEycj66xs",
@@ -17596,7 +17617,7 @@
    "views": 363,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QYAf3DAiwvo",
@@ -17606,7 +17627,7 @@
    "views": 188,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ZDAqxP3mzmQ",
@@ -17616,7 +17637,7 @@
    "views": 819,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "oJ486mCXnz4",
@@ -17626,7 +17647,7 @@
    "views": 599,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "lWdDQaKiAUs",
@@ -17636,7 +17657,7 @@
    "views": 203,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Lw0DIGIXMGk",
@@ -17646,7 +17667,7 @@
    "views": 454,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "dQOf3YuTdAs",
@@ -17656,7 +17677,7 @@
    "views": 108,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "4PRg245FKr8",
@@ -17666,7 +17687,7 @@
    "views": 188,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "4uGydO8C16g",
@@ -17676,7 +17697,7 @@
    "views": 376,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "8mfvHBtGRNA",
@@ -17686,7 +17707,7 @@
    "views": 1400,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "EHL_Ls3kelA",
@@ -17696,7 +17717,7 @@
    "views": 1200,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "BU4Ntg3DxY0",
@@ -17706,7 +17727,7 @@
    "views": 216,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "6HJ1VnNVkFk",
@@ -17716,7 +17737,7 @@
    "views": 529,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Gh9JMXZJUMc",
@@ -17726,7 +17747,7 @@
    "views": 387,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "r8VLbf2Espg",
@@ -17736,7 +17757,7 @@
    "views": 538,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "mir42AW6RLI",
@@ -17746,7 +17767,7 @@
    "views": 14000,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "JRm1ls3ZHn4",
@@ -17756,7 +17777,7 @@
    "views": 8100,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "AaVFfQIwDeQ",
@@ -17766,7 +17787,7 @@
    "views": 873,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "pmoiXjh6sPU",
@@ -17776,7 +17797,7 @@
    "views": 33000,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "z9sjC14mMLY",
@@ -17786,7 +17807,7 @@
    "views": 223,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "o5dyic8WiAg",
@@ -17796,7 +17817,7 @@
    "views": 467,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QvWTpKv3wVc",
@@ -17806,7 +17827,7 @@
    "views": 101,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ZFRKhs6nSqs",
@@ -17816,7 +17837,7 @@
    "views": 235,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "f-p1zae3bRk",
@@ -17826,7 +17847,7 @@
    "views": 2000,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_WM0cstWqfk",
@@ -17836,7 +17857,7 @@
    "views": 339,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ORy58AW3PL0",
@@ -17846,7 +17867,7 @@
    "views": 455,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "3qwC-o4ROXU",
@@ -17856,7 +17877,7 @@
    "views": 479,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "k4Hn7grXi6k",
@@ -17866,7 +17887,7 @@
    "views": 101,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Uk4vhKWIM8c",
@@ -17876,7 +17897,7 @@
    "views": 141,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "HeLCennFfdk",
@@ -17886,7 +17907,7 @@
    "views": 1300,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "lxcKqT1yuXo",
@@ -17896,7 +17917,7 @@
    "views": 4100,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "1dBoJqkE7G8",
@@ -17906,7 +17927,7 @@
    "views": 1900,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "pDET5zqHhMg",
@@ -17916,7 +17937,7 @@
    "views": 142,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "wm_2ayaTGqQ",
@@ -17926,7 +17947,7 @@
    "views": 370,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "wsWb7Iy4s_8",
@@ -17936,7 +17957,7 @@
    "views": 749,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "AfcA05rTyhE",
@@ -17946,7 +17967,7 @@
    "views": 694,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MmSqE7-OjiA",
@@ -17956,7 +17977,7 @@
    "views": 287,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jbLg6P0LlPk",
@@ -17966,7 +17987,7 @@
    "views": 247,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "U7A2qhzcJPU",
@@ -17976,7 +17997,7 @@
    "views": 179,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MuolMzg_rvQ",
@@ -17986,7 +18007,7 @@
    "views": 68,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Vk_FKMAkooM",
@@ -17996,7 +18017,7 @@
    "views": 261,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Mh-_jtopW-U",
@@ -18006,7 +18027,7 @@
    "views": 728,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "HyUgXBm9Ios",
@@ -18016,7 +18037,7 @@
    "views": 3100,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "xDcjprGSkSc",
@@ -18026,7 +18047,7 @@
    "views": 144,
    "published": "",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "H4Kzn79T2jQ",
@@ -18036,7 +18057,7 @@
    "views": 239,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "uCGrbloqIUg",
@@ -18046,7 +18067,7 @@
    "views": 164,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Z0-wEICDIMg",
@@ -18056,7 +18077,7 @@
    "views": 1600,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Zdn0L8CjJwA",
@@ -18066,7 +18087,7 @@
    "views": 1800,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "0oQDKrLcr3s",
@@ -18076,7 +18097,7 @@
    "views": 195,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "W1KYt2m3EdQ",
@@ -18086,7 +18107,7 @@
    "views": 78,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "tt9So42FS9o",
@@ -18096,7 +18117,7 @@
    "views": 201,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Jo8SY8NABWo",
@@ -18106,7 +18127,7 @@
    "views": 54,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "mCqCJkkgmTo",
@@ -18116,7 +18137,7 @@
    "views": 93,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "k3i8-U0YO1A",
@@ -18126,7 +18147,7 @@
    "views": 159,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "5T-zyUNddZs",
@@ -18136,7 +18157,7 @@
    "views": 93,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "P0_733HHxvA",
@@ -18146,7 +18167,7 @@
    "views": 188,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "fqfr-lXIDD4",
@@ -18156,7 +18177,7 @@
    "views": 172,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Taf7YXbowzE",
@@ -18166,7 +18187,7 @@
    "views": 68,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "n_GTMcjS-PM",
@@ -18176,7 +18197,7 @@
    "views": 175,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "c1CBDplOOTA",
@@ -18186,7 +18207,7 @@
    "views": 185,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "LfKvyJXN5w8",
@@ -18196,7 +18217,7 @@
    "views": 90,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "VrEyrHNk7LQ",
@@ -18206,7 +18227,7 @@
    "views": 187,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "NJLQ_frUuBE",
@@ -18216,7 +18237,7 @@
    "views": 83,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jhD1c7CXck8",
@@ -18226,7 +18247,7 @@
    "views": 203,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "w-sFI2Ard1I",
@@ -18236,7 +18257,7 @@
    "views": 182,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Dc0uoJCPQl0",
@@ -18246,7 +18267,7 @@
    "views": 378,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "59un27GCeEg",
@@ -18256,7 +18277,7 @@
    "views": 89,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "sFiGu9iRxBA",
@@ -18266,7 +18287,7 @@
    "views": 83,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "iexY2RxtOfk",
@@ -18276,7 +18297,7 @@
    "views": 106,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WV1MWQAd4ZE",
@@ -18286,7 +18307,7 @@
    "views": 112,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "77qQCzAbBuQ",
@@ -18296,7 +18317,7 @@
    "views": 68,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MEc2uepyCbQ",
@@ -18306,7 +18327,7 @@
    "views": 112,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "2eQcM-4Zi8U",
@@ -18316,7 +18337,7 @@
    "views": 201,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Wp05-d6LzEI",
@@ -18326,7 +18347,7 @@
    "views": 419,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "pvmZPWgR86k",
@@ -18336,7 +18357,7 @@
    "views": 286,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "t9l48jc15yc",
@@ -18346,7 +18367,7 @@
    "views": 87,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "IQVyCoygoyg",
@@ -18356,7 +18377,7 @@
    "views": 303,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gMODlqOoJpA",
@@ -18366,7 +18387,7 @@
    "views": 135,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_5kXxlI8OaQ",
@@ -18376,7 +18397,7 @@
    "views": 360,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "thdAZ1qDmAE",
@@ -18386,7 +18407,7 @@
    "views": 92,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_QAAVh67nlc",
@@ -18396,7 +18417,7 @@
    "views": 352,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "AsltbRaMNm4",
@@ -18406,7 +18427,7 @@
    "views": 258,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "hN_36wJ3Eko",
@@ -18416,7 +18437,7 @@
    "views": 316,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "orRb20JWff0",
@@ -18426,7 +18447,7 @@
    "views": 155,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "JHYTk-J9lH8",
@@ -18436,7 +18457,7 @@
    "views": 149,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "TyfjkSuT0RA",
@@ -18446,7 +18467,7 @@
    "views": 157,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "PUZyTlrKHW8",
@@ -18456,7 +18477,7 @@
    "views": 291,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "I8f3tUzMyIg",
@@ -18466,7 +18487,7 @@
    "views": 286,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MCQAGISlA_o",
@@ -18476,7 +18497,7 @@
    "views": 145,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "GMJQxWQAtgo",
@@ -18486,7 +18507,7 @@
    "views": 117,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "v1GFuxzF-T4",
@@ -18496,7 +18517,7 @@
    "views": 389,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "NQtReMpT8Xk",
@@ -18506,7 +18527,7 @@
    "views": 114,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "BA0hCYjr2Ak",
@@ -18516,7 +18537,7 @@
    "views": 82,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "IAtvHEIyY4c",
@@ -18526,7 +18547,7 @@
    "views": 69,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "PDMz7KMggCo",
@@ -18536,17 +18557,7 @@
    "views": 204,
    "published": "",
    "live": true,
-   "date_tried": false
-  },
-  {
-   "id": "JwJtlJRtkFs",
-   "title": "Talk with The President (LIVE) ตอน ม.วลัยลักษณ์สู่ Green University  มหาวิทยาลัยสีเขียว",
-   "desc": "",
-   "duration": 1930,
-   "views": 283,
-   "published": "",
-   "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jYKzNPDCR4Y",
@@ -18556,7 +18567,7 @@
    "views": 55,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gq79CwBiXOI",
@@ -18566,7 +18577,7 @@
    "views": 137,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "sq_8RFImCUE",
@@ -18576,7 +18587,7 @@
    "views": 235,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "9wwLKzpboQA",
@@ -18586,7 +18597,7 @@
    "views": 94,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "d4mx22Ps120",
@@ -18596,7 +18607,7 @@
    "views": 233,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "vuUdiQZzMRw",
@@ -18606,7 +18617,7 @@
    "views": 95,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "IgGIbe3so9Y",
@@ -18616,7 +18627,7 @@
    "views": 427,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_VvslOifjow",
@@ -18626,7 +18637,7 @@
    "views": 313,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "or5YpO3rcpQ",
@@ -18636,7 +18647,7 @@
    "views": 87,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "aQRuGBhwbFk",
@@ -18646,7 +18657,7 @@
    "views": 169,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "d5E7fW1Oh7U",
@@ -18656,7 +18667,7 @@
    "views": 943,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "w45eKgIiSzM",
@@ -18666,7 +18677,7 @@
    "views": 175,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "RbU2WhgNesE",
@@ -18676,7 +18687,7 @@
    "views": 192,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "C3RFojoS2Sk",
@@ -18686,7 +18697,7 @@
    "views": 472,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "J_M-rgEcxJE",
@@ -18696,7 +18707,7 @@
    "views": 5200,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "GblDAq4czBc",
@@ -18706,7 +18717,7 @@
    "views": 214,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "8LFe81auTok",
@@ -18716,7 +18727,7 @@
    "views": 289,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Zj2uyGhykyg",
@@ -18726,7 +18737,7 @@
    "views": 89,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ooUcuL-GzoE",
@@ -18736,7 +18747,7 @@
    "views": 78,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "LERxF7pEoh8",
@@ -18746,7 +18757,7 @@
    "views": 59,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Bd7XnEVavus",
@@ -18756,7 +18767,7 @@
    "views": 65,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "--uo3AG2Un8",
@@ -18766,7 +18777,7 @@
    "views": 171,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "zeYOOLPGwgs",
@@ -18776,7 +18787,7 @@
    "views": 615,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "EK61Z_enIv4",
@@ -18786,7 +18797,7 @@
    "views": 128,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "iK8PZWdnU8g",
@@ -18796,7 +18807,7 @@
    "views": 51,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "EWJMNkOoX2s",
@@ -18806,7 +18817,7 @@
    "views": 173,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "iD7-mrBh7AM",
@@ -18816,7 +18827,7 @@
    "views": 128,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "rM1L6YTwyZ4",
@@ -18826,7 +18837,7 @@
    "views": 644,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "KhAnDrhiffs",
@@ -18836,7 +18847,7 @@
    "views": 165,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "m6muiUUSf48",
@@ -18846,7 +18857,7 @@
    "views": 312,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "FphDuqWJdf4",
@@ -18856,7 +18867,7 @@
    "views": 142,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "yScxIX_cNho",
@@ -18866,7 +18877,7 @@
    "views": 93,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gR2QIKi4TxY",
@@ -18876,7 +18887,7 @@
    "views": 84,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "IQ-xmpQKx8c",
@@ -18886,7 +18897,7 @@
    "views": 88,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "TCbZS5lnklg",
@@ -18896,7 +18907,7 @@
    "views": 81,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_-u37MdgSIw",
@@ -18906,7 +18917,7 @@
    "views": 208,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "xR1QYa4FP6Q",
@@ -18916,7 +18927,7 @@
    "views": 162,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "owiCU6IhahY",
@@ -18926,7 +18937,7 @@
    "views": 152,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "pwi_rMj_NYo",
@@ -18936,7 +18947,7 @@
    "views": 178,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "o8hmjvHfWSw",
@@ -18946,7 +18957,7 @@
    "views": 114,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "iGA4nFUdqNM",
@@ -18956,7 +18967,7 @@
    "views": 168,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "d32GAaQInB8",
@@ -18966,7 +18977,7 @@
    "views": 21,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "5cVCABdtN5w",
@@ -18976,7 +18987,7 @@
    "views": 249,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "qXw0BxMZr5Y",
@@ -18986,7 +18997,7 @@
    "views": 13000,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "53uGSLPbZJE",
@@ -18996,7 +19007,7 @@
    "views": 65,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "j3wR3b-cczI",
@@ -19006,7 +19017,7 @@
    "views": 90,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QP6T0k9VV7c",
@@ -19016,7 +19027,7 @@
    "views": 99,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "AiwN8unBloE",
@@ -19026,7 +19037,7 @@
    "views": 124,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QQqh5wGc-4Y",
@@ -19036,7 +19047,7 @@
    "views": 1100,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QPlWIhXCeGI",
@@ -19046,7 +19057,7 @@
    "views": 262,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "k3B5WSJJXNw",
@@ -19056,7 +19067,7 @@
    "views": 339,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "LmaRkaYZYos",
@@ -19066,7 +19077,7 @@
    "views": 65,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "xHTMRUwoYy0",
@@ -19076,7 +19087,7 @@
    "views": 103,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jnvO2Tp03AI",
@@ -19086,7 +19097,7 @@
    "views": 46,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "TGE_X4p6dTY",
@@ -19096,7 +19107,7 @@
    "views": 97,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_do8qiuo4rY",
@@ -19106,7 +19117,7 @@
    "views": 44,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "InjvNnMYFbA",
@@ -19116,7 +19127,7 @@
    "views": 57,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "rS7vDK_5yIs",
@@ -19126,7 +19137,7 @@
    "views": 77,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "DM6yEcjitT4",
@@ -19136,7 +19147,7 @@
    "views": 54,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "BGjM5SfJ9ks",
@@ -19146,7 +19157,7 @@
    "views": 73,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "c0iwZ5Hz0jI",
@@ -19156,7 +19167,7 @@
    "views": 288,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "CUAvgYZmq5g",
@@ -19166,7 +19177,7 @@
    "views": 107,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "v5jWNUHKiRk",
@@ -19176,7 +19187,7 @@
    "views": 59,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "SqspopBUMvQ",
@@ -19186,7 +19197,7 @@
    "views": 51,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "xGlaC-Veg30",
@@ -19196,7 +19207,7 @@
    "views": 48,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ShvGRQVuizg",
@@ -19206,7 +19217,7 @@
    "views": 1400,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "8en403x0RhI",
@@ -19216,7 +19227,7 @@
    "views": 285,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "TgSwf8go7QU",
@@ -19226,7 +19237,7 @@
    "views": 141,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "z081yp4yNxs",
@@ -19236,7 +19247,7 @@
    "views": 209,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "xDuvQfAXLDA",
@@ -19246,7 +19257,7 @@
    "views": 46,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MtdRXSKu7u0",
@@ -19256,7 +19267,7 @@
    "views": 48,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "h5GKje-qsqU",
@@ -19266,7 +19277,7 @@
    "views": 57,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "9u0SflxgjAY",
@@ -19276,7 +19287,7 @@
    "views": 36,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "hcS6tb-zecQ",
@@ -19286,7 +19297,7 @@
    "views": 58,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "KcV6Uefdl64",
@@ -19296,7 +19307,7 @@
    "views": 43,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "OOJgDvTJ2Pc",
@@ -19306,7 +19317,7 @@
    "views": 55,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "2aGRuoRx57E",
@@ -19316,7 +19327,7 @@
    "views": 44,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "NnGF5CX-asA",
@@ -19326,7 +19337,7 @@
    "views": 55,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ysbgAyi06i8",
@@ -19336,7 +19347,7 @@
    "views": 79,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "eryDSFkwEW4",
@@ -19346,7 +19357,7 @@
    "views": 53,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "SBENfPUFG6U",
@@ -19356,7 +19367,7 @@
    "views": 64,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Y4ymKtyjqvg",
@@ -19366,7 +19377,7 @@
    "views": 8300,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "33bccGPG8RE",
@@ -19376,7 +19387,7 @@
    "views": 657,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "wuGdgLEaoO8",
@@ -19386,7 +19397,7 @@
    "views": 431,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "2IP9HfgOI-Y",
@@ -19396,7 +19407,7 @@
    "views": 973,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MeeOuc48B4g",
@@ -19406,7 +19417,7 @@
    "views": 7900,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "T6BEt9Z0dZY",
@@ -19416,7 +19427,7 @@
    "views": 177,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "UiIQ2FyOu14",
@@ -19426,7 +19437,7 @@
    "views": 955,
    "published": "",
    "live": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "LDGmwmNkp-0",
@@ -19437,7 +19448,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "es_0ipmM45A",
@@ -19448,7 +19459,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "f8DQrvNhk0E",
@@ -19459,7 +19470,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "PB8B4PLkv_w",
@@ -19470,7 +19481,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "1WPsoPoLqvs",
@@ -19481,7 +19492,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WqerXEU3knE",
@@ -19492,7 +19503,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "HUugnPf7xiE",
@@ -19503,7 +19514,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "csviDO-0NtU",
@@ -19514,7 +19525,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "TPPiKBTxcKc",
@@ -19525,7 +19536,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "va21C8f9MgM",
@@ -19536,7 +19547,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Xs2DpRfZ6hU",
@@ -19547,7 +19558,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gcGEU2f133c",
@@ -19558,7 +19569,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "SqCa7F5eYHU",
@@ -19569,7 +19580,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "lYlqfr2Cgvs",
@@ -19580,7 +19591,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gkWx1Fg-oxs",
@@ -19591,7 +19602,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "-GRCkWHro3w",
@@ -19602,7 +19613,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "k8So-mC_3h4",
@@ -19613,7 +19624,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "xeLstvY-Log",
@@ -19624,7 +19635,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "V9URQK_hzlk",
@@ -19635,7 +19646,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Pr5r7CarMTU",
@@ -19646,7 +19657,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jvg1lGvfCdY",
@@ -19657,7 +19668,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "kg-RjbZdmJc",
@@ -19668,7 +19679,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "YDjZd3s5NNo",
@@ -22875,65 +22886,65 @@
   "CwtFVwXtjfc": "2026-12-14",
   "0oLVe8GzhCE": "2026-12-14",
   "i1BIu5qg4f0": "2026-12-14",
-  "t80G3b82WFo": "2026-12-11",
-  "IwU1n0AuUrc": "2026-12-11",
-  "jopk3xq-uEc": "2026-12-11",
-  "hTQjAnrPz9g": "2026-12-11",
-  "FUQTus08ajY": "2026-12-11",
-  "W3KYzU4f4Q4": "2026-12-11",
-  "Yy5-VDb9dQQ": "2026-12-11",
-  "2Q-yAtvfRuQ": "2026-12-11",
-  "a47EaahDGtc": "2026-12-11",
-  "aEpI5b0Jyzs": "2026-12-11",
-  "BFrnZXxFyz0": "2026-12-11",
-  "QHUTTD9x4V0": "2026-12-11",
-  "yWXWCfKqTw0": "2026-12-11",
-  "_9KbjWnCZGc": "2026-12-11",
-  "wOJyut_hV4s": "2026-12-11",
-  "DVBUkvCIOYw": "2026-12-11",
-  "VWEEmChhFzg": "2026-12-11",
-  "_nnpHVAluXI": "2026-12-11",
-  "30oIzPj1Tzk": "2026-12-11",
-  "s5MzkZVm89Y": "2026-12-11",
-  "rfk8XslYxDQ": "2026-12-11",
-  "PYKa0V9KJfk": "2026-12-11",
-  "WpKO-pJEXm0": "2026-12-11",
-  "ZiSVeQroAoE": "2026-12-11",
-  "Mg5dIMBcNhc": "2026-12-11",
-  "B3wuIEYbcoQ": "2026-12-11",
-  "eYbDSEvaXVc": "2026-12-11",
-  "oFZSGgeBPwk": "2026-12-11",
-  "4LbUM3jzt3Y": "2026-12-11",
-  "bml_Fr62EQE": "2026-12-11",
-  "I_tA6s6byF4": "2026-12-11",
-  "SyPaWyIGqHM": "2026-12-11",
-  "qZp0BDPfAhQ": "2026-12-11",
-  "JPWxf6Pqo8Q": "2026-12-11",
-  "Psc1B5X_hCU": "2026-12-11",
-  "z51IJo7GWIc": "2026-12-11",
-  "kaAb-rvWiyI": "2026-12-11",
-  "4GdgCXOtOac": "2026-12-11",
-  "vzjJNrNn4nI": "2026-12-11",
-  "hOD_4ki7k6s": "2026-12-11",
-  "Z8zyxz8OgJI": "2026-12-11",
-  "XRKJ5lgBcL4": "2026-12-11",
-  "tANgsS7BS44": "2026-12-11",
-  "ofYQLVALPK8": "2026-12-11",
-  "bRJ1ttwnEVk": "2026-12-11",
-  "GlpsSkTzp8A": "2026-12-11",
-  "KaBfmT8Nnyk": "2026-12-11",
-  "OSCHLjOhWXg": "2026-12-11",
-  "mF_NQRREfVs": "2026-12-11",
-  "_jG0AGEpGcU": "2026-12-11",
+  "t80G3b82WFo": "2026-12-18",
+  "IwU1n0AuUrc": "2026-12-18",
+  "jopk3xq-uEc": "2026-12-18",
+  "hTQjAnrPz9g": "2026-12-18",
+  "FUQTus08ajY": "2026-12-18",
+  "W3KYzU4f4Q4": "2026-12-18",
+  "Yy5-VDb9dQQ": "2026-12-18",
+  "2Q-yAtvfRuQ": "2026-12-18",
+  "a47EaahDGtc": "2026-12-18",
+  "aEpI5b0Jyzs": "2026-12-18",
+  "BFrnZXxFyz0": "2026-12-18",
+  "QHUTTD9x4V0": "2026-12-18",
+  "yWXWCfKqTw0": "2026-12-18",
+  "_9KbjWnCZGc": "2026-12-18",
+  "wOJyut_hV4s": "2026-12-18",
+  "DVBUkvCIOYw": "2026-12-18",
+  "VWEEmChhFzg": "2026-12-18",
+  "_nnpHVAluXI": "2026-12-18",
+  "30oIzPj1Tzk": "2026-12-18",
+  "s5MzkZVm89Y": "2026-12-18",
+  "rfk8XslYxDQ": "2026-12-18",
+  "PYKa0V9KJfk": "2026-12-18",
+  "WpKO-pJEXm0": "2026-12-18",
+  "ZiSVeQroAoE": "2026-12-18",
+  "Mg5dIMBcNhc": "2026-12-18",
+  "B3wuIEYbcoQ": "2026-12-18",
+  "eYbDSEvaXVc": "2026-12-18",
+  "oFZSGgeBPwk": "2026-12-18",
+  "4LbUM3jzt3Y": "2026-12-18",
+  "bml_Fr62EQE": "2026-12-18",
+  "I_tA6s6byF4": "2026-12-18",
+  "SyPaWyIGqHM": "2026-12-18",
+  "qZp0BDPfAhQ": "2026-12-18",
+  "JPWxf6Pqo8Q": "2026-12-18",
+  "Psc1B5X_hCU": "2026-12-18",
+  "z51IJo7GWIc": "2026-12-18",
+  "kaAb-rvWiyI": "2026-12-18",
+  "4GdgCXOtOac": "2026-12-18",
+  "vzjJNrNn4nI": "2026-12-18",
+  "hOD_4ki7k6s": "2026-12-18",
+  "Z8zyxz8OgJI": "2026-12-18",
+  "XRKJ5lgBcL4": "2026-12-18",
+  "tANgsS7BS44": "2026-12-18",
+  "ofYQLVALPK8": "2026-12-18",
+  "bRJ1ttwnEVk": "2026-12-18",
+  "GlpsSkTzp8A": "2026-12-18",
+  "KaBfmT8Nnyk": "2026-12-18",
+  "OSCHLjOhWXg": "2026-12-18",
+  "mF_NQRREfVs": "2026-12-18",
+  "_jG0AGEpGcU": "2026-12-18",
   "O1wjjDAPev8": "2026-12-16",
   "e4ZWtqCK6t8": "2026-12-17",
-  "aReC-kleCXc": "2026-12-11",
+  "aReC-kleCXc": "2026-12-18",
   "WNAofkLbHE8": "2026-12-15"
  },
  "blocked": {
   "aIHA8M_UsLc": [
    401,
-   "2026-12-17",
+   "2026-12-18",
    "ถ่ายทอดสด พิธีพระราชทานปริญญาบัตรแก่บัณฑิตมหาวิทยาลัยวลัยลักษณ์ ประจำปีการศึกษา 2558"
   ]
  },

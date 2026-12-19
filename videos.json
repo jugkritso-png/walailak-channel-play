@@ -1,7 +1,7 @@
 {
  "channel": "Walailak Channel",
  "source": "https://www.youtube.com/@WalailakChannel",
- "updated": "2026-12-19 07:10",
+ "updated": "2026-12-19 07:41",
  "added_last": 0,
  "recent_added": [
   {
@@ -2105,7 +2105,7 @@
    "views": 18,
    "published": "2026-12-18",
    "live": false,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WNAofkLbHE8",
@@ -2365,6 +2365,28 @@
    "live": false,
    "date_tried": true,
    "likes": 1,
+   "detailed": true
+  },
+  {
+   "id": "B3wuIEYbcoQ",
+   "title": "Walailand ดินแดนวลัยลักษณ์ - EP.14 หมุดหิ่งห้อย วิศวะโยธา มวล.",
+   "desc": "นี่ไม่ใช่นานุดต่างดาว👽 เเต่นี่คือ\"หมุดหิ่งห้อย\"🔥\nติดตามนวัตกรรมสุดล้ำ ของน้องวิศวะโยธา มวล.ได้ในรายการ walailand ดินแดนวลัยลักษณ์\n📌EP.14 หมุดหิ่งห้อย วิศวะโยธา มวล.",
+   "duration": 0,
+   "views": 420,
+   "published": "2023-07-10",
+   "live": false,
+   "short": true,
+   "date_tried": true,
+   "likes": 15,
+   "tags": [
+    "วลัยลักษณ์",
+    "วิศวะวลัยลักษณ์",
+    "วิศวะโยธาวลัยลักษณ์",
+    "วิศวะ",
+    "วิศวกรรมศาสตร์",
+    "เรียนวิศวกรรมศาสตร์",
+    "สมัครเรียนวลัยลักษณ์"
+   ],
    "detailed": true
   },
   {
@@ -19701,7 +19723,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "HpjzDrXyYsU",
@@ -19712,7 +19734,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ck5FZYYDbU4",
@@ -19723,7 +19745,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "BNbNt78sNGs",
@@ -19734,7 +19756,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "8YxV9Wfgaho",
@@ -19745,7 +19767,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "wAxN4gJ9AQA",
@@ -19756,7 +19778,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "49fFmLP-OMo",
@@ -19767,7 +19789,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "PyN1tN4aHQ0",
@@ -19778,7 +19800,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "niHh0GUai20",
@@ -19789,7 +19811,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ZhagniHfhcs",
@@ -19800,7 +19822,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "pBIh7KASpk8",
@@ -19811,7 +19833,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "J0sFTFbu8To",
@@ -19822,7 +19844,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "eH9xae15zjY",
@@ -19833,7 +19855,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "y3w4jPJcEH4",
@@ -19844,7 +19866,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "JbMJZpOZqYQ",
@@ -19855,7 +19877,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "iGDFnXWH99A",
@@ -19866,7 +19888,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "VpznpyDI7KA",
@@ -19877,7 +19899,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QRwZIxIxHIo",
@@ -19888,7 +19910,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "0sn4oshlSmU",
@@ -19899,7 +19921,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WyTsLGRz0lM",
@@ -19910,7 +19932,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "iJ-h3d0fMx4",
@@ -19921,7 +19943,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "t80G3b82WFo",
@@ -19932,7 +19954,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "9QdXOLbU2z0",
@@ -19943,7 +19965,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "IwU1n0AuUrc",
@@ -19954,7 +19976,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jopk3xq-uEc",
@@ -19965,7 +19987,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "hTQjAnrPz9g",
@@ -19976,7 +19998,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "FUQTus08ajY",
@@ -19987,7 +20009,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "W3KYzU4f4Q4",
@@ -19998,7 +20020,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ygipF7IqV0Y",
@@ -20009,7 +20031,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Yy5-VDb9dQQ",
@@ -20020,7 +20042,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "2Q-yAtvfRuQ",
@@ -20031,7 +20053,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "a47EaahDGtc",
@@ -20042,7 +20064,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "aEpI5b0Jyzs",
@@ -20053,7 +20075,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "BFrnZXxFyz0",
@@ -20064,7 +20086,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QHUTTD9x4V0",
@@ -20075,7 +20097,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "syMF6ilh4RA",
@@ -20086,7 +20108,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "yWXWCfKqTw0",
@@ -20097,7 +20119,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_9KbjWnCZGc",
@@ -20108,7 +20130,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "wOJyut_hV4s",
@@ -20119,7 +20141,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "DVBUkvCIOYw",
@@ -20130,7 +20152,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "VWEEmChhFzg",
@@ -20141,7 +20163,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "_nnpHVAluXI",
@@ -20152,7 +20174,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "30oIzPj1Tzk",
@@ -20163,7 +20185,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "s5MzkZVm89Y",
@@ -20174,7 +20196,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "rfk8XslYxDQ",
@@ -20185,7 +20207,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "PYKa0V9KJfk",
@@ -20196,7 +20218,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "WpKO-pJEXm0",
@@ -20207,7 +20229,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ZiSVeQroAoE",
@@ -20218,7 +20240,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Mg5dIMBcNhc",
@@ -20229,18 +20251,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
-  },
-  {
-   "id": "B3wuIEYbcoQ",
-   "title": "Walailand ดินแดนวลัยลักษณ์ - EP.14 หมุดหิ่งห้อย วิศวะโยธา มวล.",
-   "desc": "",
-   "duration": 0,
-   "views": 420,
-   "published": "",
-   "live": false,
-   "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "QIVDN7QZCOA",
@@ -20251,7 +20262,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "eYbDSEvaXVc",
@@ -20262,7 +20273,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "2NxrQQuc-Bo",
@@ -20273,7 +20284,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "KwPbxPPRKNY",
@@ -20284,7 +20295,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "oFZSGgeBPwk",
@@ -20295,7 +20306,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "4LbUM3jzt3Y",
@@ -20306,7 +20317,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "bml_Fr62EQE",
@@ -20317,7 +20328,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "I_tA6s6byF4",
@@ -20328,7 +20339,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "SyPaWyIGqHM",
@@ -20339,7 +20350,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "qZp0BDPfAhQ",
@@ -20350,7 +20361,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "JPWxf6Pqo8Q",
@@ -20361,7 +20372,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Psc1B5X_hCU",
@@ -20372,7 +20383,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "z51IJo7GWIc",
@@ -20383,7 +20394,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "zdSoO2iCd3g",
@@ -20394,7 +20405,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "kaAb-rvWiyI",
@@ -20405,7 +20416,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "4GdgCXOtOac",
@@ -20416,7 +20427,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "vzjJNrNn4nI",
@@ -20427,7 +20438,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "hOD_4ki7k6s",
@@ -20438,7 +20449,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Z8zyxz8OgJI",
@@ -20449,7 +20460,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "XRKJ5lgBcL4",
@@ -20460,7 +20471,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "tANgsS7BS44",
@@ -20471,7 +20482,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "ofYQLVALPK8",
@@ -20482,7 +20493,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "OSvINx8WJsA",
@@ -20493,7 +20504,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "bRJ1ttwnEVk",
@@ -20504,7 +20515,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "GlpsSkTzp8A",
@@ -20515,7 +20526,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "XROAQ659KPA",
@@ -20526,7 +20537,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "KaBfmT8Nnyk",
@@ -20537,7 +20548,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "OSCHLjOhWXg",
@@ -20548,7 +20559,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "mF_NQRREfVs",
@@ -20559,7 +20570,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "i04d3nszBSc",
@@ -20570,7 +20581,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "KILA_rT4V8U",
@@ -20581,7 +20592,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "peEx0zSNxmk",
@@ -20592,7 +20603,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "RlzfHZtq4Dw",
@@ -20603,7 +20614,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "5hmwP-qMXZ8",
@@ -20614,7 +20625,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "I9lOWZtGb9M",
@@ -20625,7 +20636,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MHroUS2aDGI",
@@ -20636,7 +20647,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "akcJk0f9UDs",
@@ -20647,7 +20658,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "yaR0_ZajIB8",
@@ -20658,7 +20669,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "0gPK3nQn-vU",
@@ -20669,7 +20680,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "TB7zJBYiSds",
@@ -20680,7 +20691,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "MX43ZszV1gk",
@@ -20691,7 +20702,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "YVNG0O0sg1E",
@@ -20702,7 +20713,7 @@
    "published": "",
    "live": false,
    "short": true,
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "1nThLv54fs8",
@@ -20713,7 +20724,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "8UOssP0df7Q",
@@ -20724,7 +20735,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gYyDFPgM47g",
@@ -20735,7 +20746,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "hM73flJF_Q4",
@@ -20746,7 +20757,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "hZO4atvCuqM",
@@ -20757,7 +20768,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "3NMwZ7s9hSM",
@@ -20768,7 +20779,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "xz3KF5n_EsM",
@@ -20779,7 +20790,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "SNzqUmbpHjE",
@@ -20790,7 +20801,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "el7G64qBQzM",
@@ -20801,7 +20812,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gTfDb5C73A0",
@@ -20812,7 +20823,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "XnHfhJGnGEM",
@@ -20823,7 +20834,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Fk7WUl52OrM",
@@ -20834,7 +20845,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "NrbTX2avygE",
@@ -20845,7 +20856,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "IMqPdfSrkLo",
@@ -20856,7 +20867,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "OMHESMdKMV4",
@@ -20867,7 +20878,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "6L6_f0KkM0s",
@@ -20878,7 +20889,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "gj8W7rkesdo",
@@ -20889,7 +20900,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "etzX1DGwIbs",
@@ -20900,7 +20911,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "YQG1TtABbME",
@@ -20911,7 +20922,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "4KoBco01WG4",
@@ -20922,7 +20933,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "5GOHH-bA4pM",
@@ -20933,7 +20944,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jukP34T6iG8",
@@ -20944,7 +20955,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "5wVdsIalc64",
@@ -20955,7 +20966,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "iNnliVMDL5A",
@@ -20966,7 +20977,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "uBfdPVEQLAs",
@@ -20977,7 +20988,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "sB5Vtyiytyw",
@@ -20988,7 +20999,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "Vb1_ULZSC4w",
@@ -20999,7 +21010,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "yqRJVFe7hWo",
@@ -21010,7 +21021,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "BUlSp3m8-ho",
@@ -21021,7 +21032,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "jZGOO3cdUIU",
@@ -21032,7 +21043,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "CwtFVwXtjfc",
@@ -21043,7 +21054,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "0oLVe8GzhCE",
@@ -21054,7 +21065,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   },
   {
    "id": "i1BIu5qg4f0",
@@ -21065,7 +21076,7 @@
    "published": "",
    "live": false,
    "ch": "WUH_hospital Channel",
-   "date_tried": false
+   "date_tried": true
   }
  ],
  "sources_hash": "9d44cdd9351f",
